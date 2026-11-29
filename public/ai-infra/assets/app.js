@@ -12,7 +12,7 @@
       params: 8190735360, embedParams: 622329856, window: 40960
     },
     'Qwen3-30B-A3B': {
-      kind: 'gqa', layers: 48, kvHeads: 4, headDim: 128, qHeads: 32,
+      kind: 'gqa', layers: 48, kvHeads: 4, headDim: 128, qHeads: 32, moe: true,
       params: 30532122624, embedParams: 311164928, window: 40960
     },
     'DeepSeek-R1-Distill-Llama-70B': {
@@ -20,7 +20,7 @@
       params: 70553706496, embedParams: 1050673152, window: 131072
     },
     'DeepSeek-V3': {
-      kind: 'mla', layers: 61, kvLoraRank: 512, qkRopeHeadDim: 64, qHeads: 128,
+      kind: 'mla', layers: 61, kvLoraRank: 512, qkRopeHeadDim: 64, qHeads: 128, moe: true,
       params: 671026419200, embedParams: 926679040, window: 163840
     }
   };
@@ -29,7 +29,8 @@
   var DEVICES = {
     'spark-128': { label: 'DGX Spark 128 GB', bytes: 128e9, bandwidth: 273e9, budget: 0.85 },
     'spark-64': { label: 'DGX Spark 64 GB', bytes: 64e9, bandwidth: 273e9, budget: 0.85 },
-    'rtx-4090': { label: 'RTX 4090 24 GB', bytes: 24 * GiB, bandwidth: 0, budget: 1 }
+    /* 24e9 as in the book example (ch.2.6.2), so B_max reproduces lesson 04: 9 / 4 / 2. */
+    'rtx-4090': { label: 'RTX 4090 24 GB', bytes: 24e9, bandwidth: 0, budget: 1 }
   };
 
   var WORKSPACE = 2 * GiB;          // lesson 04 assumption
@@ -260,14 +261,16 @@
       $('[data-v="bmax"]').textContent = tokens ? group(bmax) : '-';
       $('[data-v="free"]').textContent = gb(Math.max(0, freeForKv(m, wb, dev)));
 
-      var bstar = tokens ? Math.ceil(rw / (per * tokens)) : Infinity;
+      /* MoE: weights read per step depend on the experts touched (lesson 05), so reading
+         every weight is not a valid floor; hide the floor and B* for those models. */
+      var bstar = tokens && !m.moe ? Math.ceil(rw / (per * tokens)) : Infinity;
       $('[data-v="bstar"]').textContent = isFinite(bstar) ? group(bstar) : '-';
       var crossed = isFinite(bstar) && batch >= bstar;
       $('[data-v="cross"]').setAttribute('data-state', crossed ? 'yes' : 'no');
 
       /* decode step floor, only where the lesson cites a bandwidth */
       var floorRow = $('[data-v="floor-row"]');
-      if (dev.bandwidth) {
+      if (dev.bandwidth && !m.moe) {
         var t = (rw + kv) / dev.bandwidth;
         floorRow.hidden = false;
         $('[data-v="floor"]').textContent = (t * 1000).toFixed(1) + ' ms';
