@@ -16,7 +16,10 @@ window.BANK = [
   "dom": "meta",
   "src": "luật chơi",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 1,
+  "topicDay": 1,
+  "topic": "Luật thi: số câu và thời gian"
  },
  {
   "id": "D1-1",
@@ -34,7 +37,10 @@ window.BANK = [
   "dom": "meta",
   "src": "luật chơi",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 1,
+  "topicDay": 1,
+  "topic": "Luật thi: điểm đậu"
  },
  {
   "id": "D1-2",
@@ -52,7 +58,10 @@ window.BANK = [
   "dom": "meta",
   "src": "luật chơi",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 1,
+  "topicDay": 1,
+  "topic": "Luật thi: trọng số domain"
  },
  {
   "id": "D1-3",
@@ -70,7 +79,10 @@ window.BANK = [
   "dom": "meta",
   "src": "luật chơi",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 1,
+  "topicDay": 1,
+  "topic": "Luật thi: closed book"
  },
  {
   "id": "D1-4",
@@ -88,7 +100,10 @@ window.BANK = [
   "dom": "meta",
   "src": "luật chơi",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 1,
+  "topicDay": 1,
+  "topic": "Luật thi: gia hạn chứng chỉ"
  },
  {
   "id": "D1-5",
@@ -106,7 +121,10 @@ window.BANK = [
   "dom": "meta",
   "src": "luật chơi",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 1,
+  "topicDay": 1,
+  "topic": "Luật thi: NDA và dumps"
  },
  {
   "id": "D1-6",
@@ -124,7 +142,10 @@ window.BANK = [
   "dom": "meta",
   "src": "luật chơi",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 1,
+  "topicDay": 1,
+  "topic": "Kế hoạch học: từ vựng hằng ngày"
  },
  {
   "id": "D1-7",
@@ -142,7 +163,10 @@ window.BANK = [
   "dom": "meta",
   "src": "luật chơi",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 1,
+  "topicDay": 1,
+  "topic": "Kế hoạch học: tiêu chí nhuần nhuyễn"
  },
  {
   "id": "D1-8",
@@ -160,7 +184,10 @@ window.BANK = [
   "dom": "meta",
   "src": "luật chơi",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 1,
+  "topicDay": 1,
+  "topic": "Kế hoạch học: EXAM MODE"
  },
  {
   "id": "D1-9",
@@ -178,11 +205,14 @@ window.BANK = [
   "dom": "meta",
   "src": "luật chơi",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 1,
+  "topicDay": 1,
+  "topic": "Kỹ năng làm bài: từ khóa NOT/EXCEPT"
  },
  {
   "id": "D2-0",
-  "day": 2,
+  "day": 3,
   "q": "What is the fundamental reason Kubernetes uses Pods as the smallest deployable unit, rather than individual containers directly?",
   "opts": [
    "To simplify network configuration for containers",
@@ -197,11 +227,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Pod là 'cái vỏ' bọc 1 hoặc nhiều container chạy sát nhau: chung network namespace (cùng IP, gọi nhau qua localhost), chung volume. Đó là lý do K8s quản Pod chứ không quản container lẻ.\n• A sai: Pod không nhằm 'đơn giản hóa network', nó là hệ quả.\n• C sai: Pod không phải ranh giới bảo mật chặt hơn container.\n• D sai và là bẫy: IP cấp cho mỗi POD, không phải mỗi container — container trong cùng Pod dùng chung 1 IP.\n• E: không liên quan kích thước image.",
-  "note": "IP thuộc về Pod, không thuộc container. Container trong Pod = chung IP + chung volume."
+  "note": "IP thuộc về Pod, không thuộc container. Container trong Pod = chung IP + chung volume.",
+  "srcDay": 2,
+  "topicDay": 3,
+  "topic": "Pod: đơn vị nhỏ nhất"
  },
  {
   "id": "D2-1",
-  "day": 2,
+  "day": 1,
   "q": "Which Kubernetes control plane component is responsible for persisting the cluster's desired state and configuration?",
   "opts": [
    "kube-scheduler",
@@ -216,11 +249,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "'Persist' = lưu bền. Nơi lưu toàn bộ trạng thái cluster (desired state + cấu hình) là etcd — key-value store, source of truth.\n• B (apiserver) là bẫy: apiserver nhận request rồi GHI VÀO etcd, bản thân nó không lưu.\n• E (controller-manager) — lần trước anh chọn: controller chỉ ĐỌC desired state (qua apiserver) rồi sửa thực tế cho khớp, không lưu gì.\n• A scheduler chọn node, D kubelet chạy pod.",
-  "note": "Thấy chữ persist / store / backing store / source of truth → etcd."
+  "note": "Thấy chữ persist / store / backing store / source of truth → etcd.",
+  "srcDay": 2,
+  "topicDay": 1,
+  "topic": "etcd"
  },
  {
   "id": "D2-2",
-  "day": 2,
+  "day": 11,
   "q": "A developer needs to expose a web application running in a set of Pods within the cluster using a stable internal IP address. Which Kubernetes resource is most appropriate?",
   "opts": [
    "Ingress",
@@ -235,11 +271,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Đề có 3 từ khóa: 'stable' + 'internal IP' + 'within the cluster' → ClusterIP Service (kiểu Service mặc định): 1 IP ảo cố định + DNS name, chỉ gọi được từ trong cluster, chia tải tới các Pod phía sau.\n• B NodePort (lần trước anh chọn): mở 1 port (30000–32767) trên MỌI node để bên NGOÀI gọi vào — dùng khi cần truy cập từ ngoài, không phải 'internal'.\n• A Ingress: định tuyến HTTP/HTTPS từ ngoài vào.\n• D ExternalName: trỏ tới 1 DNS bên ngoài cluster.\n• E ReplicaSet: giữ số pod, không cấp IP.",
-  "note": "internal → ClusterIP · từ ngoài qua port node → NodePort · cloud LB → LoadBalancer · HTTP route → Ingress."
+  "note": "internal → ClusterIP · từ ngoài qua port node → NodePort · cloud LB → LoadBalancer · HTTP route → Ingress.",
+  "srcDay": 2,
+  "topicDay": 11,
+  "topic": "ClusterIP Service"
  },
  {
   "id": "D2-3",
-  "day": 2,
+  "day": 1,
   "q": "What is the primary purpose of the Kubernetes API server in the control plane architecture?",
   "opts": [
    "To run containerized applications directly",
@@ -254,11 +293,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "kube-apiserver là front-end của control plane: nhận REST request (từ kubectl, kubelet, controller), xác thực, kiểm tra hợp lệ (validate), rồi ghi vào etcd.\n• A chạy container = kubelet + runtime. B xếp pod = scheduler. D traffic giữa pod = kube-proxy/CNI. E: etcd là key-value store, không phải time-series DB (time-series là Prometheus).",
-  "note": "apiserver = validate + process REST request, cửa vào duy nhất."
+  "note": "apiserver = validate + process REST request, cửa vào duy nhất.",
+  "srcDay": 2,
+  "topicDay": 1,
+  "topic": "kube-apiserver"
  },
  {
   "id": "D2-4",
-  "day": 2,
+  "day": 6,
   "q": "When a Pod is scheduled, what is the primary factor the kube-scheduler considers from the Pod's specification?",
   "opts": [
    "Container image version",
@@ -273,11 +315,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Scheduler lọc node theo việc node còn đủ tài nguyên cho resource REQUESTS của pod (CPU, memory), rồi chấm điểm để chọn node tốt nhất.\n• Chi tiết hay: scheduler chỉ dùng REQUESTS; LIMITS là trần lúc chạy do kubelet/runtime áp. Đáp án ghi 'requests and limits' vì là phương án gần nhất.\n• A image, B restartPolicy, D serviceAccountName không ảnh hưởng chọn node. E labels chỉ ảnh hưởng nếu có nodeSelector/affinity — không phải yếu tố chính.",
-  "note": "Scheduler nhìn REQUESTS (CPU/mem) + taints/affinity. Limits không dùng để xếp lịch."
+  "note": "Scheduler nhìn REQUESTS (CPU/mem) + taints/affinity. Limits không dùng để xếp lịch.",
+  "srcDay": 2,
+  "topicDay": 6,
+  "topic": "Scheduler filter theo resource requests"
  },
  {
   "id": "D2-5",
-  "day": 2,
+  "day": 1,
   "q": "Which component is NOT part of the Kubernetes control plane?",
   "opts": [
    "kube-apiserver",
@@ -292,11 +337,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Control plane gồm: kube-apiserver, etcd, kube-scheduler, kube-controller-manager (+ cloud-controller-manager). kube-proxy chạy trên MỌI node (worker), lo network rules cho Service → không thuộc control plane.",
-  "note": "Node components: kubelet, kube-proxy, container runtime."
+  "note": "Node components: kubelet, kube-proxy, container runtime.",
+  "srcDay": 2,
+  "topicDay": 1,
+  "topic": "Control plane vs worker node"
  },
  {
   "id": "D2-6",
-  "day": 2,
+  "day": 8,
   "q": "What core benefit does containerization (e.g. using Docker or containerd) provide for application deployment?",
   "opts": [
    "Automatic scaling of applications",
@@ -311,11 +359,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Container đóng gói app + thư viện + dependency → chạy giống hệt nhau ở laptop, server test, production. Giải bài toán 'máy em chạy được mà'.\n• B sai và là bẫy: container DÙNG CHUNG kernel của host, không trừu tượng hóa kernel (máy ảo VM mới có kernel riêng).\n• A autoscaling, D service discovery: đó là việc của K8s (orchestrator), không phải bản thân container.\n• E: container không 'an toàn mặc định'.",
-  "note": "Container = consistent environment, chung kernel host. VM = kernel riêng."
+  "note": "Container = consistent environment, chung kernel host. VM = kernel riêng.",
+  "srcDay": 2,
+  "topicDay": 8,
+  "topic": "Lợi ích containerization"
  },
  {
   "id": "D2-7",
-  "day": 2,
+  "day": 5,
   "q": "What is the main advantage of using a declarative approach (e.g. YAML manifests) to manage Kubernetes resources?",
   "opts": [
    "It allows for more complex scripting logic",
@@ -330,11 +381,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Declarative: chỉ khai báo KẾT QUẢ muốn có (YAML: replicas: 3), K8s tự tính các bước và controller tự kéo thực tế về cho khớp. Ví dụ Grab: nhập điểm đến, không chỉ từng ngã rẽ.\n• E (lần trước anh chọn): declarative dùng cho mọi loại resource, không 'chỉ pod 1 container'.\n• A 'scripting phức tạp' là đặc điểm imperative. B: không ai sửa thẳng etcd. D: không nhanh hơn.",
-  "note": "Declarative = what (desired state), not how. Đáp án có 'reconcile/desired state' gần như luôn đúng."
+  "note": "Declarative = what (desired state), not how. Đáp án có 'reconcile/desired state' gần như luôn đúng.",
+  "srcDay": 2,
+  "topicDay": 5,
+  "topic": "Declarative vs imperative"
  },
  {
   "id": "D2-8",
-  "day": 2,
+  "day": 3,
   "q": "What does a ReplicaSet ensure in Kubernetes?",
   "opts": [
    "That a Pod runs on every node",
@@ -349,11 +403,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "ReplicaSet giữ cho luôn có ĐÚNG N bản sao pod đang chạy: thiếu thì tạo, thừa thì xóa.\n• A mỗi node 1 pod = DaemonSet. C stable network ID = StatefulSet. D traffic ngoài = Service/Ingress. E affinity = scheduler.\n• Thực tế ít khi tạo ReplicaSet trực tiếp: Deployment tạo và quản ReplicaSet giúp.",
-  "note": "ReplicaSet = đủ số replica. Deployment = ReplicaSet + rolling update."
+  "note": "ReplicaSet = đủ số replica. Deployment = ReplicaSet + rolling update.",
+  "srcDay": 2,
+  "topicDay": 3,
+  "topic": "ReplicaSet"
  },
  {
   "id": "D2-9",
-  "day": 2,
+  "day": 4,
   "q": "If you need to run a batch job that completes and then terminates, which Kubernetes workload resource is most suitable?",
   "opts": [
    "Deployment",
@@ -368,7 +425,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Việc chạy xong rồi THOÁT (batch, migrate DB, tính báo cáo) → Job: tạo pod, chạy tới khi thành công đủ số lần, xong thì dừng. Chạy theo lịch (cron) → CronJob.\n• Deployment/StatefulSet/DaemonSet đều cho app chạy MÃI; pod thoát là bị tạo lại. Service không chạy gì.",
-  "note": "Chạy 1 lần rồi xong → Job · theo lịch → CronJob."
+  "note": "Chạy 1 lần rồi xong → Job · theo lịch → CronJob.",
+  "srcDay": 2,
+  "topicDay": 4,
+  "topic": "Job"
  },
  {
   "id": "D2-10",
@@ -387,11 +447,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Desired state = cấu hình người dùng KHAI BÁO cho resource (file YAML gửi lên apiserver, lưu ở etcd). Ví dụ 'tôi muốn 3 pod nginx 1.25'.\n• A (lần trước anh chọn) là bẫy: 'trạng thái hoạt động hiện tại' = ACTUAL/current state — chính là cái ngược lại.\n• C metrics, D log, E network policy: không phải định nghĩa desired state.",
-  "note": "Desired = cái anh khai báo · Actual/current = cái đang chạy thật. Controller kéo actual → desired."
+  "note": "Desired = cái anh khai báo · Actual/current = cái đang chạy thật. Controller kéo actual → desired.",
+  "srcDay": 2,
+  "topicDay": 2,
+  "topic": "Desired state và control loop"
  },
  {
   "id": "D2-11",
-  "day": 2,
+  "day": 8,
   "q": "Which OCI specification defines the format of a container image?",
   "opts": [
    "Runtime Specification",
@@ -406,11 +469,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "OCI (Open Container Initiative) có 3 spec: Image Spec (định dạng image — câu này), Runtime Spec (cách chạy container), Distribution Spec (cách đẩy/kéo image qua registry).\n• Không có 'Network Spec' hay 'Storage Spec' trong OCI (network là CNI, storage là CSI — của CNCF/K8s).",
-  "note": "OCI = Image + Runtime + Distribution. CNI/CSI/CRI là interface của K8s, không phải OCI."
+  "note": "OCI = Image + Runtime + Distribution. CNI/CSI/CRI là interface của K8s, không phải OCI.",
+  "srcDay": 2,
+  "topicDay": 8,
+  "topic": "OCI Image Specification"
  },
  {
   "id": "D2-12",
-  "day": 2,
+  "day": 5,
   "q": "What is a key difference between kubectl apply -f <filename> and kubectl create -f <filename>?",
   "opts": [
    "apply is declarative, create is imperative",
@@ -425,11 +491,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Cả A và D đều nghe đúng — đây là câu khó. A đúng về khái niệm (apply declarative, create imperative), nhưng D là khác biệt KỸ THUẬT cụ thể: apply ghi annotation kubectl.kubernetes.io/last-applied-configuration lên object, lần sau so 3 phía (file mới · bản lần trước · trạng thái thật) để patch đúng chỗ, kể cả xóa field. create không lưu gì.\n• Lần trước anh chọn A: không sai về ý, nhưng đề muốn chi tiết cơ chế.\n• B ngược: create KHÔNG update được (báo AlreadyExists), apply thì được. C sai: apply không bỏ qua resource có sẵn, nó cập nhật. E ngược: apply mới là idempotent (chạy nhiều lần cùng kết quả).",
-  "note": "Khi 2 đáp án cùng đúng, chọn đáp án cụ thể/kỹ thuật hơn. apply = last-applied-configuration + idempotent."
+  "note": "Khi 2 đáp án cùng đúng, chọn đáp án cụ thể/kỹ thuật hơn. apply = last-applied-configuration + idempotent.",
+  "srcDay": 2,
+  "topicDay": 5,
+  "topic": "kubectl apply vs create"
  },
  {
   "id": "D2-13",
-  "day": 2,
+  "day": 4,
   "q": "What core benefit does a StatefulSet provide over a Deployment for applications like databases?",
   "opts": [
    "Automatic rolling updates by default",
@@ -444,11 +513,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "StatefulSet cho app có trạng thái (database, Kafka): mỗi pod có tên cố định và có thứ tự (db-0, db-1), DNS riêng ổn định, và mỗi pod một volume riêng (PVC) đi theo nó kể cả khi bị tạo lại.\n• A rolling update Deployment cũng có. B YAML không đơn giản hơn. D hostNetwork không liên quan. E không giới hạn replica khác.",
-  "note": "StatefulSet = stable ID + persistent storage riêng từng pod + thứ tự."
+  "note": "StatefulSet = stable ID + persistent storage riêng từng pod + thứ tự.",
+  "srcDay": 2,
+  "topicDay": 4,
+  "topic": "StatefulSet"
  },
  {
   "id": "D2-14",
-  "day": 2,
+  "day": 1,
   "q": "What is the primary role of the \"Controller Manager\" in Kubernetes?",
   "opts": [
    "Manages user authentication and authorization",
@@ -463,11 +535,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "kube-controller-manager chạy nhiều controller (Node, ReplicaSet, Deployment, Endpoints, Job...). Mỗi controller là 1 control loop: theo dõi qua apiserver, so actual với desired, lệch thì sửa.\n• A auth = apiserver. B expose API = apiserver. D = scheduler. E = etcd.",
-  "note": "controller-manager = các control loop điều chỉnh trạng thái cluster."
+  "note": "controller-manager = các control loop điều chỉnh trạng thái cluster.",
+  "srcDay": 2,
+  "topicDay": 1,
+  "topic": "kube-controller-manager"
  },
  {
   "id": "D2-15",
-  "day": 2,
+  "day": 6,
   "q": "What Kubernetes feature allows you to define constraints on which Nodes your Pods can run, based on Node labels?",
   "opts": [
    "NetworkPolicy",
@@ -482,11 +557,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Ràng buộc pod chạy trên node có label nào → nodeSelector (đơn giản, khớp label chính xác) hoặc nodeAffinity (biểu thức phong phú, có 'required' và 'preferred').\n• A NetworkPolicy = luật traffic. B ResourceQuota = trần tài nguyên tổng của namespace. D PodDisruptionBudget = số pod tối thiểu phải còn khi bảo trì. E LimitRange = default/min/max tài nguyên mỗi pod.",
-  "note": "Chọn node theo LABEL NODE → nodeSelector / nodeAffinity. Đẩy pod khỏi node → taint/toleration."
+  "note": "Chọn node theo LABEL NODE → nodeSelector / nodeAffinity. Đẩy pod khỏi node → taint/toleration.",
+  "srcDay": 2,
+  "topicDay": 6,
+  "topic": "nodeSelector / nodeAffinity"
  },
  {
   "id": "D2-16",
-  "day": 2,
+  "day": 3,
   "q": "What is the smallest and simplest deployable unit object created and managed by Kubernetes?",
   "opts": [
    "Node",
@@ -500,11 +578,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Đơn vị nhỏ nhất K8s tạo và quản lý là Pod.\n• Bẫy B: container nhỏ hơn nhưng K8s KHÔNG quản container trực tiếp. A Node là máy chứa pod. D Deployment là object cấp cao quản nhiều pod.",
-  "note": "Smallest deployable unit = Pod (không phải container)."
+  "note": "Smallest deployable unit = Pod (không phải container).",
+  "srcDay": 2,
+  "topicDay": 3,
+  "topic": "Pod"
  },
  {
   "id": "D2-17",
-  "day": 2,
+  "day": 1,
   "q": "Which Kubernetes component is responsible for watching for newly created Pods and assigning them to Nodes?",
   "opts": [
    "kube-apiserver",
@@ -518,11 +599,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "'Watch pod mới tạo, gán vào node' → kube-scheduler. Nó chỉ quyết định node nào (ghi nodeName qua apiserver), kubelet trên node đó mới chạy.",
-  "note": "Assign/schedule pod → scheduler."
+  "note": "Assign/schedule pod → scheduler.",
+  "srcDay": 2,
+  "topicDay": 1,
+  "topic": "kube-scheduler"
  },
  {
   "id": "D2-18",
-  "day": 2,
+  "day": 1,
   "q": "What is the primary function of the kubelet component?",
   "opts": [
    "Storing cluster state",
@@ -536,11 +620,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "kubelet chạy trên mỗi node: nhận PodSpec từ apiserver, ra lệnh cho container runtime (containerd/CRI-O) chạy container, theo dõi health, báo trạng thái về.\n• B (lần trước anh chọn) là bẫy kinh điển: xếp pod lên node là SCHEDULER. kubelet chỉ chạy pod đã được gán cho node của nó.\n• A = etcd, D = apiserver.",
-  "note": "scheduler chọn node · kubelet chạy pod. Đề rất hay tráo hai vai này."
+  "note": "scheduler chọn node · kubelet chạy pod. Đề rất hay tráo hai vai này.",
+  "srcDay": 2,
+  "topicDay": 1,
+  "topic": "kubelet"
  },
  {
   "id": "D2-19",
-  "day": 2,
+  "day": 1,
   "q": "Which component acts as the central control plane and exposes the Kubernetes API?",
   "opts": [
    "kube-proxy",
@@ -554,11 +641,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Trung tâm control plane, expose Kubernetes API → kube-apiserver.\n• A kube-proxy ở node. C etcd chỉ lưu. D controller-manager chạy control loop.",
-  "note": "'exposes the Kubernetes API' → apiserver."
+  "note": "'exposes the Kubernetes API' → apiserver.",
+  "srcDay": 2,
+  "topicDay": 1,
+  "topic": "kube-apiserver"
  },
  {
   "id": "D2-20",
-  "day": 2,
+  "day": 1,
   "q": "What is the primary role of etcd in a Kubernetes cluster?",
   "opts": [
    "Running application containers",
@@ -572,11 +662,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "etcd = key-value store nhất quán, có HA, lưu toàn bộ dữ liệu cluster. Mất etcd = mất cluster → luôn backup.",
-  "note": "etcd = storing cluster state. Chỉ apiserver nói chuyện trực tiếp với etcd."
+  "note": "etcd = storing cluster state. Chỉ apiserver nói chuyện trực tiếp với etcd.",
+  "srcDay": 2,
+  "topicDay": 1,
+  "topic": "etcd"
  },
  {
   "id": "D2-21",
-  "day": 2,
+  "day": 3,
   "q": "Which Kubernetes resource is typically used to manage stateless applications by ensuring a specified number of Pod replicas are running?",
   "opts": [
    "StatefulSet",
@@ -590,11 +683,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "App STATELESS (web, API, không lưu dữ liệu trên pod) + giữ đủ N replica → Deployment. Deployment quản ReplicaSet và thêm rolling update / rollback.\n• A StatefulSet (lần trước anh chọn) dành cho STATEFUL. B DaemonSet mỗi node 1 pod. D Job chạy xong thì dừng.",
-  "note": "stateless → Deployment · stateful → StatefulSet."
+  "note": "stateless → Deployment · stateful → StatefulSet.",
+  "srcDay": 2,
+  "topicDay": 3,
+  "topic": "Deployment"
  },
  {
   "id": "D2-22",
-  "day": 2,
+  "day": 8,
   "q": "What type of software package bundles application code with all its dependencies, libraries, and configuration files?",
   "opts": [
    "Virtual Machine",
@@ -608,11 +704,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Gói code + toàn bộ dependency, thư viện, config → Container (chính xác hơn là container image).\n• A Virtual Machine (lần trước anh chọn): VM đóng gói cả hệ điều hành + kernel riêng, nặng hơn nhiều — không phải định nghĩa 'gói app + dependency'. C OS, D Serverless không đúng.",
-  "note": "App + dependency → container/container image. VM = cả OS."
+  "note": "App + dependency → container/container image. VM = cả OS.",
+  "srcDay": 2,
+  "topicDay": 8,
+  "topic": "Container"
  },
  {
   "id": "D2-23",
-  "day": 2,
+  "day": 1,
   "q": "In Kubernetes, what is the process of assigning Pods to Nodes called?",
   "opts": [
    "Replication",
@@ -626,11 +725,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Quá trình gán pod vào node gọi là Scheduling (do kube-scheduler).\n• Orchestration là khái niệm rộng (toàn bộ việc điều phối container). Replication = nhân bản. Deployment là một object.",
-  "note": "Gán pod → node = scheduling."
+  "note": "Gán pod → node = scheduling.",
+  "srcDay": 2,
+  "topicDay": 1,
+  "topic": "Scheduling"
  },
  {
   "id": "D2-24",
-  "day": 2,
+  "day": 8,
   "q": "Which of these is a standard specified by the OCI (Open Container Initiative)?",
   "opts": [
    "Docker",
@@ -644,11 +746,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Chuẩn do OCI ban hành: Image Specification (và Runtime, Distribution).\n• Docker là sản phẩm/công ty, Kubernetes là dự án CNCF, Istio là service mesh — đều không phải 'standard của OCI'.",
-  "note": "OCI = chuẩn image/runtime/distribution, không phải sản phẩm."
+  "note": "OCI = chuẩn image/runtime/distribution, không phải sản phẩm.",
+  "srcDay": 2,
+  "topicDay": 8,
+  "topic": "OCI standards"
  },
  {
   "id": "D2-25",
-  "day": 2,
+  "day": 4,
   "q": "If you need a Pod to run on every single Node in the cluster (or a subset), which controller is most suitable?",
   "opts": [
    "Deployment",
@@ -662,11 +767,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Mỗi node (hoặc một nhóm node) chạy đúng 1 bản pod → DaemonSet. Dùng cho agent cấp node: thu log (Fluent Bit), monitoring (node-exporter), CNI, kube-proxy.\n• B StatefulSet (lần trước anh chọn) = stable ID + storage, không dính gì tới 'mỗi node'. A Deployment rải pod theo số replica, không đảm bảo mỗi node 1. D Job chạy xong dừng.",
-  "note": "every node / mỗi node 1 pod / agent log, monitoring → DaemonSet."
+  "note": "every node / mỗi node 1 pod / agent log, monitoring → DaemonSet.",
+  "srcDay": 2,
+  "topicDay": 4,
+  "topic": "DaemonSet"
  },
  {
   "id": "D2-26",
-  "day": 2,
+  "day": 4,
   "q": "What is a primary difference between a Deployment and a StatefulSet?",
   "opts": [
    "StatefulSets manage Pods",
@@ -680,11 +788,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Khác biệt chính: StatefulSet cho pod tên/ID ổn định và có thứ tự (+ storage riêng); Deployment pod tên ngẫu nhiên, thay thế được cho nhau.\n• A: cả hai đều quản pod, không phải khác biệt. B (lần trước anh chọn) ngược: database dùng StatefulSet. D: Deployment không đặc trưng bởi PV.",
-  "note": "Deployment: pod 'như nhau, thay thế được' · StatefulSet: pod 'có tên, có thứ tự, có ổ riêng'."
+  "note": "Deployment: pod 'như nhau, thay thế được' · StatefulSet: pod 'có tên, có thứ tự, có ổ riêng'.",
+  "srcDay": 2,
+  "topicDay": 4,
+  "topic": "StatefulSet vs Deployment"
  },
  {
   "id": "D2-27",
-  "day": 2,
+  "day": 3,
   "q": "What design pattern involves running an additional container within a Pod to provide auxiliary functions (like logging or monitoring) to the main application container?",
   "opts": [
    "Init Container",
@@ -698,7 +809,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Container phụ chạy CÙNG LÚC với container chính trong cùng Pod để hỗ trợ (đẩy log, proxy mTLS như Envoy của Istio, sync config) → Sidecar.\n• C Ephemeral container (lần trước anh chọn): chỉ gắn TẠM vào pod đang chạy để debug (kubectl debug), không phải phần thường trực của app.\n• A Init Container cũng là bẫy: chạy TRƯỚC và phải XONG rồi container chính mới khởi động (chuẩn bị dữ liệu, chờ DB) — không chạy song song. D không phải pattern chuẩn.",
-  "note": "Init = chạy trước rồi thoát · Sidecar = chạy song song suốt đời pod · Ephemeral = gắn tạm để debug."
+  "note": "Init = chạy trước rồi thoát · Sidecar = chạy song song suốt đời pod · Ephemeral = gắn tạm để debug.",
+  "srcDay": 2,
+  "topicDay": 3,
+  "topic": "Sidecar container"
  },
  {
   "id": "D2-28",
@@ -716,11 +830,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Cơ chế giữ desired state = control loop / reconciliation: controller lặp mãi 'quan sát → so sánh actual với desired → sửa lệch'. Giống điều hòa: đặt 25°C, máy tự đo và chỉnh liên tục.\n• A imperative ngược hẳn declarative. C manual scaling, D direct node access đều là thao tác tay.\n• Lần trước anh bỏ trống câu này.",
-  "note": "Self-healing / giữ desired state → control loop (reconciliation)."
+  "note": "Self-healing / giữ desired state → control loop (reconciliation).",
+  "srcDay": 2,
+  "topicDay": 2,
+  "topic": "Control loop / reconciliation"
  },
  {
   "id": "D2-29",
-  "day": 2,
+  "day": 6,
   "q": "What is the primary benefit of `Node Affinity` (soft or hard) over `nodeSelector` in Kubernetes scheduling?",
   "opts": [
    "It allows for more expressive and complex scheduling rules, including preference or anti-affinity.",
@@ -735,11 +852,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "nodeSelector chỉ khớp label chính xác kiểu 'phải có disktype=ssd'. Node Affinity mạnh hơn: toán tử In, NotIn, Exists, Gt...; có 'required' (bắt buộc) và 'preferred' (ưu tiên, không có thì vẫn xếp chỗ khác).\n• B ngược: affinity phức tạp hơn. C ngược: affinity linh hoạt hơn. D không chỉ cho stateful. E dàn đều pod là topologySpreadConstraints.\n• Lần trước anh bỏ trống — sẽ học kỹ ở Ngày 6 (Scheduling).",
-  "note": "Affinity = nodeSelector nâng cấp: biểu thức phong phú + soft (preferred)/hard (required)."
+  "note": "Affinity = nodeSelector nâng cấp: biểu thức phong phú + soft (preferred)/hard (required).",
+  "srcDay": 2,
+  "topicDay": 6,
+  "topic": "Node Affinity vs nodeSelector"
  },
  {
   "id": "D2-30",
-  "day": 2,
+  "day": 1,
   "q": "What does `etcd`'s role in supporting Kubernetes' desired state management?",
   "opts": [
    "It executes the Pods.",
@@ -754,11 +874,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "etcd là backing store HA cho mọi dữ liệu cluster; controller (qua apiserver) watch thay đổi trên dữ liệu đó để reconcile actual về desired. Không có etcd thì không còn 'desired state' nào để giữ.\n• A chạy pod = kubelet. C network = CNI/kube-proxy. D health check node = node controller/kubelet. E log API request = audit log của apiserver.",
-  "note": "etcd giữ desired state → controller dựa vào đó để reconcile."
+  "note": "etcd giữ desired state → controller dựa vào đó để reconcile.",
+  "srcDay": 2,
+  "topicDay": 1,
+  "topic": "etcd"
  },
  {
   "id": "D2-31",
-  "day": 2,
+  "day": 4,
   "q": "Which Kubernetes object is used to define a set of Pods that have stable network identities and persistent storage for each replica, making it suitable for stateful applications?",
   "opts": [
    "Deployment",
@@ -773,11 +896,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Bộ pod có network identity ổn định + persistent storage riêng cho mỗi replica → StatefulSet (đáp án E nằm cuối, dễ bỏ sót).\n• C DaemonSet (lần trước anh chọn): mỗi node 1 pod, không liên quan identity/storage. A Deployment, B ReplicaSet: pod thay thế được, tên ngẫu nhiên. D Job: chạy xong dừng.",
-  "note": "stable network identity / persistent storage per replica → StatefulSet. Đọc hết đến đáp án E."
+  "note": "stable network identity / persistent storage per replica → StatefulSet. Đọc hết đến đáp án E.",
+  "srcDay": 2,
+  "topicDay": 4,
+  "topic": "StatefulSet"
  },
  {
   "id": "D2-32",
-  "day": 2,
+  "day": 4,
   "q": "What is the primary purpose of a `LimitRange` in Kubernetes?",
   "opts": [
    "To define the maximum number of Pods allowed in a Namespace.",
@@ -792,11 +918,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "LimitRange áp cho TỪNG pod/container trong 1 namespace: đặt default requests/limits (nếu pod không khai báo) và min/max cho phép.\n• A là bẫy: 'tối đa bao nhiêu pod trong namespace' = ResourceQuota (trần TỔNG của cả namespace). C = NetworkPolicy. D = Ingress. E = PriorityClass.",
-  "note": "LimitRange = mỗi pod (default/min/max) · ResourceQuota = tổng cả namespace."
+  "note": "LimitRange = mỗi pod (default/min/max) · ResourceQuota = tổng cả namespace.",
+  "srcDay": 2,
+  "topicDay": 4,
+  "topic": "LimitRange"
  },
  {
   "id": "D2-33",
-  "day": 2,
+  "day": 11,
   "q": "What is the primary purpose of `kube-controller-manager`'s `endpoint-controller`?",
   "opts": [
    "To manage the creation of Pods.",
@@ -811,11 +940,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "Endpoints controller (trong controller-manager) theo dõi Service và Pod, cập nhật object Endpoints (bản mới là EndpointSlice) = danh sách IP:port của các pod KHỎE khớp selector của Service. kube-proxy đọc danh sách này để route traffic.\n• A tạo pod = ReplicaSet controller. C = scheduler. D = CNI thực thi NetworkPolicy. E = apiserver.",
-  "note": "Service → Endpoints/EndpointSlice (IP pod khỏe) → kube-proxy route."
+  "note": "Service → Endpoints/EndpointSlice (IP pod khỏe) → kube-proxy route.",
+  "srcDay": 2,
+  "topicDay": 11,
+  "topic": "Endpoints và Service selector"
  },
  {
   "id": "D2-34",
-  "day": 2,
+  "day": 13,
   "q": "What does the `IngressClass` resource in Kubernetes primarily define?",
   "opts": [
    "The type of external load balancer to use for an Ingress.",
@@ -830,11 +962,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "IngressClass cho biết Ingress nào do Ingress Controller nào xử lý (nginx, Traefik, HAProxy...) — cho phép nhiều controller cùng tồn tại trong 1 cluster. Ingress chọn qua field ingressClassName.\n• A: không định nghĩa loại load balancer cloud. C hostnames nằm trong rules của Ingress. D, E không liên quan.",
-  "note": "IngressClass = gắn Ingress với controller cụ thể."
+  "note": "IngressClass = gắn Ingress với controller cụ thể.",
+  "srcDay": 2,
+  "topicDay": 13,
+  "topic": "IngressClass / Ingress controller"
  },
  {
   "id": "D2-35",
-  "day": 2,
+  "day": 5,
   "q": "Which Kubernetes object is used to define custom, cluster-wide configurations that apply to multiple Pods, often used for injecting sidecars or enforcing policies?",
   "opts": [
    "ConfigMap",
@@ -849,11 +984,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": "CRD (CustomResourceDefinition) mở rộng Kubernetes API bằng một KIND mới (ví dụ Certificate của cert-manager, VirtualService của Istio); kèm controller/operator để xử lý.\n• Lưu ý thật thà: đề nguồn này hơi lệch. Việc 'inject sidecar' thực tế do MutatingAdmissionWebhook (E) làm — Istio dùng webhook để chèn Envoy. Khi thi thật: hỏi 'định nghĩa loại resource mới / mở rộng API' → CRD; hỏi 'sửa/chèn vào object lúc tạo' → mutating admission webhook.\n• A ConfigMap / B Secret: cấu hình cho pod, không mở rộng API. D PodTemplate: mẫu pod trong controller.",
-  "note": "Extend API / custom resource → CRD · chèn sidecar lúc tạo pod → MutatingAdmissionWebhook."
+  "note": "Extend API / custom resource → CRD · chèn sidecar lúc tạo pod → MutatingAdmissionWebhook.",
+  "srcDay": 2,
+  "topicDay": 5,
+  "topic": "CRD"
  },
  {
   "id": "D3-0",
-  "day": 3,
+  "day": 11,
   "q": "What is the primary role of the `Service` object's `selector` field?",
   "opts": [
    "To select which nodes the Service should run on.",
@@ -868,11 +1006,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 11,
+  "topic": "Service selector"
  },
  {
   "id": "D3-1",
-  "day": 3,
+  "day": 10,
   "q": "What is the main challenge with `HostAliases` in a Pod definition?",
   "opts": [
    "They provide insecure DNS resolution.",
@@ -887,11 +1028,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 0,
+  "topic": "HostAliases",
+  "outside": true
  },
  {
   "id": "D3-2",
-  "day": 3,
+  "day": 15,
   "q": "What is the primary purpose of `Kubernetes Admission Controllers`?",
   "opts": [
    "To route network traffic between Pods.",
@@ -906,7 +1051,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 15,
+  "topic": "Admission controllers"
  },
  {
   "id": "D3-3",
@@ -925,11 +1073,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 3,
+  "topic": "Labels và selectors"
  },
  {
   "id": "D3-4",
-  "day": 3,
+  "day": 6,
   "q": "What is the primary purpose of `kube-scheduler`'s `taints` and `tolerations`?",
   "opts": [
    "To define resource limits for Pods.",
@@ -944,11 +1095,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 6,
+  "topic": "Taints và tolerations"
  },
  {
   "id": "D3-5",
-  "day": 3,
+  "day": 11,
   "q": "Which Kubernetes object defines a logical set of Pods and a policy to access them, but does not create or manage the Pods themselves?",
   "opts": [
    "Pod",
@@ -963,11 +1117,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 11,
+  "topic": "Service"
  },
  {
   "id": "D3-6",
-  "day": 3,
+  "day": 14,
   "q": "What is the primary benefit of `Ephemeral Volumes` (e.g., `emptyDir` or `CSI ephemeral volumes`)?",
   "opts": [
    "They provide long-term, persistent storage for stateful applications.",
@@ -982,11 +1139,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 14,
+  "topic": "emptyDir / ephemeral volume"
  },
  {
   "id": "D3-7",
-  "day": 3,
+  "day": 10,
   "q": "What is the primary benefit of using `Readiness Gates` in Kubernetes?",
   "opts": [
    "To control the order of container startup within a Pod.",
@@ -1001,11 +1161,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 0,
+  "topic": "Readiness Gates",
+  "outside": true
  },
  {
   "id": "D3-8",
-  "day": 3,
+  "day": 6,
   "q": "What is the primary purpose of `kube-scheduler`'s `tolerations`?",
   "opts": [
    "To add specific labels to nodes.",
@@ -1020,11 +1184,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 6,
+  "topic": "Tolerations"
  },
  {
   "id": "D3-9",
-  "day": 3,
+  "day": 5,
   "q": "What is the primary role of a `Custom Resource Definition` (CRD) in Kubernetes?",
   "opts": [
    "To provide persistent storage for applications.",
@@ -1039,11 +1206,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 5,
+  "topic": "CRD"
  },
  {
   "id": "D3-10",
-  "day": 3,
+  "day": 7,
   "q": "What does it mean for a Pod to be in a `CrashLoopBackOff` state?",
   "opts": [
    "The Pod has successfully completed its task and terminated.",
@@ -1058,11 +1228,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 7,
+  "topic": "CrashLoopBackOff"
  },
  {
   "id": "D3-11",
-  "day": 3,
+  "day": 10,
   "q": "What is the main purpose of `kube-scheduler` 's `preemption` mechanism?",
   "opts": [
    "To ensure high-priority Pods get scheduled quickly by evicting lower-priority Pods if necessary.",
@@ -1077,11 +1250,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 0,
+  "topic": "Scheduler preemption / PriorityClass",
+  "outside": true
  },
  {
   "id": "D3-12",
-  "day": 3,
+  "day": 10,
   "q": "What is the primary function of the `Kubernetes Dashboard` (if installed)?",
   "opts": [
    "To manage underlying cloud infrastructure.",
@@ -1096,11 +1273,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 0,
+  "topic": "Kubernetes Dashboard",
+  "outside": true
  },
  {
   "id": "D3-13",
-  "day": 3,
+  "day": 11,
   "q": "What is the main reason for Kubernetes to use `CoreDNS` (or kube-dns) within the cluster?",
   "opts": [
    "To provide external DNS resolution for applications outside the cluster.",
@@ -1115,7 +1296,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 11,
+  "topic": "CoreDNS service discovery"
  },
  {
   "id": "D3-14",
@@ -1134,11 +1318,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 3,
+  "topic": "ReplicaSet giữ số replica"
  },
  {
   "id": "D3-15",
-  "day": 3,
+  "day": 13,
   "q": "Which Kubernetes resource is used to provide service-level load balancing of external HTTP/S traffic to multiple Services based on hostnames or URL paths?",
   "opts": [
    "Service",
@@ -1153,11 +1340,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 13,
+  "topic": "Ingress"
  },
  {
   "id": "D3-16",
-  "day": 3,
+  "day": 1,
   "q": "What is the primary purpose of the `Node` controller in the `kube-controller-manager`?",
   "opts": [
    "To manage the lifecycle of Pods.",
@@ -1172,11 +1362,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 1,
+  "topic": "kube-controller-manager: Node controller"
  },
  {
   "id": "D3-17",
-  "day": 3,
+  "day": 21,
   "q": "When performing `rolling updates` with a Kubernetes Deployment, what parameter controls the maximum number of Pods that can be unavailable during the update?",
   "opts": [
    "`minReadySeconds`",
@@ -1191,11 +1384,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 21,
+  "topic": "Rolling Update: maxUnavailable"
  },
  {
   "id": "D3-18",
-  "day": 3,
+  "day": 4,
   "q": "What is the primary purpose of `health checks` (Liveness and Readiness Probes) in Kubernetes?",
   "opts": [
    "To reduce the network latency of Pods.",
@@ -1210,11 +1406,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 4,
+  "topic": "Probes: liveness, readiness"
  },
  {
   "id": "D3-19",
-  "day": 3,
+  "day": 5,
   "q": "What is the primary benefit of using `Kubernetes Namespaces` for organizing resources?",
   "opts": [
    "They provide isolated kernel namespaces for containers.",
@@ -1229,11 +1428,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 5,
+  "topic": "Namespace"
  },
  {
   "id": "D3-20",
-  "day": 3,
+  "day": 8,
   "q": "What is the primary role of the `kubelet`'s `CRI` (Container Runtime Interface) implementation?",
   "opts": [
    "To manage network policies for Pods.",
@@ -1248,11 +1450,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 8,
+  "topic": "CRI"
  },
  {
   "id": "D3-21",
-  "day": 3,
+  "day": 1,
   "q": "What is the significance of `etcd` in the Kubernetes control plane?",
   "opts": [
    "It runs the user applications.",
@@ -1267,11 +1472,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 1,
+  "topic": "etcd"
  },
  {
   "id": "D3-22",
-  "day": 3,
+  "day": 4,
   "q": "What is a common use case for a `DaemonSet` in Kubernetes?",
   "opts": [
    "Running a single instance of a database for high availability.",
@@ -1286,11 +1494,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 4,
+  "topic": "DaemonSet"
  },
  {
   "id": "D3-23",
-  "day": 3,
+  "day": 6,
   "q": "What is the primary purpose of `kube-scheduler`'s `Node Selectors` and `Node Affinity`?",
   "opts": [
    "To randomly select a node for a Pod.",
@@ -1305,11 +1516,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 6,
+  "topic": "nodeSelector và Node Affinity"
  },
  {
   "id": "D3-24",
-  "day": 3,
+  "day": 8,
   "q": "What is the main benefit of `Containerization` in terms of dependency management?",
   "opts": [
    "It simplifies application code by removing dependencies.",
@@ -1324,11 +1538,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 8,
+  "topic": "Containerization: đóng gói dependency"
  },
  {
   "id": "D3-25",
-  "day": 3,
+  "day": 11,
   "q": "What is the main purpose of `kubectl expose`?",
   "opts": [
    "To create a Deployment resource.",
@@ -1343,11 +1560,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 11,
+  "topic": "Service, kubectl expose"
  },
  {
   "id": "D3-26",
-  "day": 3,
+  "day": 4,
   "q": "Which type of Kubernetes resource is typically used for running scheduled tasks like daily backups or nightly reports?",
   "opts": [
    "Deployment",
@@ -1362,11 +1582,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 4,
+  "topic": "CronJob"
  },
  {
   "id": "D3-27",
-  "day": 3,
+  "day": 1,
   "q": "What is the primary role of the `Kubelet` in a Kubernetes worker node?",
   "opts": [
    "To store the cluster's desired state.",
@@ -1381,11 +1604,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 1,
+  "topic": "kubelet"
  },
  {
   "id": "D3-28",
-  "day": 3,
+  "day": 4,
   "q": "What is the purpose of `readiness probes` in a Pod's lifecycle?",
   "opts": [
    "To determine if the container is still alive and restart it if it fails.",
@@ -1400,11 +1626,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 4,
+  "topic": "Readiness probe"
  },
  {
   "id": "D3-29",
-  "day": 3,
+  "day": 7,
   "q": "What is the function of `resource requests` and `limits` in a Kubernetes Pod definition?",
   "opts": [
    "To define the maximum number of Pod replicas.",
@@ -1419,11 +1648,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 7,
+  "topic": "requests và limits"
  },
  {
   "id": "D3-30",
-  "day": 3,
+  "day": 5,
   "q": "What is the primary benefit of using `Kubernetes Custom Resource Definitions` (CRDs)?",
   "opts": [
    "They allow you to define new types of resources that extend the Kubernetes API, enabling custom controllers (Operators) to manage complex applications and workflows.",
@@ -1438,11 +1670,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 5,
+  "topic": "CRD và Operator"
  },
  {
   "id": "D3-31",
-  "day": 3,
+  "day": 11,
   "q": "What is the primary role of `kube-proxy` in a Kubernetes cluster with `iptables` mode?",
   "opts": [
    "To manage the lifecycle of Pods.",
@@ -1457,7 +1692,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 11,
+  "topic": "kube-proxy chuyển traffic Service"
  },
  {
   "id": "D3-32",
@@ -1475,11 +1713,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 3,
+  "topic": "Sidecar container"
  },
  {
   "id": "D3-33",
-  "day": 3,
+  "day": 5,
   "q": "Several departments have requested a partition with their own users and quotas on the corporate Kubernetes cluster. Which of the following can help?",
   "opts": [
    "Namespaced runtime",
@@ -1493,11 +1734,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 5,
+  "topic": "Namespace cho multi-tenant"
  },
  {
   "id": "D3-34",
-  "day": 3,
+  "day": 4,
   "q": "There are three Nodes in a cluster, and want to run exactly one replica of a Pod on each Node. Prefer to automatically create a replica on any new Nodes when they are added. Which Kubernetes resource should you use?",
   "opts": [
    "DaemonSet",
@@ -1512,11 +1756,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 4,
+  "topic": "DaemonSet"
  },
  {
   "id": "D3-35",
-  "day": 3,
+  "day": 8,
   "q": "What Linux feature is used to provide isolation for containers?",
   "opts": [
    "Processes",
@@ -1530,7 +1777,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 3,
+  "topicDay": 8,
+  "topic": "cgroups và namespaces"
  },
  {
   "id": "D4-0",
@@ -1547,11 +1797,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 4,
+  "topic": "StatefulSet + Headless Service"
  },
  {
   "id": "D4-1",
-  "day": 4,
+  "day": 9,
   "q": "What command can you use to get documentation about a resource type from the command line?",
   "opts": [
    "kubectl api-resources",
@@ -1565,11 +1818,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 9,
+  "topic": "kubectl explain"
  },
  {
   "id": "D4-2",
-  "day": 4,
+  "day": 3,
   "q": "What is the smallest possible unit in Kubernetes to run a container?",
   "opts": [
    "pod",
@@ -1583,11 +1839,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 3,
+  "topic": "Pod là đơn vị nhỏ nhất"
  },
  {
   "id": "D4-3",
-  "day": 4,
+  "day": 9,
   "q": "What command is used to get documentation about a Kubernetes resource type?",
   "opts": [
    "alias k='kubectl' k api-resources",
@@ -1601,11 +1860,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 9,
+  "topic": "kubectl explain"
  },
  {
   "id": "D4-4",
-  "day": 4,
+  "day": 16,
   "q": "Which Kubernetes resource type allows defining which pods are isolated when it comes to networking?",
   "opts": [
    "Network policy",
@@ -1619,11 +1881,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 16,
+  "topic": "NetworkPolicy"
  },
  {
   "id": "D4-5",
-  "day": 4,
+  "day": 10,
   "q": "What feature is used for selecting the container runtime configuration?",
   "opts": [
    "RuntimeClass",
@@ -1637,11 +1902,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 0,
+  "topic": "RuntimeClass",
+  "outside": true
  },
  {
   "id": "D4-6",
-  "day": 4,
+  "day": 17,
   "q": "How to get the logs of the previously terminated nginx container from the web pod?",
   "opts": [
    "kubectl logs -p -c nginx web",
@@ -1655,11 +1924,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 17,
+  "topic": "kubectl logs --previous"
  },
  {
   "id": "D4-7",
-  "day": 4,
+  "day": 1,
   "q": "What is container runtime?",
   "opts": [
    "The amount of time it takes a container to execute",
@@ -1673,11 +1945,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 1,
+  "topic": "Container runtime"
  },
  {
   "id": "D4-8",
-  "day": 4,
+  "day": 9,
   "q": "kubeadm is an administrative dashboard for kubernetes",
   "opts": [
    "False",
@@ -1689,11 +1964,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 9,
+  "topic": "kubeadm"
  },
  {
   "id": "D4-9",
-  "day": 4,
+  "day": 8,
   "q": "A ________ is a ready-to-run software package, containing everything needed to run an application.",
   "opts": [
    "Container Repository",
@@ -1707,11 +1985,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 8,
+  "topic": "Container image"
  },
  {
   "id": "D4-10",
-  "day": 4,
+  "day": 5,
   "q": "To specify a Kubernetes object which language is used?",
   "opts": [
    "JSON",
@@ -1726,11 +2007,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 5,
+  "topic": "Manifest YAML"
  },
  {
   "id": "D4-11",
-  "day": 4,
+  "day": 10,
   "q": "Which is NOT a use case for the Kubernetes dashboard?",
   "opts": [
    "Troubleshooting any issues with applications",
@@ -1744,11 +2028,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 0,
+  "topic": "Kubernetes Dashboard",
+  "outside": true
  },
  {
   "id": "D4-12",
-  "day": 4,
+  "day": 1,
   "q": "Various Container Orchestrator Systems (COS)?",
   "opts": [
    "Apache Mesos",
@@ -1762,11 +2050,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 1,
+  "topic": "Container orchestrator"
  },
  {
   "id": "D4-13",
-  "day": 4,
+  "day": 16,
   "q": "Which Kubernetes admission controller is essential for enforcing security policies by mutating or validating objects before they are persisted in etcd?",
   "opts": [
    "ResourceQuota",
@@ -1781,7 +2072,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 16,
+  "topic": "Admission controllers: Mutating webhook"
  },
  {
   "id": "D4-14",
@@ -1800,11 +2094,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 4,
+  "topic": "ConfigMap và Secret"
  },
  {
   "id": "D4-15",
-  "day": 4,
+  "day": 2,
   "q": "How does Kubernetes ensure high availability of the control plane in a production cluster?",
   "opts": [
    "By running multiple replicas of control plane components (e.g., kube-apiserver, etcd) across different nodes.",
@@ -1819,11 +2116,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 2,
+  "topic": "HA control plane"
  },
  {
   "id": "D4-16",
-  "day": 4,
+  "day": 10,
   "q": "Which Kubernetes feature helps prevent resource starvation by evicting lower-priority Pods when node resources are exhausted?",
   "opts": [
    "PodDisruptionBudget",
@@ -1838,11 +2138,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 0,
+  "topic": "PriorityClass và Preemption",
+  "outside": true
  },
  {
   "id": "D4-17",
-  "day": 4,
+  "day": 16,
   "q": "Which Kubernetes admission controller is responsible for mutating or validating objects before they are persisted, and can be dynamically configured at runtime?",
   "opts": [
    "NodeRestriction",
@@ -1857,11 +2161,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 16,
+  "topic": "MutatingAdmissionWebhook"
  },
  {
   "id": "D4-18",
-  "day": 4,
+  "day": 5,
   "q": "What is the primary function of the Kubernetes API Aggregation Layer?",
   "opts": [
    "To aggregate logs from all cluster components",
@@ -1876,7 +2183,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 5,
+  "topic": "Mở rộng Kubernetes API"
  },
  {
   "id": "D4-19",
@@ -1895,11 +2205,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 4,
+  "topic": "readinessProbe trong rolling update"
  },
  {
   "id": "D4-20",
-  "day": 4,
+  "day": 10,
   "q": "Which Kubernetes resource allows you to define a set of conditions under which a Pod can be evicted from a node during voluntary disruptions?",
   "opts": [
    "PodDisruptionBudget",
@@ -1914,11 +2227,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 0,
+  "topic": "PodDisruptionBudget",
+  "outside": true
  },
  {
   "id": "D4-21",
-  "day": 4,
+  "day": 16,
   "q": "What is the main difference between a ValidatingAdmissionWebhook and a MutatingAdmissionWebhook?",
   "opts": [
    "Validating webhooks can modify objects",
@@ -1933,7 +2250,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 16,
+  "topic": "Validating vs Mutating webhook"
  },
  {
   "id": "D4-22",
@@ -1952,11 +2272,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 4,
+  "topic": "StatefulSet: thứ tự Pod"
  },
  {
   "id": "D4-23",
-  "day": 4,
+  "day": 5,
   "q": "What is the primary purpose of a CustomResourceDefinition (CRD) in Kubernetes?",
   "opts": [
    "To define a new API resource type",
@@ -1971,11 +2294,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 5,
+  "topic": "CRD"
  },
  {
   "id": "D4-24",
-  "day": 4,
+  "day": 2,
   "q": "Which Kubernetes object is used to implement leader election for high availability of controllers?",
   "opts": [
    "Lease",
@@ -1990,11 +2316,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 2,
+  "topic": "Leader election, Lease"
  },
  {
   "id": "D4-25",
-  "day": 4,
+  "day": 21,
   "q": "What is the effect of setting spec.revisionHistoryLimit to 0 in a Deployment?",
   "opts": [
    "No rollbacks are possible",
@@ -2009,7 +2338,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 21,
+  "topic": "revisionHistoryLimit, rollback"
  },
  {
   "id": "D4-26",
@@ -2028,11 +2360,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 4,
+  "topic": "ConfigMap"
  },
  {
   "id": "D4-27",
-  "day": 4,
+  "day": 21,
   "q": "What is the effect of setting spec.strategy.type to Recreate in a Deployment?",
   "opts": [
    "Pods are updated one at a time",
@@ -2047,11 +2382,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 21,
+  "topic": "Chiến lược Recreate"
  },
  {
   "id": "D4-28",
-  "day": 4,
+  "day": 8,
   "q": "Which field in a PodSpec allows you to specify a container image pull policy?",
   "opts": [
    "imagePullPolicy",
@@ -2066,7 +2404,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 8,
+  "topic": "imagePullPolicy"
  },
  {
   "id": "D4-29",
@@ -2085,11 +2426,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 4,
+  "topic": "DaemonSet"
  },
  {
   "id": "D4-30",
-  "day": 4,
+  "day": 11,
   "q": "Which field in a Service resource specifies how traffic is routed to backend Pods?",
   "opts": [
    "selector",
@@ -2104,11 +2448,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 11,
+  "topic": "Service selector"
  },
  {
   "id": "D4-31",
-  "day": 4,
+  "day": 10,
   "q": "What is the effect of setting spec.terminationGracePeriodSeconds to 0 in a PodSpec?",
   "opts": [
    "Pods are terminated immediately",
@@ -2123,11 +2470,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 0,
+  "topic": "terminationGracePeriodSeconds",
+  "outside": true
  },
  {
   "id": "D4-32",
-  "day": 4,
+  "day": 6,
   "q": "Which Kubernetes resource allows you to define a set of rules for scheduling Pods based on node labels?",
   "opts": [
    "NodeAffinity",
@@ -2142,11 +2493,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 6,
+  "topic": "Node Affinity"
  },
  {
   "id": "D4-33",
-  "day": 4,
+  "day": 7,
   "q": "Which field in a PodSpec allows you to specify resource requests and limits for containers?",
   "opts": [
    "resources",
@@ -2161,11 +2515,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 7,
+  "topic": "resources requests/limits"
  },
  {
   "id": "D4-34",
-  "day": 4,
+  "day": 3,
   "q": "What is the effect of setting spec.replicas to 0 in a Deployment?",
   "opts": [
    "All Pods are deleted",
@@ -2180,11 +2537,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 3,
+  "topic": "Deployment replicas"
  },
  {
   "id": "D4-35",
-  "day": 4,
+  "day": 15,
   "q": "Which Kubernetes resource is used to manage access to the Kubernetes API for users and service accounts?",
   "opts": [
    "Role",
@@ -2199,11 +2559,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 4,
+  "topicDay": 15,
+  "topic": "RBAC RoleBinding"
  },
  {
   "id": "D5-0",
-  "day": 5,
+  "day": 21,
   "q": "What is the effect of setting spec.strategy.rollingUpdate.maxUnavailable to 100% in a Deployment?",
   "opts": [
    "All Pods can be unavailable during update",
@@ -2218,11 +2581,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 21,
+  "topic": "Rolling Update: maxUnavailable"
  },
  {
   "id": "D5-1",
-  "day": 5,
+  "day": 15,
   "q": "What is the primary function of the ClusterRole resource in Kubernetes?",
   "opts": [
    "To grant permissions cluster-wide",
@@ -2237,11 +2603,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 15,
+  "topic": "RBAC ClusterRole"
  },
  {
   "id": "D5-2",
-  "day": 5,
+  "day": 4,
   "q": "Which field in a PodSpec allows you to specify environment variables for containers?",
   "opts": [
    "env",
@@ -2256,11 +2625,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 4,
+  "topic": "env trong PodSpec, ConfigMap/Secret"
  },
  {
   "id": "D5-3",
-  "day": 5,
+  "day": 3,
   "q": "What is the effect of setting spec.strategy.type to RollingUpdate in a Deployment?",
   "opts": [
    "Pods are updated one at a time",
@@ -2275,11 +2647,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 3,
+  "topic": "Deployment RollingUpdate strategy"
  },
  {
   "id": "D5-4",
-  "day": 5,
+  "day": 4,
   "q": "What is the primary function of the LimitRange resource in Kubernetes?",
   "opts": [
    "To limit resource usage per Pod or Container",
@@ -2294,11 +2669,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 4,
+  "topic": "LimitRange"
  },
  {
   "id": "D5-5",
-  "day": 5,
+  "day": 10,
   "q": "Which field in a PodSpec allows you to specify the command to run in a container?",
   "opts": [
    "command",
@@ -2313,11 +2691,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 0,
+  "topic": "Field command trong container spec",
+  "outside": true
  },
  {
   "id": "D5-6",
-  "day": 5,
+  "day": 21,
   "q": "What is the effect of setting spec.strategy.rollingUpdate.maxSurge to 100% in a Deployment?",
   "opts": [
    "All new Pods are created before old ones are terminated",
@@ -2332,11 +2714,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 21,
+  "topic": "Rolling Update maxSurge"
  },
  {
   "id": "D5-7",
-  "day": 5,
+  "day": 6,
   "q": "What is the primary function of the PodAntiAffinity rule in Kubernetes?",
   "opts": [
    "To schedule Pods on the same node",
@@ -2351,11 +2736,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 6,
+  "topic": "Pod Anti-Affinity"
  },
  {
   "id": "D5-8",
-  "day": 5,
+  "day": 10,
   "q": "Which field in a PodSpec allows you to specify the working directory for a container?",
   "opts": [
    "workingDir",
@@ -2370,11 +2758,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 0,
+  "topic": "Field workingDir",
+  "outside": true
  },
  {
   "id": "D5-9",
-  "day": 5,
+  "day": 21,
   "q": "What is the effect of setting spec.strategy.rollingUpdate.maxUnavailable to 0 in a Deployment?",
   "opts": [
    "No Pods are unavailable during update",
@@ -2389,11 +2781,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 21,
+  "topic": "Rolling Update maxUnavailable"
  },
  {
   "id": "D5-10",
-  "day": 5,
+  "day": 15,
   "q": "Which Kubernetes resource is used to manage access to cluster-wide resources for users and service accounts?",
   "opts": [
    "Role",
@@ -2408,11 +2803,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 15,
+  "topic": "RBAC ClusterRoleBinding"
  },
  {
   "id": "D5-11",
-  "day": 5,
+  "day": 6,
   "q": "What is the primary function of the PodAffinity rule in Kubernetes?",
   "opts": [
    "To schedule Pods on the same node",
@@ -2427,11 +2825,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 6,
+  "topic": "Pod Affinity"
  },
  {
   "id": "D5-12",
-  "day": 5,
+  "day": 21,
   "q": "What is the effect of setting spec.strategy.rollingUpdate.maxSurge to 50% in a Deployment?",
   "opts": [
    "Half of the desired Pods are created before old ones are terminated",
@@ -2446,11 +2847,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 21,
+  "topic": "Rolling Update maxSurge"
  },
  {
   "id": "D5-13",
-  "day": 5,
+  "day": 6,
   "q": "Which Kubernetes resource allows you to define a set of rules for scheduling Pods based on other Pods' labels?",
   "opts": [
    "PodAffinity",
@@ -2465,11 +2869,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 6,
+  "topic": "Pod Affinity theo label"
  },
  {
   "id": "D5-14",
-  "day": 5,
+  "day": 21,
   "q": "What is the effect of setting spec.strategy.rollingUpdate.maxUnavailable to 50% in a Deployment?",
   "opts": [
    "Half of the desired Pods can be unavailable during update",
@@ -2484,11 +2891,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 21,
+  "topic": "Rolling Update maxUnavailable"
  },
  {
   "id": "D5-15",
-  "day": 5,
+  "day": 21,
   "q": "What is the effect of setting spec.strategy.rollingUpdate.maxSurge to 25% in a Deployment?",
   "opts": [
    "A quarter of the desired Pods are created before old ones are terminated",
@@ -2503,11 +2913,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 21,
+  "topic": "Rolling Update maxSurge"
  },
  {
   "id": "D5-16",
-  "day": 5,
+  "day": 6,
   "q": "Which Kubernetes resource allows you to define a set of rules for scheduling Pods based on node taints?",
   "opts": [
    "Toleration",
@@ -2522,11 +2935,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 6,
+  "topic": "Taint và Toleration"
  },
  {
   "id": "D5-17",
-  "day": 5,
+  "day": 10,
   "q": "What is the primary function of the PodPreset resource (deprecated) in Kubernetes?",
   "opts": [
    "To inject configuration into Pods",
@@ -2541,11 +2957,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 0,
+  "topic": "PodPreset (deprecated)",
+  "outside": true
  },
  {
   "id": "D5-18",
-  "day": 5,
+  "day": 10,
   "q": "Which field in a PodSpec allows you to specify the hostname for a Pod?",
   "opts": [
    "hostname",
@@ -2560,11 +2980,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 0,
+  "topic": "Field hostname của Pod",
+  "outside": true
  },
  {
   "id": "D5-19",
-  "day": 5,
+  "day": 10,
   "q": "What is the primary function of the PriorityClass resource in Kubernetes?",
   "opts": [
    "To define Pod restart policies",
@@ -2579,11 +3003,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 0,
+  "topic": "PriorityClass",
+  "outside": true
  },
  {
   "id": "D5-20",
-  "day": 5,
+  "day": 10,
   "q": "What is the effect of setting spec.ttlSecondsAfterFinished in a Job resource?",
   "opts": [
    "Job is deleted after specified seconds",
@@ -2598,11 +3026,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 0,
+  "topic": "Job ttlSecondsAfterFinished",
+  "outside": true
  },
  {
   "id": "D5-21",
-  "day": 5,
+  "day": 4,
   "q": "Which Kubernetes resource is used to schedule recurring Jobs?",
   "opts": [
    "CronJob",
@@ -2617,11 +3049,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 4,
+  "topic": "CronJob"
  },
  {
   "id": "D5-22",
-  "day": 5,
+  "day": 10,
   "q": "What is the primary function of the Finalizer in Kubernetes resources?",
   "opts": [
    "To prevent accidental deletion",
@@ -2636,11 +3071,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 0,
+  "topic": "Finalizer",
+  "outside": true
  },
  {
   "id": "D5-23",
-  "day": 5,
+  "day": 4,
   "q": "What is the effect of setting spec.completions to 1 and spec.parallelism to 3 in a Job resource?",
   "opts": [
    "Job runs three Pods in parallel",
@@ -2655,7 +3094,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 4,
+  "topic": "Job completions/parallelism"
  },
  {
   "id": "D5-24",
@@ -2674,11 +3116,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 5,
+  "topic": "CRD và Operator"
  },
  {
   "id": "D5-25",
-  "day": 5,
+  "day": 10,
   "q": "What is the primary function of the Lease resource in Kubernetes?",
   "opts": [
    "To manage leader election",
@@ -2693,11 +3138,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 0,
+  "topic": "Lease, leader election",
+  "outside": true
  },
  {
   "id": "D5-26",
-  "day": 5,
+  "day": 4,
   "q": "Which field in a StatefulSet ensures that Pods are updated in a controlled, sequential manner?",
   "opts": [
    "updateStrategy",
@@ -2712,11 +3161,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 4,
+  "topic": "StatefulSet updateStrategy"
  },
  {
   "id": "D5-27",
-  "day": 5,
+  "day": 4,
   "q": "What is the effect of setting spec.suspend to true in a CronJob resource?",
   "opts": [
    "CronJob is paused and does not schedule new Jobs",
@@ -2731,11 +3183,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 4,
+  "topic": "CronJob suspend"
  },
  {
   "id": "D5-28",
-  "day": 5,
+  "day": 10,
   "q": "What is the primary function of the PodPreset resource (deprecated)?",
   "opts": [
    "To inject configuration into Pods",
@@ -2750,11 +3205,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 0,
+  "topic": "PodPreset (deprecated)",
+  "outside": true
  },
  {
   "id": "D5-29",
-  "day": 5,
+  "day": 4,
   "q": "What is the effect of setting spec.parallelism to 0 in a Job resource?",
   "opts": [
    "No Pods are created",
@@ -2769,11 +3228,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 4,
+  "topic": "Job parallelism"
  },
  {
   "id": "D5-30",
-  "day": 5,
+  "day": 6,
   "q": "Which Kubernetes resource allows you to define a set of rules for scheduling Pods based on node affinity and anti-affinity?",
   "opts": [
    "Affinity",
@@ -2788,11 +3250,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 6,
+  "topic": "Affinity (node/pod)"
  },
  {
   "id": "D5-31",
-  "day": 5,
+  "day": 10,
   "q": "What is the primary function of the PodReadinessGate field in a PodSpec?",
   "opts": [
    "To add custom readiness conditions",
@@ -2807,11 +3272,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 0,
+  "topic": "Pod readinessGates",
+  "outside": true
  },
  {
   "id": "D5-32",
-  "day": 5,
+  "day": 4,
   "q": "Which of the following is a built-in Kubernetes resource for scheduling pods on nodes?",
   "opts": [
    "Deployment",
@@ -2825,11 +3294,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 4,
+  "topic": "DaemonSet"
  },
  {
   "id": "D5-33",
-  "day": 5,
+  "day": 11,
   "q": "What Kubernetes resource is used to expose an application running on a set of pods as a network service?",
   "opts": [
    "ReplicaSet",
@@ -2843,11 +3315,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 11,
+  "topic": "Service"
  },
  {
   "id": "D5-34",
-  "day": 5,
+  "day": 1,
   "q": "What is the primary component of a Kubernetes control plane that manages API requests?",
   "opts": [
    "Kube-scheduler",
@@ -2861,11 +3336,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 1,
+  "topic": "kube-apiserver"
  },
  {
   "id": "D5-35",
-  "day": 5,
+  "day": 1,
   "q": "Which component of a Kubernetes node is responsible for managing network rules and IP addresses?",
   "opts": [
    "Kubelet",
@@ -2879,11 +3357,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 5,
+  "topicDay": 1,
+  "topic": "kube-proxy"
  },
  {
   "id": "D6-0",
-  "day": 6,
+  "day": 1,
   "q": "Which component of the Kubernetes control plane exposes the RESTful API that serves as the primary entry point for managing the cluster?",
   "opts": [
    "kube-scheduler",
@@ -2897,11 +3378,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 1,
+  "topic": "kube-apiserver"
  },
  {
   "id": "D6-1",
-  "day": 6,
+  "day": 5,
   "q": "How does the Kubernetes API ensure that different clients can interact with the cluster autonomously and in a consistent manner?",
   "opts": [
    "By using YAML configuration files exclusively",
@@ -2915,11 +3399,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 5,
+  "topic": "API versioning, apiserver"
  },
  {
   "id": "D6-2",
-  "day": 6,
+  "day": 8,
   "q": "What is the primary advantage of using containers in application deployment?",
   "opts": [
    "They allow the hardware to operate at a higher efficiency.",
@@ -2933,11 +3420,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 8,
+  "topic": "Containerization, lợi ích"
  },
  {
   "id": "D6-3",
-  "day": 6,
+  "day": 8,
   "q": "Which of the following statements about containers is true?",
   "opts": [
    "Containers always require a specific operating system to run.",
@@ -2951,11 +3441,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 8,
+  "topic": "Containerization, tính portable"
  },
  {
   "id": "D6-4",
-  "day": 6,
+  "day": 1,
   "q": "Which of the following is responsible for determining which nodes can run a pod in Kubernetes?",
   "opts": [
    "Kubelet.",
@@ -2969,7 +3462,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 1,
+  "topic": "kube-scheduler"
  },
  {
   "id": "D6-5",
@@ -2987,11 +3483,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 6,
+  "topic": "Taint và Toleration"
  },
  {
   "id": "D6-6",
-  "day": 6,
+  "day": 10,
   "q": "What is not semantic versioning?",
   "opts": [
    "1.0.0",
@@ -3005,11 +3504,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 0,
+  "topic": "Semantic versioning",
+  "outside": true
  },
  {
   "id": "D6-7",
-  "day": 6,
+  "day": 1,
   "q": "In Kubernetes, what is considered the primary cluster data source?",
   "opts": [
    "etcd (pronounce: esty-d)",
@@ -3023,11 +3526,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 1,
+  "topic": "etcd"
  },
  {
   "id": "D6-8",
-  "day": 6,
+  "day": 23,
   "q": "What are the two goals of Cloud-Native?",
   "opts": [
    "Rapid innovation and automation",
@@ -3041,11 +3547,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 23,
+  "topic": "Mục tiêu của cloud native"
  },
  {
   "id": "D6-9",
-  "day": 6,
+  "day": 1,
   "q": "What is scheduling in Kubernetes",
   "opts": [
    "Determining when to execute a cron-job",
@@ -3059,11 +3568,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 1,
+  "topic": "Scheduling, kube-scheduler"
  },
  {
   "id": "D6-10",
-  "day": 6,
+  "day": 4,
   "q": "Which of the following are characteristics of Statefulsets?",
   "opts": [
    "Ordered, graceful deployment and scaling",
@@ -3076,11 +3588,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 4,
+  "topic": "StatefulSet"
  },
  {
   "id": "D6-11",
-  "day": 6,
+  "day": 1,
   "q": "Which control plane component is responsible for scheduling pods?",
   "opts": [
    "kube-proxy",
@@ -3094,11 +3609,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 1,
+  "topic": "kube-scheduler"
  },
  {
   "id": "D6-12",
-  "day": 6,
+  "day": 10,
   "q": "What is a benefits of Kubernetes federation?",
   "opts": [
    "Avoids scalability limits on pods and nodes",
@@ -3111,11 +3629,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 0,
+  "topic": "Kubernetes federation",
+  "outside": true
  },
  {
   "id": "D6-13",
-  "day": 6,
+  "day": 16,
   "q": "What is OPA?",
   "opts": [
    "Open Permission Agent",
@@ -3129,11 +3651,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 16,
+  "topic": "OPA, admission controllers"
  },
  {
   "id": "D6-14",
-  "day": 6,
+  "day": 1,
   "q": "Which of the following is not the part of Kubernetes Control Plane?",
   "opts": [
    "kube scheduler",
@@ -3147,11 +3672,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 1,
+  "topic": "Control plane vs worker node"
  },
  {
   "id": "D6-15",
-  "day": 6,
+  "day": 15,
   "q": "Which access control component of Kubernetes is responsible for authorization and decides what requestor is allowed to do?",
   "opts": [
    "Service Account",
@@ -3164,7 +3692,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 15,
+  "topic": "RBAC authorization"
  },
  {
   "id": "D6-16",
@@ -3183,11 +3714,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 6,
+  "topic": "nodeSelector và Node Affinity"
  },
  {
   "id": "D6-17",
-  "day": 6,
+  "day": 4,
   "q": "Which admission controller prevents Pods from being scheduled if they would exceed the namespace's ResourceQuota?",
   "opts": [
    "LimitRanger",
@@ -3202,11 +3736,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 4,
+  "topic": "ResourceQuota"
  },
  {
   "id": "D6-18",
-  "day": 6,
+  "day": 4,
   "q": "In a multi-container Pod, if one container fails its liveness probe while another is healthy, what happens?",
   "opts": [
    "Only the failed container restarts",
@@ -3221,11 +3758,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 4,
+  "topic": "Liveness probe"
  },
  {
   "id": "D6-19",
-  "day": 6,
+  "day": 4,
   "q": "Which container restart policy is NOT valid for a Pod?",
   "opts": [
    "Always",
@@ -3240,11 +3780,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 4,
+  "topic": "restartPolicy"
  },
  {
   "id": "D6-20",
-  "day": 6,
+  "day": 10,
   "q": "In a StatefulSet with 3 replicas, if you set `spec.updateStrategy.rollingUpdate.partition: 2`, which Pods get updated?",
   "opts": [
    "All Pods",
@@ -3259,11 +3802,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 0,
+  "topic": "StatefulSet partition",
+  "outside": true
  },
  {
   "id": "D6-21",
-  "day": 6,
+  "day": 10,
   "q": "What is the maximum number of containers that can run in a single Pod?",
   "opts": [
    "10",
@@ -3278,11 +3825,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 0,
+  "topic": "Số container tối đa trong Pod",
+  "outside": true
  },
  {
   "id": "D6-22",
-  "day": 6,
+  "day": 17,
   "q": "Which of these is NOT a valid Pod phase?",
   "opts": [
    "Pending",
@@ -3297,11 +3848,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 17,
+  "topic": "Pod phase"
  },
  {
   "id": "D6-23",
-  "day": 6,
+  "day": 4,
   "q": "What happens when a DaemonSet Pod is manually deleted?",
   "opts": [
    "It's not recreated",
@@ -3316,11 +3870,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 4,
+  "topic": "DaemonSet, control loop"
  },
  {
   "id": "D6-24",
-  "day": 6,
+  "day": 21,
   "q": "What is the default value of `spec.strategy.rollingUpdate.maxUnavailable` in a Deployment?",
   "opts": [
    "0",
@@ -3335,11 +3892,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 21,
+  "topic": "Rolling Update maxUnavailable mặc định"
  },
  {
   "id": "D6-25",
-  "day": 6,
+  "day": 1,
   "q": "Which component is responsible for Pod garbage collection in Kubernetes?",
   "opts": [
    "kube-scheduler",
@@ -3354,11 +3914,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 1,
+  "topic": "kube-controller-manager"
  },
  {
   "id": "D6-26",
-  "day": 6,
+  "day": 11,
   "q": "What happens if you create a Service without specifying a `selector`?",
   "opts": [
    "Service creation fails",
@@ -3373,11 +3936,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 11,
+  "topic": "Service selector và Endpoints"
  },
  {
   "id": "D6-27",
-  "day": 6,
+  "day": 7,
   "q": "What is the correct syntax for a Pod's CPU resource limit of 500 millicores?",
   "opts": [
    "500m",
@@ -3392,11 +3958,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 7,
+  "topic": "CPU millicores trong resources"
  },
  {
   "id": "D6-28",
-  "day": 6,
+  "day": 4,
   "q": "In a CronJob, what does the `concurrencyPolicy: Forbid` setting do?",
   "opts": [
    "Allows multiple Jobs to run concurrently",
@@ -3411,11 +3980,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 4,
+  "topic": "CronJob concurrencyPolicy"
  },
  {
   "id": "D6-29",
-  "day": 6,
+  "day": 4,
   "q": "Which controller manages the lifecycle of Jobs in Kubernetes?",
   "opts": [
    "Job controller",
@@ -3430,11 +4002,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 4,
+  "topic": "Job controller"
  },
  {
   "id": "D6-30",
-  "day": 6,
+  "day": 14,
   "q": "Which of these is NOT a valid volume type in Kubernetes?",
   "opts": [
    "emptyDir",
@@ -3449,11 +4024,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 14,
+  "topic": "Volume types"
  },
  {
   "id": "D6-31",
-  "day": 6,
+  "day": 10,
   "q": "What is the maximum length for a Kubernetes resource name?",
   "opts": [
    "63 characters",
@@ -3468,11 +4046,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 0,
+  "topic": "Giới hạn độ dài tên resource",
+  "outside": true
  },
  {
   "id": "D6-32",
-  "day": 6,
+  "day": 3,
   "q": "In a Pod with multiple containers, which containers share the same?",
   "opts": [
    "CPU limits",
@@ -3487,11 +4069,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 3,
+  "topic": "Multi-container Pod chia sẻ network/volume"
  },
  {
   "id": "D6-33",
-  "day": 6,
+  "day": 4,
   "q": "What happens if a readiness probe fails for a container?",
   "opts": [
    "Container is restarted",
@@ -3506,11 +4091,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 4,
+  "topic": "readinessProbe"
  },
  {
   "id": "D6-34",
-  "day": 6,
+  "day": 11,
   "q": "Which field in a Service spec determines the session affinity behavior?",
   "opts": [
    "sessionAffinity",
@@ -3525,11 +4113,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 11,
+  "topic": "Service sessionAffinity"
  },
  {
   "id": "D6-35",
-  "day": 6,
+  "day": 8,
   "q": "What is the default image pull policy for containers with image tags other than ':latest'?",
   "opts": [
    "Always",
@@ -3544,11 +4135,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 6,
+  "topicDay": 8,
+  "topic": "imagePullPolicy mặc định"
  },
  {
   "id": "D7-0",
-  "day": 7,
+  "day": 1,
   "q": "Which component decides which nodes can join a Kubernetes cluster?",
   "opts": [
    "kube-apiserver",
@@ -3563,11 +4157,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 1,
+  "topic": "kube-apiserver cổng vào duy nhất"
  },
  {
   "id": "D7-1",
-  "day": 7,
+  "day": 3,
   "q": "What happens if you delete a ReplicaSet with `--cascade=orphan`?",
   "opts": [
    "ReplicaSet and Pods are deleted",
@@ -3582,11 +4179,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 3,
+  "topic": "ReplicaSet và Pod, --cascade=orphan"
  },
  {
   "id": "D7-2",
-  "day": 7,
+  "day": 5,
   "q": "Which annotation is used by Kubernetes to store the last-applied-configuration?",
   "opts": [
    "kubectl.kubernetes.io/last-applied-configuration",
@@ -3601,11 +4201,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 5,
+  "topic": "kubectl apply và last-applied annotation"
  },
  {
   "id": "D7-3",
-  "day": 7,
+  "day": 10,
   "q": "In a PodDisruptionBudget, what does `minAvailable: 1` ensure?",
   "opts": [
    "At least 1 Pod is always available",
@@ -3620,7 +4223,11 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 0,
+  "topic": "PodDisruptionBudget",
+  "outside": true
  },
  {
   "id": "D7-4",
@@ -3639,11 +4246,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 7,
+  "topic": "Đơn vị memory trong limits"
  },
  {
   "id": "D7-5",
-  "day": 7,
+  "day": 11,
   "q": "Which controller is responsible for managing Endpoints objects?",
   "opts": [
    "Endpoint controller",
@@ -3658,7 +4268,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 11,
+  "topic": "Endpoint controller"
  },
  {
   "id": "D7-6",
@@ -3677,11 +4290,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 7,
+  "topic": "Vượt memory limit, OOMKilled"
  },
  {
   "id": "D7-7",
-  "day": 7,
+  "day": 5,
   "q": "Which of these is NOT a valid Kubernetes label key format?",
   "opts": [
    "app",
@@ -3696,11 +4312,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 5,
+  "topic": "Định dạng label key"
  },
  {
   "id": "D7-8",
-  "day": 7,
+  "day": 10,
   "q": "What is the purpose of the `preStop` hook in a container lifecycle?",
   "opts": [
    "Called before container starts",
@@ -3715,11 +4334,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 0,
+  "topic": "preStop lifecycle hook",
+  "outside": true
  },
  {
   "id": "D7-9",
-  "day": 7,
+  "day": 21,
   "q": "Which field in a Deployment allows you to specify how many old ReplicaSets to retain?",
   "opts": [
    "historyLimit",
@@ -3734,11 +4357,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 21,
+  "topic": "revisionHistoryLimit"
  },
  {
   "id": "D7-10",
-  "day": 7,
+  "day": 4,
   "q": "Which probe type is checked before a container is considered ready to serve traffic?",
   "opts": [
    "livenessProbe",
@@ -3753,11 +4379,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 4,
+  "topic": "readinessProbe"
  },
  {
   "id": "D7-11",
-  "day": 7,
+  "day": 21,
   "q": "Which command shows the rollout history of a Deployment?",
   "opts": [
    "kubectl history deployment",
@@ -3772,11 +4401,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 21,
+  "topic": "kubectl rollout history"
  },
  {
   "id": "D7-12",
-  "day": 7,
+  "day": 4,
   "q": "What happens when you apply a ConfigMap that's already mounted in a running Pod?",
   "opts": [
    "Pod restarts immediately",
@@ -3791,11 +4423,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 4,
+  "topic": "Cập nhật ConfigMap đã mount"
  },
  {
   "id": "D7-13",
-  "day": 7,
+  "day": 4,
   "q": "Which field in a Job spec determines how many Pod failures to tolerate?",
   "opts": [
    "backoffLimit",
@@ -3810,11 +4445,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 4,
+  "topic": "Job backoffLimit"
  },
  {
   "id": "D7-14",
-  "day": 7,
+  "day": 6,
   "q": "What happens if you create a Pod with both `nodeSelector` and `nodeName` specified?",
   "opts": [
    "nodeSelector is ignored",
@@ -3829,11 +4467,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 6,
+  "topic": "nodeSelector và nodeName"
  },
  {
   "id": "D7-15",
-  "day": 7,
+  "day": 16,
   "q": "Which component enforces ResourceQuotas in a namespace?",
   "opts": [
    "ResourceQuota controller",
@@ -3848,11 +4489,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 16,
+  "topic": "Admission controller thực thi ResourceQuota"
  },
  {
   "id": "D7-16",
-  "day": 7,
+  "day": 4,
   "q": "What is the correct way to reference a Secret key in an environment variable?",
   "opts": [
    "secretKeyRef",
@@ -3867,11 +4511,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 4,
+  "topic": "secretKeyRef trong env"
  },
  {
   "id": "D7-17",
-  "day": 7,
+  "day": 11,
   "q": "Which of these Service types can be used to expose a Service on a static port on each node?",
   "opts": [
    "ClusterIP",
@@ -3886,11 +4533,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 11,
+  "topic": "NodePort Service"
  },
  {
   "id": "D7-18",
-  "day": 7,
+  "day": 4,
   "q": "What happens when a startupProbe fails repeatedly?",
   "opts": [
    "Container is restarted",
@@ -3905,11 +4555,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 4,
+  "topic": "startupProbe fail"
  },
  {
   "id": "D7-19",
-  "day": 7,
+  "day": 10,
   "q": "What is the maximum number of characters allowed in a Kubernetes namespace name?",
   "opts": [
    "63",
@@ -3924,11 +4577,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 0,
+  "topic": "Độ dài tên namespace",
+  "outside": true
  },
  {
   "id": "D7-20",
-  "day": 7,
+  "day": 1,
   "q": "Which controller is responsible for node lifecycle management?",
   "opts": [
    "Node controller",
@@ -3943,11 +4600,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 1,
+  "topic": "Node controller trong kube-controller-manager"
  },
  {
   "id": "D7-21",
-  "day": 7,
+  "day": 4,
   "q": "What happens if you set `restartPolicy: Never` on a Pod that fails?",
   "opts": [
    "Pod restarts once",
@@ -3962,11 +4622,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 4,
+  "topic": "restartPolicy Never"
  },
  {
   "id": "D7-22",
-  "day": 7,
+  "day": 10,
   "q": "Which field in a Deployment spec controls the minimum time a Pod must be ready before it's considered available?",
   "opts": [
    "minReadySeconds",
@@ -3981,7 +4644,11 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 0,
+  "topic": "minReadySeconds",
+  "outside": true
  },
  {
   "id": "D7-23",
@@ -4000,11 +4667,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 7,
+  "topic": "requests vs limits"
  },
  {
   "id": "D7-24",
-  "day": 7,
+  "day": 4,
   "q": "Which probe has the highest precedence in determining container health?",
   "opts": [
    "livenessProbe",
@@ -4019,11 +4689,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 4,
+  "topic": "startupProbe ưu tiên"
  },
  {
   "id": "D7-25",
-  "day": 7,
+  "day": 9,
   "q": "You need to temporarily prevent new pods from being scheduled on a node for maintenance. Which command should you use?",
   "opts": [
    "`kubectl taint nodes node1 maintenance=true:NoSchedule`",
@@ -4037,11 +4710,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 9,
+  "topic": "kubectl cordon"
  },
  {
   "id": "D7-26",
-  "day": 7,
+  "day": 2,
   "q": "Which kubectl command creates a deployment named \"web-app\" with the nginx image?",
   "opts": [
    "`kubectl run web-app --image=nginx`",
@@ -4055,11 +4731,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 2,
+  "topic": "kubectl create deployment"
  },
  {
   "id": "D7-27",
-  "day": 7,
+  "day": 9,
   "q": "What is the difference between `kubectl create` and `kubectl run`?",
   "opts": [
    "`kubectl create` creates any resource type; `kubectl run` creates only pods",
@@ -4073,11 +4752,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 9,
+  "topic": "kubectl create vs run"
  },
  {
   "id": "D7-28",
-  "day": 7,
+  "day": 9,
   "q": "What happens to existing pods on a node when you run `kubectl cordon node1`?",
   "opts": [
    "All pods are immediately evicted",
@@ -4091,11 +4773,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 9,
+  "topic": "cordon giữ Pod cũ"
  },
  {
   "id": "D7-29",
-  "day": 7,
+  "day": 9,
   "q": "Which command is used to view logs from a specific container in a pod?",
   "opts": [
    "`kubectl describe pod <pod-name>`",
@@ -4109,11 +4794,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 9,
+  "topic": "kubectl logs"
  },
  {
   "id": "D7-30",
-  "day": 7,
+  "day": 1,
   "q": "Which component is responsible for scheduling pods to nodes in a Kubernetes cluster?",
   "opts": [
    "kubelet",
@@ -4127,11 +4815,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 1,
+  "topic": "kube-scheduler"
  },
  {
   "id": "D7-31",
-  "day": 7,
+  "day": 9,
   "q": "What kubectl command can you use to modify a deployment's replica count?",
   "opts": [
    "`kubectl edit deployment <name>`",
@@ -4145,11 +4836,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 9,
+  "topic": "kubectl edit/patch/scale"
  },
  {
   "id": "D7-32",
-  "day": 7,
+  "day": 9,
   "q": "Which kubectl command creates a pod that runs only once and terminates?",
   "opts": [
    "`kubectl create pod <name> --image=<image>`",
@@ -4163,11 +4857,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 9,
+  "topic": "kubectl run --restart=Never"
  },
  {
   "id": "D7-33",
-  "day": 7,
+  "day": 3,
   "q": "What is the default restart policy for pods in Kubernetes?",
   "opts": [
    "Never",
@@ -4181,11 +4878,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 3,
+  "topic": "restartPolicy mặc định Always"
  },
  {
   "id": "D7-34",
-  "day": 7,
+  "day": 3,
   "q": "Which resource ensures that a specific number of pod replicas are running at all times?",
   "opts": [
    "Pod",
@@ -4199,11 +4899,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 3,
+  "topic": "ReplicaSet giữ số replica"
  },
  {
   "id": "D7-35",
-  "day": 7,
+  "day": 9,
   "q": "You need to update a deployment's container image. Which command should you use?",
   "opts": [
    "`kubectl set image deployment/<name> <container>=<new-image>`",
@@ -4217,11 +4920,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 7,
+  "topicDay": 9,
+  "topic": "kubectl set image"
  },
  {
   "id": "D8-0",
-  "day": 8,
+  "day": 3,
   "q": "What is the purpose of labels in Kubernetes?",
   "opts": [
    "To provide human-readable names for resources",
@@ -4235,11 +4941,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 3,
+  "topic": "Label để chọn object"
  },
  {
   "id": "D8-1",
-  "day": 8,
+  "day": 5,
   "q": "Which file format is primarily used for Kubernetes resource definitions?",
   "opts": [
    "JSON only",
@@ -4253,11 +4962,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 5,
+  "topic": "Manifest YAML/JSON"
  },
  {
   "id": "D8-2",
-  "day": 8,
+  "day": 9,
   "q": "Which kubectl command displays detailed information about a specific resource?",
   "opts": [
    "`kubectl get <resource> <name> -o wide`",
@@ -4271,11 +4983,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "kubectl describe"
  },
  {
   "id": "D8-3",
-  "day": 8,
+  "day": 6,
   "q": "What command removes a taint from a node?",
   "opts": [
    "`kubectl taint nodes <node> key:NoSchedule-`",
@@ -4289,11 +5004,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 6,
+  "topic": "Gỡ taint khỏi node"
  },
  {
   "id": "D8-4",
-  "day": 8,
+  "day": 1,
   "q": "What is the primary role of kubelet?",
   "opts": [
    "Schedule pods to nodes",
@@ -4307,11 +5025,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 1,
+  "topic": "kubelet"
  },
  {
   "id": "D8-5",
-  "day": 8,
+  "day": 9,
   "q": "Which command displays all pods in all namespaces?",
   "opts": [
    "`kubectl get pods`",
@@ -4325,11 +5046,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "kubectl get pods --all-namespaces"
  },
  {
   "id": "D8-6",
-  "day": 8,
+  "day": 9,
   "q": "Which kubectl command can be used to execute a command inside a running container?",
   "opts": [
    "`kubectl exec <pod-name> -- <command>`",
@@ -4343,7 +5067,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "kubectl exec"
  },
  {
   "id": "D8-7",
@@ -4361,11 +5088,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 8,
+  "topic": "CRI runtimes: containerd, CRI-O"
  },
  {
   "id": "D8-8",
-  "day": 8,
+  "day": 7,
   "q": "Can HPA be used with a DaemonSet?",
   "opts": [
    "Yes, it's recommended",
@@ -4379,11 +5109,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 7,
+  "topic": "HPA và DaemonSet"
  },
  {
   "id": "D8-9",
-  "day": 8,
+  "day": 1,
   "q": "What scheduler task is NOT a primary responsibility of the Kubernetes scheduler?",
   "opts": [
    "Selecting which node a pod should run on",
@@ -4397,11 +5130,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 1,
+  "topic": "Vai trò kube-scheduler"
  },
  {
   "id": "D8-10",
-  "day": 8,
+  "day": 6,
   "q": "You want to ensure that a specific pod only runs on nodes with GPU hardware. What should you use?",
   "opts": [
    "Pod affinity",
@@ -4415,11 +5151,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 6,
+  "topic": "nodeSelector/node affinity cho GPU"
  },
  {
   "id": "D8-11",
-  "day": 8,
+  "day": 6,
   "q": "What is the correct taint effect to prevent new pods from scheduling but allow existing pods to continue running?",
   "opts": [
    "NoExecute",
@@ -4433,11 +5172,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 6,
+  "topic": "Taint effect NoSchedule"
  },
  {
   "id": "D8-12",
-  "day": 8,
+  "day": 9,
   "q": "Which of the following can trigger a pod eviction?",
   "opts": [
    "Node running out of resources",
@@ -4451,11 +5193,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "Nguyên nhân eviction"
  },
  {
   "id": "D8-13",
-  "day": 8,
+  "day": 15,
   "q": "What is the primary purpose of a Service Account in Kubernetes?",
   "opts": [
    "To allow users to access the cluster",
@@ -4469,11 +5214,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 15,
+  "topic": "ServiceAccount"
  },
  {
   "id": "D8-14",
-  "day": 8,
+  "day": 20,
   "q": "When should you use Helm?",
   "opts": [
    "To package and deploy Kubernetes applications using templates",
@@ -4487,11 +5235,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 20,
+  "topic": "Helm package manager"
  },
  {
   "id": "D8-15",
-  "day": 8,
+  "day": 5,
   "q": "What is a key benefit of using declarative configuration for Kubernetes resources?",
   "opts": [
    "Faster execution",
@@ -4505,7 +5256,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 5,
+  "topic": "Declarative vs imperative"
  },
  {
   "id": "D8-16",
@@ -4523,11 +5277,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 8,
+  "topic": "Image pull policy: Always"
  },
  {
   "id": "D8-17",
-  "day": 8,
+  "day": 9,
   "q": "What is the primary difference between `kubectl cordon` and `kubectl taint`?",
   "opts": [
    "Cordon is for permanent node removal; taint is temporary",
@@ -4541,11 +5298,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "cordon vs taint"
  },
  {
   "id": "D8-18",
-  "day": 8,
+  "day": 9,
   "q": "Which kubectl command would you use to create a pod imperatively?",
   "opts": [
    "`kubectl apply -f pod.yaml`",
@@ -4559,11 +5319,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "kubectl run imperative"
  },
  {
   "id": "D8-19",
-  "day": 8,
+  "day": 4,
   "q": "What is the purpose of a readiness probe?",
   "opts": [
    "To restart unhealthy containers",
@@ -4577,11 +5340,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 4,
+  "topic": "Readiness probe"
  },
  {
   "id": "D8-20",
-  "day": 8,
+  "day": 3,
   "q": "Which Kubernetes object automatically manages the lifecycle of pods in a deployment?",
   "opts": [
    "Service",
@@ -4595,11 +5361,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 3,
+  "topic": "ReplicaSet quản lý Pod"
  },
  {
   "id": "D8-21",
-  "day": 8,
+  "day": 5,
   "q": "What is the default namespace in Kubernetes?",
   "opts": [
    "kube-system",
@@ -4613,11 +5382,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 5,
+  "topic": "Namespace default"
  },
  {
   "id": "D8-22",
-  "day": 8,
+  "day": 4,
   "q": "You want to deploy a stateless web application that can be easily scaled. Which workload type should you use?",
   "opts": [
    "StatefulSet",
@@ -4631,11 +5403,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 4,
+  "topic": "Chọn workload: Deployment"
  },
  {
   "id": "D8-23",
-  "day": 8,
+  "day": 9,
   "q": "Which command shows the current context of your kubectl configuration?",
   "opts": [
    "`kubectl config view`",
@@ -4649,11 +5424,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "kubeconfig current-context"
  },
  {
   "id": "D8-24",
-  "day": 8,
+  "day": 2,
   "q": "What happens when you delete a pod that is managed by a deployment?",
   "opts": [
    "The pod is permanently removed",
@@ -4667,11 +5445,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 2,
+  "topic": "Control loop: Pod bị mất"
  },
  {
   "id": "D8-25",
-  "day": 8,
+  "day": 5,
   "q": "Which kubectl command can you use to label a pod?",
   "opts": [
    "`kubectl label pod <name> key=value`",
@@ -4685,11 +5466,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 5,
+  "topic": "Label (kubectl label)"
  },
  {
   "id": "D8-26",
-  "day": 8,
+  "day": 5,
   "q": "What is the purpose of an annotation in Kubernetes?",
   "opts": [
    "To select groups of objects",
@@ -4703,11 +5487,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 5,
+  "topic": "Annotation"
  },
  {
   "id": "D8-27",
-  "day": 8,
+  "day": 9,
   "q": "What kubectl command scales a deployment to 5 replicas?",
   "opts": [
    "`kubectl scale deployment myapp --replicas=5`",
@@ -4721,11 +5508,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "kubectl scale"
  },
  {
   "id": "D8-28",
-  "day": 8,
+  "day": 6,
   "q": "What is the purpose of a toleration in Kubernetes?",
   "opts": [
    "To prevent pods from being scheduled",
@@ -4739,11 +5529,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 6,
+  "topic": "Toleration"
  },
  {
   "id": "D8-29",
-  "day": 8,
+  "day": 9,
   "q": "Which file is kubectl configuration typically stored in?",
   "opts": [
    "`~/.kube/config`",
@@ -4757,11 +5550,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "kubeconfig ~/.kube/config"
  },
  {
   "id": "D8-30",
-  "day": 8,
+  "day": 9,
   "q": "Which kubectl command displays events for the cluster?",
   "opts": [
    "`kubectl get events`",
@@ -4775,11 +5571,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "kubectl get events"
  },
  {
   "id": "D8-31",
-  "day": 8,
+  "day": 1,
   "q": "What is the primary function of kube-proxy?",
   "opts": [
    "To schedule pods",
@@ -4793,11 +5592,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 1,
+  "topic": "kube-proxy"
  },
  {
   "id": "D8-32",
-  "day": 8,
+  "day": 9,
   "q": "What command would you use to drain a node for maintenance, ignoring DaemonSet pods?",
   "opts": [
    "`kubectl drain <node> --force`",
@@ -4811,11 +5613,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "drain --ignore-daemonsets"
  },
  {
   "id": "D8-33",
-  "day": 8,
+  "day": 4,
   "q": "Which resource type ensures that a job runs to completion?",
   "opts": [
    "Deployment",
@@ -4829,11 +5634,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 4,
+  "topic": "Job"
  },
  {
   "id": "D8-34",
-  "day": 8,
+  "day": 4,
   "q": "What is the difference between a Job and a CronJob?",
   "opts": [
    "Jobs run continuously; CronJobs run once",
@@ -4847,11 +5655,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 4,
+  "topic": "Job vs CronJob"
  },
  {
   "id": "D8-35",
-  "day": 8,
+  "day": 9,
   "q": "Which kubectl command exports a resource definition in YAML format?",
   "opts": [
    "`kubectl get <resource> <name> -o yaml`",
@@ -4865,11 +5676,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 8,
+  "topicDay": 9,
+  "topic": "kubectl get -o yaml"
  },
  {
   "id": "D9-0",
-  "day": 9,
+  "day": 11,
   "q": "What is the purpose of a service selector?",
   "opts": [
    "To choose which namespace a service operates in",
@@ -4883,11 +5697,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 11,
+  "topic": "Service selector"
  },
  {
   "id": "D9-1",
-  "day": 9,
+  "day": 1,
   "q": "Which controller ensures that the desired number of nodes are running in the cluster?",
   "opts": [
    "ReplicaSet",
@@ -4901,11 +5718,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 1,
+  "topic": "Node controller"
  },
  {
   "id": "D9-2",
-  "day": 9,
+  "day": 4,
   "q": "What is the correct order of pod termination in a StatefulSet with 3 replicas (pod-0, pod-1, pod-2)?",
   "opts": [
    "pod-0, pod-1, pod-2",
@@ -4919,11 +5739,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 4,
+  "topic": "StatefulSet: thứ tự xóa"
  },
  {
   "id": "D9-3",
-  "day": 9,
+  "day": 8,
   "q": "Which container runtime is NOT CRI-compliant?",
   "opts": [
    "containerd",
@@ -4937,11 +5760,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 8,
+  "topic": "CRI và dockershim"
  },
  {
   "id": "D9-4",
-  "day": 9,
+  "day": 1,
   "q": "What is the primary task of the Kubernetes scheduler?",
   "opts": [
    "To monitor pod health",
@@ -4955,11 +5781,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 1,
+  "topic": "kube-scheduler"
  },
  {
   "id": "D9-5",
-  "day": 9,
+  "day": 6,
   "q": "Which taint effect will evict existing pods and prevent new ones from being scheduled?",
   "opts": [
    "NoSchedule",
@@ -4973,11 +5802,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 6,
+  "topic": "Taint effect NoExecute"
  },
  {
   "id": "D9-6",
-  "day": 9,
+  "day": 6,
   "q": "You want to dedicate a node to GPU workloads. What should you do?",
   "opts": [
    "Use a DaemonSet",
@@ -4991,11 +5823,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 6,
+  "topic": "Taint node dành riêng GPU"
  },
  {
   "id": "D9-7",
-  "day": 9,
+  "day": 6,
   "q": "What happens if a pod doesn't have a toleration for a node's taint?",
   "opts": [
    "The pod runs anyway",
@@ -5009,11 +5844,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 6,
+  "topic": "Taint không có toleration"
  },
  {
   "id": "D9-8",
-  "day": 9,
+  "day": 4,
   "q": "Which workload type maintains the order of pod creation and deletion?",
   "opts": [
    "Deployment",
@@ -5027,11 +5865,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 4,
+  "topic": "StatefulSet: thứ tự Pod"
  },
  {
   "id": "D9-9",
-  "day": 9,
+  "day": 20,
   "q": "What is the main purpose of Helm?",
   "opts": [
    "To monitor Kubernetes clusters",
@@ -5045,11 +5886,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 20,
+  "topic": "Helm"
  },
  {
   "id": "D9-10",
-  "day": 9,
+  "day": 20,
   "q": "What is stored in a Helm values file?",
   "opts": [
    "Container images",
@@ -5063,11 +5907,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 20,
+  "topic": "Helm values file"
  },
  {
   "id": "D9-11",
-  "day": 9,
+  "day": 8,
   "q": "Which image pull policy pulls the image only if it doesn't exist locally?",
   "opts": [
    "Always",
@@ -5081,11 +5928,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 8,
+  "topic": "Image pull policy: IfNotPresent"
  },
  {
   "id": "D9-12",
-  "day": 9,
+  "day": 23,
   "q": "What is the CNCF's mission?",
   "opts": [
    "To sell cloud services",
@@ -5099,11 +5949,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 23,
+  "topic": "Sứ mệnh CNCF"
  },
  {
   "id": "D9-13",
-  "day": 9,
+  "day": 23,
   "q": "Which cloud-native principle emphasizes designing for failure?",
   "opts": [
    "Monolithic architecture",
@@ -5117,11 +5970,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 23,
+  "topic": "Cloud native: resilience"
  },
  {
   "id": "D9-14",
-  "day": 9,
+  "day": 3,
   "q": ": Pod Basics (Single-Select) Which of the following is the smallest deployable unit in Kubernetes?",
   "opts": [
    "Container",
@@ -5135,11 +5991,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 3,
+  "topic": "Pod là đơn vị nhỏ nhất"
  },
  {
   "id": "D9-15",
-  "day": 9,
+  "day": 11,
   "q": ": Service Types (Multiple-Select) Which of the following are valid Kubernetes Service types? (Select ALL that apply)",
   "opts": [
    "ClusterIP",
@@ -5154,11 +6013,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 11,
+  "topic": "Các Service type"
  },
  {
   "id": "D9-16",
-  "day": 9,
+  "day": 5,
   "q": ": Kubernetes Manifests (Scenario-Based) You’re examining a Kubernetes manifest and see this structure: apiVersion : v1 kind : Pod metadata : name : my-pod spec : containers : - name : web-container image : nginx:latest What does apiVersion: v1 indicate?",
   "opts": [
    "The version of Kubernetes running on your cluster",
@@ -5172,11 +6034,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 5,
+  "topic": "Manifest apiVersion"
  },
  {
   "id": "D9-17",
-  "day": 9,
+  "day": 3,
   "q": ": Deployment and ReplicaSets (Single-Select) What is the relationship between a Deployment and a ReplicaSet?",
   "opts": [
    "Deployment and ReplicaSet are the same thing",
@@ -5190,11 +6055,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 3,
+  "topic": "Deployment quản lý ReplicaSet"
  },
  {
   "id": "D9-18",
-  "day": 9,
+  "day": 5,
   "q": ": Namespace Isolation (Single-Select) What is the primary purpose of Kubernetes Namespaces?",
   "opts": [
    "To isolate network traffic between Pods",
@@ -5208,11 +6076,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 5,
+  "topic": "Namespace"
  },
  {
   "id": "D9-19",
-  "day": 9,
+  "day": 4,
   "q": ": Pod Lifecycle (Scenario-Based) A Pod’s main container crashes and exits. You’ve configured a liveness probe that checks every 10 seconds. What happens?",
   "opts": [
    "The Pod remains in a Running state indefinitely",
@@ -5226,11 +6097,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 4,
+  "topic": "Liveness probe, restart container"
  },
  {
   "id": "D9-20",
-  "day": 9,
+  "day": 11,
   "q": ": Labels and Selectors (Single-Select) You have 10 Pods with the label env: production . A Service has a selector env: production . How many Pods does this Service route traffic to?",
   "opts": [
    "0",
@@ -5244,11 +6118,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 11,
+  "topic": "Label selector của Service"
  },
  {
   "id": "D9-21",
-  "day": 9,
+  "day": 11,
   "q": ": Service Discovery (Single-Select) How can a Pod discover another service within the same namespace?",
   "opts": [
    "Via IP address lookup on a DNS server",
@@ -5262,11 +6139,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 11,
+  "topic": "Service DNS"
  },
  {
   "id": "D9-22",
-  "day": 9,
+  "day": 4,
   "q": ": Init Containers (Multiple-Select) What are true statements about Init Containers? (Select ALL that apply)",
   "opts": [
    "Init containers run in parallel with the application container",
@@ -5281,11 +6161,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 4,
+  "topic": "Init container"
  },
  {
   "id": "D9-23",
-  "day": 9,
+  "day": 7,
   "q": ": Resource Requests vs Limits (Scenario-Based) You set a Pod with request: cpu: 500m and limits: cpu: 1000m . What does this mean?",
   "opts": [
    "The Pod always gets 500m CPU",
@@ -5299,11 +6182,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 7,
+  "topic": "Requests vs limits"
  },
  {
   "id": "D9-24",
-  "day": 9,
+  "day": 3,
   "q": ": Rolling Updates (Single-Select) During a rolling update of a Deployment, what happens to existing Pods?",
   "opts": [
    "All old Pods are terminated immediately, new Pods created",
@@ -5317,11 +6203,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 3,
+  "topic": "Rolling update"
  },
  {
   "id": "D9-25",
-  "day": 9,
+  "day": 4,
   "q": ": DaemonSet vs Deployment (Multiple-Select) Which statements are TRUE about DaemonSets? (Select ALL that apply)",
   "opts": [
    "DaemonSets run one Pod on every node in the cluster",
@@ -5336,11 +6225,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 4,
+  "topic": "DaemonSet"
  },
  {
   "id": "D9-26",
-  "day": 9,
+  "day": 4,
   "q": ": Job Completion (Single-Select) A Kubernetes Job completes with 3 successful Pods. What is the expected state?",
   "opts": [
    "The Job remains in Running state",
@@ -5354,11 +6246,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 4,
+  "topic": "Job hoàn thành"
  },
  {
   "id": "D9-27",
-  "day": 9,
+  "day": 10,
   "q": ": API Gateway Concept (Single-Select) What is the primary purpose of an API Gateway in cloud-native architecture?",
   "opts": [
    "To provide load balancing only",
@@ -5372,11 +6267,15 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 0,
+  "topic": "API Gateway",
+  "outside": true
  },
  {
   "id": "D9-28",
-  "day": 9,
+  "day": 8,
   "q": "What core benefit does containerization (e.g., using Docker or containers) provide for application deployment?",
   "opts": [
    "Automatic scaling of applications",
@@ -5391,11 +6290,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test1)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 8,
+  "topic": "Lợi ích của containerization"
  },
  {
   "id": "D9-29",
-  "day": 9,
+  "day": 5,
   "q": "What is a key difference between kubectl apply and kubectl create?",
   "opts": [
    "Apply is declarative, create is imperative",
@@ -5410,11 +6312,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test1)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 5,
+  "topic": "kubectl apply vs create"
  },
  {
   "id": "D9-30",
-  "day": 9,
+  "day": 5,
   "q": "Which Kubernetes resource provides a mechanism for grouping API objects and providing a scope for names?",
   "opts": [
    "Label",
@@ -5429,11 +6334,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 5,
+  "topic": "Namespace scope tên"
  },
  {
   "id": "D9-31",
-  "day": 9,
+  "day": 5,
   "q": "When interacting with the Kubernetes API server using kubectl, what is the typical format used for defining resource manifests?",
   "opts": [
    "JSON",
@@ -5448,11 +6356,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 5,
+  "topic": "Manifest YAML"
  },
  {
   "id": "D9-32",
-  "day": 9,
+  "day": 3,
   "q": "What core Kubernetes concept allows Deployments to perform rolling updates with zero downtime?",
   "opts": [
    "Managing StatefulSets",
@@ -5467,11 +6378,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 3,
+  "topic": "Rolling update qua ReplicaSet"
  },
  {
   "id": "D9-33",
-  "day": 9,
+  "day": 1,
   "q": "Which component is responsible for making the ultimate decision about which node a newly created Pod should run on?",
   "opts": [
    "kubelet",
@@ -5486,11 +6400,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 1,
+  "topic": "kube-scheduler"
  },
  {
   "id": "D9-34",
-  "day": 9,
+  "day": 4,
   "q": "How does Kubernetes typically handle the failure of a container within a Pod?",
   "opts": [
    "By deleting the entire Pod immediately",
@@ -5505,11 +6422,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 4,
+  "topic": "restartPolicy của container"
  },
  {
   "id": "D9-35",
-  "day": 9,
+  "day": 8,
   "q": "When defining a Pod, what does the spec.containers[].image field specify?",
   "opts": [
    "The base operating system for the container",
@@ -5524,7 +6444,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 9,
+  "topicDay": 8,
+  "topic": "Container image và tag"
  },
  {
   "id": "D10-0",
@@ -5543,7 +6466,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 6,
+  "topic": "Node affinity, taint/toleration"
  },
  {
   "id": "D10-1",
@@ -5562,7 +6488,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 3,
+  "topic": "Deployment quản lý ReplicaSet"
  },
  {
   "id": "D10-2",
@@ -5581,7 +6510,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 7,
+  "topic": "resources.requests và scheduling"
  },
  {
   "id": "D10-3",
@@ -5600,7 +6532,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 8,
+  "topic": "OCI Runtime Specification"
  },
  {
   "id": "D10-4",
@@ -5619,7 +6554,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 4,
+  "topic": "ConfigMap inject env"
  },
  {
   "id": "D10-5",
@@ -5638,7 +6576,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 5,
+  "topic": "Declarative API"
  },
  {
   "id": "D10-6",
@@ -5657,7 +6598,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 6,
+  "topic": "Taints và Tolerations"
  },
  {
   "id": "D10-7",
@@ -5676,7 +6620,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 9,
+  "topic": "kubectl logs"
  },
  {
   "id": "D10-8",
@@ -5695,7 +6642,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 4,
+  "topic": "Init container"
  },
  {
   "id": "D10-9",
@@ -5714,7 +6664,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 3,
+  "topic": "ownerReferences, ReplicaSet và Deployment"
  },
  {
   "id": "D10-10",
@@ -5733,7 +6686,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 8,
+  "topic": "Kubernetes, Docker và CRI"
  },
  {
   "id": "D10-11",
@@ -5752,7 +6708,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 4,
+  "topic": "LimitRange"
  },
  {
   "id": "D10-12",
@@ -5771,7 +6730,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 5,
+  "topic": "kubectl apply declarative"
  },
  {
   "id": "D10-13",
@@ -5790,7 +6752,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 6,
+  "topic": "Affinity trong filter/score"
  },
  {
   "id": "D10-14",
@@ -5809,7 +6774,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 5,
+  "topic": "API path và namespace"
  },
  {
   "id": "D10-15",
@@ -5828,7 +6796,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 7,
+  "topic": "requests vs limits, overcommit"
  },
  {
   "id": "D10-16",
@@ -5847,7 +6818,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 5,
+  "topic": "API groups apps/v1"
  },
  {
   "id": "D10-17",
@@ -5866,7 +6840,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 5,
+  "topic": "Annotation"
  },
  {
   "id": "D10-18",
@@ -5885,7 +6862,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 1,
+  "topic": "Vì sao cần orchestration"
  },
  {
   "id": "D10-19",
@@ -5904,7 +6884,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 8,
+  "topic": "CRI"
  },
  {
   "id": "D10-20",
@@ -5923,7 +6906,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 1,
+  "topic": "Self-healing"
  },
  {
   "id": "D10-21",
@@ -5942,7 +6928,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 1,
+  "topic": "Container runtime lifecycle"
  },
  {
   "id": "D10-22",
@@ -5961,7 +6950,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 2,
+  "topic": "Control loop sửa drift"
  },
  {
   "id": "D10-23",
@@ -5980,7 +6972,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 8,
+  "topic": "dockershim removal"
  },
  {
   "id": "D10-24",
@@ -5999,7 +6994,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 1,
+  "topic": "Lợi ích của orchestration"
  },
  {
   "id": "D10-25",
@@ -6018,7 +7016,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 8,
+  "topic": "kubelet gọi CRI gRPC"
  },
  {
   "id": "D10-26",
@@ -6037,7 +7038,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 3,
+  "topic": "Rolling update bằng Deployment"
  },
  {
   "id": "D10-27",
@@ -6056,7 +7060,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 8,
+  "topic": "containerd vs Docker Engine"
  },
  {
   "id": "D10-28",
@@ -6075,7 +7082,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 8,
+  "topic": "Lợi ích CRI"
  },
  {
   "id": "D10-29",
@@ -6094,7 +7104,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 1,
+  "topic": "Scheduling toàn cluster"
  },
  {
   "id": "D10-30",
@@ -6113,7 +7126,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 8,
+  "topic": "OCI open standards"
  },
  {
   "id": "D10-31",
@@ -6132,7 +7148,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 9,
+  "topic": "Persona dùng kubectl"
  },
  {
   "id": "D10-32",
@@ -6151,7 +7170,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 8,
+  "topic": "CRI cho Platform Operator"
  },
  {
   "id": "D10-33",
@@ -6170,7 +7192,10 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 9,
+  "topic": "Personas trong cloud native"
  },
  {
   "id": "D10-34",
@@ -6189,11 +7214,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 9,
+  "topic": "End User persona"
  },
  {
   "id": "D10-35",
-  "day": 10,
+  "day": 23,
   "q": "The rise of cloud native architectures has emphasized 'Immutable Infrastructure.' What does this principle mean in the context of deployments?",
   "opts": [
    "Infrastructure components are never patched or updated once deployed",
@@ -6208,11 +7236,14 @@ window.BANK = [
   "dom": "Fundamentals",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 10,
+  "topicDay": 23,
+  "topic": "Immutable infrastructure"
  },
  {
   "id": "D11-0",
-  "day": 11,
+  "day": 1,
   "q": "Why is container orchestration essential for managing microservices at scale?",
   "opts": [
    "It simplifies writing microservice code",
@@ -6227,11 +7258,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 1,
+  "topic": "Orchestration cho microservices"
  },
  {
   "id": "D11-1",
-  "day": 11,
+  "day": 8,
   "q": "Which part of the Container Runtime Interface (CRI) specification is containerd primarily responsible for implementing?",
   "opts": [
    "Image distribution and storage",
@@ -6246,11 +7280,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 8,
+  "topic": "containerd và CRI"
  },
  {
   "id": "D11-2",
-  "day": 11,
+  "day": 15,
   "q": "In Kubernetes, what is the primary role of Role-Based Access Control (RBAC)?",
   "opts": [
    "To define network traffic flow between Pods",
@@ -6265,11 +7302,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 15,
+  "topic": "RBAC"
  },
  {
   "id": "D11-3",
-  "day": 11,
+  "day": 16,
   "q": "What is the function of a NetworkPolicy in Kubernetes?",
   "opts": [
    "To provide a stable DNS name for a set of Pods",
@@ -6284,11 +7324,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 16,
+  "topic": "NetworkPolicy"
  },
  {
   "id": "D11-4",
-  "day": 11,
+  "day": 12,
   "q": "What fundamental problem does a Service Mesh like Istio or Linkerd aim to solve in a microservices architecture?",
   "opts": [
    "Simplifying container image building",
@@ -6303,11 +7346,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 12,
+  "topic": "Service mesh"
  },
  {
   "id": "D11-5",
-  "day": 11,
+  "day": 14,
   "q": "A stateful application requires storage that persists even if its Pod is rescheduled to another Node. Which Kubernetes objects are essential for this?",
   "opts": [
    "ConfigMap and Secret",
@@ -6322,11 +7368,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 14,
+  "topic": "PV và PVC"
  },
  {
   "id": "D11-6",
-  "day": 11,
+  "day": 15,
   "q": "Which security mechanism in Kubernetes is best suited for providing an identity to processes running in Pods to interact with the API server?",
   "opts": [
    "NetworkPolicy",
@@ -6341,11 +7390,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 15,
+  "topic": "ServiceAccount"
  },
  {
   "id": "D11-7",
-  "day": 11,
+  "day": 15,
   "q": "What is the main purpose of a ServiceAccount in Kubernetes when interacting with the API server?",
   "opts": [
    "To define network access policies for Pods",
@@ -6360,11 +7412,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 15,
+  "topic": "ServiceAccount identity"
  },
  {
   "id": "D11-8",
-  "day": 11,
+  "day": 16,
   "q": "In the context of container security, what does \"least privilege\" primarily refer to?",
   "opts": [
    "Running containers with minimal resource requests",
@@ -6379,7 +7434,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 16,
+  "topic": "Least privilege cho container"
  },
  {
   "id": "D11-9",
@@ -6398,11 +7456,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 11,
+  "topic": "kube-proxy và ClusterIP"
  },
  {
   "id": "D11-10",
-  "day": 11,
+  "day": 13,
   "q": "What is the role of an \"Ingress Controller\" in a Kubernetes cluster?",
   "opts": [
    "It assigns IP addresses to Pods.",
@@ -6417,11 +7478,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 13,
+  "topic": "Ingress Controller"
  },
  {
   "id": "D11-11",
-  "day": 11,
+  "day": 15,
   "q": "What is the core difference between \"authentication\" and \"authorization\" in Kubernetes security?",
   "opts": [
    "Authentication is for users, authorization for service accounts.",
@@ -6436,11 +7500,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 15,
+  "topic": "Authentication vs Authorization"
  },
  {
   "id": "D11-12",
-  "day": 11,
+  "day": 1,
   "q": "What is the main benefit of using container orchestration systems like Kubernetes?",
   "opts": [
    "Simplifying code writing",
@@ -6454,11 +7521,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 1,
+  "topic": "Lợi ích orchestration"
  },
  {
   "id": "D11-13",
-  "day": 11,
+  "day": 8,
   "q": "Which container runtime is most commonly associated with Kubernetes and implements the CRI (Container Runtime Interface)?",
   "opts": [
    "Docker (dockershim)",
@@ -6472,7 +7542,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 8,
+  "topic": "containerd CRI runtime"
  },
  {
   "id": "D11-14",
@@ -6490,11 +7563,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 11,
+  "topic": "Service"
  },
  {
   "id": "D11-15",
-  "day": 11,
+  "day": 4,
   "q": "How can you securely store sensitive information like passwords or API keys in Kubernetes?",
   "opts": [
    "ConfigMap",
@@ -6508,11 +7584,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 4,
+  "topic": "Secret"
  },
  {
   "id": "D11-16",
-  "day": 11,
+  "day": 12,
   "q": "What is the role of a CNI (Container Network Interface) plugin in Kubernetes?",
   "opts": [
    "Managing storage volumes",
@@ -6526,11 +7605,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 12,
+  "topic": "CNI plugin"
  },
  {
   "id": "D11-17",
-  "day": 11,
+  "day": 16,
   "q": "Which Kubernetes object defines rules about how Pods are allowed to communicate with each other and network endpoints?",
   "opts": [
    "Service",
@@ -6544,11 +7626,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 16,
+  "topic": "NetworkPolicy"
  },
  {
   "id": "D11-18",
-  "day": 11,
+  "day": 12,
   "q": "What is the primary purpose of a Service Mesh like Istio or Linkerd?",
   "opts": [
    "Container image building",
@@ -6562,11 +7647,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 12,
+  "topic": "Service mesh"
  },
  {
   "id": "D11-19",
-  "day": 11,
+  "day": 14,
   "q": "What Kubernetes object represents a piece of storage in the cluster, provisioned by an administrator or dynamically?",
   "opts": [
    "PersistentVolumeClaim (PVC)",
@@ -6580,11 +7668,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 14,
+  "topic": "PersistentVolume"
  },
  {
   "id": "D11-20",
-  "day": 11,
+  "day": 14,
   "q": "What does a PersistentVolumeClaim (PVC) represent in Kubernetes?",
   "opts": [
    "A request for storage by a user",
@@ -6598,11 +7689,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 14,
+  "topic": "PersistentVolumeClaim"
  },
  {
   "id": "D11-21",
-  "day": 11,
+  "day": 14,
   "q": "What is the function of a StorageClass in Kubernetes?",
   "opts": [
    "To define types of storage",
@@ -6616,11 +7710,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 14,
+  "topic": "StorageClass"
  },
  {
   "id": "D11-22",
-  "day": 11,
+  "day": 15,
   "q": "In Kubernetes RBAC (Role-Based Access Control), what defines a set of permissions?",
   "opts": [
    "Role / ClusterRole",
@@ -6634,11 +7731,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 15,
+  "topic": "Role / ClusterRole"
  },
  {
   "id": "D11-23",
-  "day": 11,
+  "day": 15,
   "q": "What object binds a Role or ClusterRole to a user, groupor ServiceAccount?",
   "opts": [
    "Secret",
@@ -6652,11 +7752,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 15,
+  "topic": "RoleBinding / ClusterRoleBinding"
  },
  {
   "id": "D11-24",
-  "day": 11,
+  "day": 13,
   "q": "Which Kubernetes API object is used to manage external access to services in a cluster, typically HTTP/S?",
   "opts": [
    "Service (LoadBalancer type)",
@@ -6670,11 +7773,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 13,
+  "topic": "Ingress"
  },
  {
   "id": "D11-25",
-  "day": 11,
+  "day": 12,
   "q": "Which component ensures that a Pod receives a unique IP address within the cluster's Pod network?",
   "opts": [
    "kube-proxy",
@@ -6689,11 +7795,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 12,
+  "topic": "CNI cấp Pod IP"
  },
  {
   "id": "D11-26",
-  "day": 11,
+  "day": 15,
   "q": "What is the primary benefit of `ServiceAccounts` in Kubernetes security?",
   "opts": [
    "They provide a human user identity for cluster administrators.",
@@ -6708,11 +7817,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 15,
+  "topic": "ServiceAccount"
  },
  {
   "id": "D11-27",
-  "day": 11,
+  "day": 13,
   "q": "Which component is typically responsible for routing external HTTP/S traffic to the correct Service within a Kubernetes cluster based on rules defined in an Ingress resource?",
   "opts": [
    "kube-proxy",
@@ -6727,11 +7839,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 11,
+  "topicDay": 13,
+  "topic": "Ingress Controller"
  },
  {
   "id": "D12-0",
-  "day": 12,
+  "day": 9,
   "q": "Which Kubernetes resource allows you to define policies for Pods that should not be disrupted (evicted) during voluntary node operations?",
   "opts": [
    "ResourceQuota",
@@ -6746,7 +7861,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 9,
+  "topic": "PodDisruptionBudget khi drain node"
  },
  {
   "id": "D12-1",
@@ -6765,11 +7883,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 12,
+  "topic": "Service mesh, chuẩn SMI"
  },
  {
   "id": "D12-2",
-  "day": 12,
+  "day": 16,
   "q": "What is the primary security benefit of using a `network policy` for egress traffic in Kubernetes?",
   "opts": [
    "It prevents unauthorized inbound connections to Pods.",
@@ -6784,11 +7905,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 16,
+  "topic": "NetworkPolicy egress"
  },
  {
   "id": "D12-3",
-  "day": 12,
+  "day": 14,
   "q": "What is the role of `Container Storage Interface` (CSI) in Kubernetes?",
   "opts": [
    "To define the networking model for containers.",
@@ -6803,7 +7927,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 14,
+  "topic": "CSI"
  },
  {
   "id": "D12-4",
@@ -6822,11 +7949,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 12,
+  "topic": "Service mesh"
  },
  {
   "id": "D12-5",
-  "day": 12,
+  "day": 17,
   "q": "What is the primary role of a `Kubernetes Federation` (now largely superseded by multi-cluster tools)?",
   "opts": [
    "To manage a single, large Kubernetes cluster.",
@@ -6841,11 +7971,15 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 0,
+  "topic": "Kubernetes Federation, multi-cluster",
+  "outside": true
  },
  {
   "id": "D12-6",
-  "day": 12,
+  "day": 14,
   "q": "What is the main challenge with `Static Provisioning` of PersistentVolumes (PVs) compared to `Dynamic Provisioning`?",
   "opts": [
    "It requires more manual intervention from administrators to create PVs for each PVC request.",
@@ -6860,7 +7994,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 14,
+  "topic": "Static vs dynamic provisioning"
  },
  {
   "id": "D12-7",
@@ -6879,11 +8016,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 12,
+  "topic": "CNI, mô hình mạng"
  },
  {
   "id": "D12-8",
-  "day": 12,
+  "day": 14,
   "q": "In the context of Kubernetes storage, what is the role of a `StorageClass`?",
   "opts": [
    "To define how Pods should access volumes.",
@@ -6898,11 +8038,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 14,
+  "topic": "StorageClass"
  },
  {
   "id": "D12-9",
-  "day": 12,
+  "day": 8,
   "q": "What is the primary benefit of using `ImagePullSecrets` in Kubernetes Pods?",
   "opts": [
    "To encrypt container images at rest.",
@@ -6917,11 +8060,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 8,
+  "topic": "Registry, imagePullSecrets"
  },
  {
   "id": "D12-10",
-  "day": 12,
+  "day": 16,
   "q": "What is the primary concern when configuring `hostNetwork: true` for a Pod?",
   "opts": [
    "It prevents the Pod from accessing external networks.",
@@ -6936,11 +8082,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 16,
+  "topic": "hostNetwork, Pod security"
  },
  {
   "id": "D12-11",
-  "day": 12,
+  "day": 16,
   "q": "Which Kubernetes feature allows you to define constraints or policies for Pods that run on any node, such as disallowing privileged containers or requiring read-only root filesystems?",
   "opts": [
    "NetworkPolicy",
@@ -6955,11 +8104,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 16,
+  "topic": "PodSecurityPolicy, PSS"
  },
  {
   "id": "D12-12",
-  "day": 12,
+  "day": 17,
   "q": "What is the primary role of a `Service Topology` in Kubernetes?",
   "opts": [
    "To define the network path between different clusters.",
@@ -6974,11 +8126,15 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 0,
+  "topic": "Service Topology",
+  "outside": true
  },
  {
   "id": "D12-13",
-  "day": 12,
+  "day": 17,
   "q": "What is the primary use case for `externalTrafficPolicy: Local` on a Kubernetes Service of type NodePort or LoadBalancer?",
   "opts": [
    "To force traffic to only use the loopback interface.",
@@ -6993,11 +8149,15 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 0,
+  "topic": "externalTrafficPolicy Local",
+  "outside": true
  },
  {
   "id": "D12-14",
-  "day": 12,
+  "day": 15,
   "q": "Which Kubernetes security mechanism explicitly states that a Pod should not be able to interact with the API server with elevated privileges unless explicitly granted?",
   "opts": [
    "NetworkPolicy",
@@ -7012,11 +8172,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 15,
+  "topic": "ServiceAccount + RBAC"
  },
  {
   "id": "D12-15",
-  "day": 12,
+  "day": 4,
   "q": "What is the primary challenge in ensuring data consistency for a distributed stateful application deployed on Kubernetes?",
   "opts": [
    "Managing network latency between Pods.",
@@ -7031,7 +8194,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 4,
+  "topic": "StatefulSet, ứng dụng stateful"
  },
  {
   "id": "D12-16",
@@ -7050,7 +8216,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 12,
+  "topic": "CNI plugin Cilium"
  },
  {
   "id": "D12-17",
@@ -7069,11 +8238,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 12,
+  "topic": "kube-proxy iptables vs IPVS"
  },
  {
   "id": "D12-18",
-  "day": 12,
+  "day": 14,
   "q": "What is the main challenge with `HostPath` volumes regarding Pod scheduling and high availability?",
   "opts": [
    "They are too slow for production workloads.",
@@ -7088,11 +8260,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 14,
+  "topic": "hostPath"
  },
  {
   "id": "D12-19",
-  "day": 12,
+  "day": 16,
   "q": "Which Kubernetes security concept aims to limit the capabilities available to a container, reducing its ability to perform privileged operations on the host?",
   "opts": [
    "RBAC",
@@ -7107,11 +8282,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 16,
+  "topic": "SecurityContext capabilities"
  },
  {
   "id": "D12-20",
-  "day": 12,
+  "day": 17,
   "q": "What is the primary benefit of `Managed Kubernetes Services` (e.g., GKE, EKS, AKS) over self-managed Kubernetes?",
   "opts": [
    "More fine-grained control over control plane components.",
@@ -7126,7 +8304,11 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 0,
+  "topic": "Managed Kubernetes",
+  "outside": true
  },
  {
   "id": "D12-21",
@@ -7145,11 +8327,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 12,
+  "topic": "Sidecar proxy trong service mesh"
  },
  {
   "id": "D12-22",
-  "day": 12,
+  "day": 16,
   "q": "Which aspect of cloud native security focuses on continuously monitoring runtime behavior of containers for anomalous activity or threats?",
   "opts": [
    "Container Image Scanning",
@@ -7164,11 +8349,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 16,
+  "topic": "Runtime security"
  },
  {
   "id": "D12-23",
-  "day": 12,
+  "day": 16,
   "q": "What is the primary challenge that `Kubernetes Network Policy` aims to solve?",
   "opts": [
    "Enabling external access to Services.",
@@ -7183,11 +8371,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 16,
+  "topic": "NetworkPolicy"
  },
  {
   "id": "D12-24",
-  "day": 12,
+  "day": 14,
   "q": "Which type of PersistentVolume access mode allows a volume to be mounted as read-write by a single Node?",
   "opts": [
    "ReadWriteOnce",
@@ -7202,11 +8393,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 14,
+  "topic": "Access mode ReadWriteOnce"
  },
  {
   "id": "D12-25",
-  "day": 12,
+  "day": 17,
   "q": "What is the primary benefit of `Managed Identity` (e.g., Azure AD Managed Identities, AWS IAM Roles for Service Accounts) for Pods in cloud environments?",
   "opts": [
    "It eliminates the need for any authentication to cloud provider APIs.",
@@ -7221,11 +8415,15 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 0,
+  "topic": "Cloud workload identity (IRSA)",
+  "outside": true
  },
  {
   "id": "D12-26",
-  "day": 12,
+  "day": 16,
   "q": "What is the primary goal of `Container Runtime Security` (e.g., Falco, Sysdig Secure)?",
   "opts": [
    "To scan container images for vulnerabilities.",
@@ -7240,11 +8438,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 16,
+  "topic": "Runtime security, Falco"
  },
  {
   "id": "D12-27",
-  "day": 12,
+  "day": 16,
   "q": "Which Kubernetes resource allows you to define policies for fine-grained control over Pod security, such as restricting access to host namespaces or requiring a non-root user?",
   "opts": [
    "NetworkPolicy",
@@ -7259,11 +8460,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 12,
+  "topicDay": 16,
+  "topic": "PodSecurityPolicy"
  },
  {
   "id": "D13-0",
-  "day": 13,
+  "day": 12,
   "q": "What is the primary benefit of using `Service Mesh` in a cloud native application?",
   "opts": [
    "It simplifies the deployment of applications.",
@@ -7278,11 +8482,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 12,
+  "topic": "Service mesh"
  },
  {
   "id": "D13-1",
-  "day": 13,
+  "day": 16,
   "q": "What is the primary purpose of `Pod Security Standards` (PSS) in Kubernetes?",
   "opts": [
    "To define the resource limits for Pods.",
@@ -7297,11 +8504,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 16,
+  "topic": "Pod Security Standards"
  },
  {
   "id": "D13-2",
-  "day": 13,
+  "day": 19,
   "q": "A company is looking to hire a professional who understands the entire application lifecycle and makes security an essential part of it. Which of the following job roles should the company be looking for?",
   "opts": [
    "System Administrator",
@@ -7315,11 +8525,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 19,
+  "topic": "Persona DevSecOps"
  },
  {
   "id": "D13-3",
-  "day": 13,
+  "day": 8,
   "q": "Why are Namespaced containers considered less secure?",
   "opts": [
    "They use old kernel features",
@@ -7333,11 +8546,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 8,
+  "topic": "Cách ly container, chung kernel"
  },
  {
   "id": "D13-4",
-  "day": 13,
+  "day": 12,
   "q": "Which component does the service mesh data plane include?",
   "opts": [
    "Lightweight web server",
@@ -7351,11 +8567,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 12,
+  "topic": "Data plane của service mesh"
  },
  {
   "id": "D13-5",
-  "day": 13,
+  "day": 16,
   "q": "The 4C's of Cloud Native security",
   "opts": [
    "Chroot, Compute, Cluster and Container",
@@ -7369,11 +8588,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 16,
+  "topic": "4C's"
  },
  {
   "id": "D13-6",
-  "day": 13,
+  "day": 16,
   "q": "What is the main risk of running privileged containers in Kubernetes?",
   "opts": [
    "They can access the host's kernel and resources, potentially compromising the entire node.",
@@ -7388,11 +8610,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 16,
+  "topic": "Privileged container"
  },
  {
   "id": "D13-7",
-  "day": 13,
+  "day": 16,
   "q": "What is the primary function of a PodSecurityAdmission controller in Kubernetes 1.25+?",
   "opts": [
    "To enforce Pod Security Standards (PSS) at the namespace level.",
@@ -7407,11 +8632,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 16,
+  "topic": "Pod Security Admission"
  },
  {
   "id": "D13-8",
-  "day": 13,
+  "day": 15,
   "q": "What is the main advantage of using a ServiceAccount with a projected token in Kubernetes?",
   "opts": [
    "Short-lived tokens reduce the risk of credential leakage and support rotation without Pod restarts.",
@@ -7426,11 +8654,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 15,
+  "topic": "ServiceAccount projected token"
  },
  {
   "id": "D13-9",
-  "day": 13,
+  "day": 14,
   "q": "What is the primary benefit of using a ReadWriteMany (RWX) PersistentVolume in Kubernetes?",
   "opts": [
    "It allows multiple Pods across different nodes to mount and write to the same volume simultaneously.",
@@ -7445,11 +8676,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 14,
+  "topic": "Access mode ReadWriteMany"
  },
  {
   "id": "D13-10",
-  "day": 13,
+  "day": 14,
   "q": "Which field in a PersistentVolumeClaim (PVC) allows dynamic resizing of the underlying PersistentVolume?",
   "opts": [
    "accessModes",
@@ -7464,11 +8698,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 14,
+  "topic": "StorageClass allowVolumeExpansion"
  },
  {
   "id": "D13-11",
-  "day": 13,
+  "day": 11,
   "q": "What is the primary function of the EndpointSlice resource in Kubernetes?",
   "opts": [
    "To store Pod logs",
@@ -7483,11 +8720,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 11,
+  "topic": "EndpointSlice của Service"
  },
  {
   "id": "D13-12",
-  "day": 13,
+  "day": 16,
   "q": "What is the primary function of the PodSecurityPolicy resource (deprecated)?",
   "opts": [
    "To manage network policies",
@@ -7502,11 +8742,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 16,
+  "topic": "PodSecurityPolicy"
  },
  {
   "id": "D13-13",
-  "day": 13,
+  "day": 4,
   "q": "Which field in a StatefulSet ensures that each Pod gets a unique, stable network identity?",
   "opts": [
    "serviceName",
@@ -7521,11 +8764,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 4,
+  "topic": "StatefulSet serviceName"
  },
  {
   "id": "D13-14",
-  "day": 13,
+  "day": 16,
   "q": "Which Kubernetes resource allows you to define a set of rules for how Pods communicate with each other?",
   "opts": [
    "NetworkPolicy",
@@ -7540,11 +8786,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 16,
+  "topic": "NetworkPolicy"
  },
  {
   "id": "D13-15",
-  "day": 13,
+  "day": 4,
   "q": "Which Kubernetes resource is used to manage secrets such as passwords and API keys?",
   "opts": [
    "ConfigMap",
@@ -7559,11 +8808,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 4,
+  "topic": "Secret"
  },
  {
   "id": "D13-16",
-  "day": 13,
+  "day": 4,
   "q": "Which Kubernetes resource allows you to define a set of rules for resource usage within a namespace?",
   "opts": [
    "ResourceQuota",
@@ -7578,11 +8830,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 4,
+  "topic": "ResourceQuota"
  },
  {
   "id": "D13-17",
-  "day": 13,
+  "day": 16,
   "q": "Which field in a PodSpec allows you to specify the user ID to run the container process as?",
   "opts": [
    "runAsUser",
@@ -7597,11 +8852,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 16,
+  "topic": "SecurityContext runAsUser"
  },
  {
   "id": "D13-18",
-  "day": 13,
+  "day": 15,
   "q": "What is the primary function of the ServiceAccount resource in Kubernetes?",
   "opts": [
    "To provide an identity for Pods",
@@ -7616,11 +8874,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 15,
+  "topic": "ServiceAccount"
  },
  {
   "id": "D13-19",
-  "day": 13,
+  "day": 16,
   "q": "Which field in a PodSpec allows you to specify the group ID to run the container process as?",
   "opts": [
    "runAsGroup",
@@ -7635,11 +8896,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 16,
+  "topic": "SecurityContext runAsGroup"
  },
  {
   "id": "D13-20",
-  "day": 13,
+  "day": 17,
   "q": "Which Kubernetes resource allows you to define a set of rules for resource usage across the entire cluster?",
   "opts": [
    "ClusterResourceQuota",
@@ -7654,11 +8918,15 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 0,
+  "topic": "ClusterResourceQuota (OpenShift)",
+  "outside": true
  },
  {
   "id": "D13-21",
-  "day": 13,
+  "day": 16,
   "q": "What is the primary function of the PodSecurityAdmission controller in Kubernetes?",
   "opts": [
    "To manage network policies",
@@ -7673,11 +8941,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 16,
+  "topic": "Pod Security Admission"
  },
  {
   "id": "D13-22",
-  "day": 13,
+  "day": 16,
   "q": "Which field in a PodSpec allows you to specify the security context for a container?",
   "opts": [
    "securityContext",
@@ -7692,11 +8963,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 16,
+  "topic": "securityContext"
  },
  {
   "id": "D13-23",
-  "day": 13,
+  "day": 16,
   "q": "Which field in a NetworkPolicy resource specifies the Pods to which the policy applies?",
   "opts": [
    "podSelector",
@@ -7711,11 +8985,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 16,
+  "topic": "NetworkPolicy podSelector"
  },
  {
   "id": "D13-24",
-  "day": 13,
+  "day": 14,
   "q": "Which field in a PodSpec allows you to specify a list of volumes to mount into containers?",
   "opts": [
    "volumes",
@@ -7730,11 +9007,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 14,
+  "topic": "Pod volumes"
  },
  {
   "id": "D13-25",
-  "day": 13,
+  "day": 4,
   "q": "Which Kubernetes resource allows you to define a set of rules for limiting the number of resources used by a namespace?",
   "opts": [
    "ResourceQuota",
@@ -7749,11 +9029,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 4,
+  "topic": "ResourceQuota"
  },
  {
   "id": "D13-26",
-  "day": 13,
+  "day": 12,
   "q": "Which field in a PodSpec allows you to specify the DNS policy for a Pod?",
   "opts": [
    "dnsPolicy",
@@ -7768,11 +9051,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 12,
+  "topic": "dnsPolicy, DNS nội bộ"
  },
  {
   "id": "D13-27",
-  "day": 13,
+  "day": 1,
   "q": "What is the primary function of a container orchestration platform like Kubernetes?",
   "opts": [
    "It monitors network traffic and protects against attacks.",
@@ -7786,11 +9072,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 13,
+  "topicDay": 1,
+  "topic": "Vì sao cần Kubernetes"
  },
  {
   "id": "D14-0",
-  "day": 14,
+  "day": 1,
   "q": "Which component in Kubernetes is responsible for maintaining the desired state of applications?",
   "opts": [
    "Controller Manager",
@@ -7804,11 +9093,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 1,
+  "topic": "kube-controller-manager"
  },
  {
   "id": "D14-1",
-  "day": 14,
+  "day": 1,
   "q": "What is the primary role of a container runtime in a Kubernetes environment?",
   "opts": [
    "To build container images from scratch.",
@@ -7822,11 +9114,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 1,
+  "topic": "Container runtime"
  },
  {
   "id": "D14-2",
-  "day": 14,
+  "day": 8,
   "q": "Which of the following container runtime options is supported by Kubernetes natively?",
   "opts": [
    "Docker Engine",
@@ -7840,11 +9135,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 8,
+  "topic": "CRI - Container Runtime Interface"
  },
  {
   "id": "D14-3",
-  "day": 14,
+  "day": 15,
   "q": "Which of the following are best practices for securing a Kubernetes cluster?",
   "opts": [
    "Use Role-Based Access Control (RBAC).",
@@ -7858,11 +9156,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 15,
+  "topic": "RBAC và audit cluster"
  },
  {
   "id": "D14-4",
-  "day": 14,
+  "day": 16,
   "q": "What is the purpose of Pod Security Policies in Kubernetes?",
   "opts": [
    "To manage network traffic between pods.",
@@ -7876,11 +9177,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 16,
+  "topic": "Pod Security Policies / Pod Security Standards"
  },
  {
   "id": "D14-5",
-  "day": 14,
+  "day": 12,
   "q": "Which networking model does Kubernetes primarily use to enable communication between Pods?",
   "opts": [
    "Network Address Translation (NAT)",
@@ -7894,11 +9198,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 12,
+  "topic": "Mô hình mạng flat của Kubernetes"
  },
  {
   "id": "D14-6",
-  "day": 14,
+  "day": 13,
   "q": "In Kubernetes networking, which of the following is responsible for exposing services to external traffic?",
   "opts": [
    "DaemonSet",
@@ -7912,11 +9219,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 13,
+  "topic": "Ingress đưa traffic từ ngoài vào"
  },
  {
   "id": "D14-7",
-  "day": 14,
+  "day": 12,
   "q": "Which of the following are key features provided by a service mesh?",
   "opts": [
    "Load balancing and service discovery.",
@@ -7930,11 +9240,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 12,
+  "topic": "Các tính năng của service mesh"
  },
  {
   "id": "D14-8",
-  "day": 14,
+  "day": 12,
   "q": "How do service meshes benefit microservices architectures?",
   "opts": [
    "They provide network-level abstractions for service-to-service communication.",
@@ -7948,7 +9261,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 12,
+  "topic": "Service mesh cho microservices"
  },
  {
   "id": "D14-9",
@@ -7966,7 +9282,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 14,
+  "topic": "PersistentVolume"
  },
  {
   "id": "D14-10",
@@ -7984,7 +9303,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 14,
+  "topic": "PersistentVolumeClaim"
  },
  {
   "id": "D14-11",
@@ -8003,11 +9325,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 14,
+  "topic": "StatefulSet scale về 0 và PVC"
  },
  {
   "id": "D14-12",
-  "day": 14,
+  "day": 15,
   "q": "What is the correct order of Kubernetes API request processing?",
   "opts": [
    "Authentication → Admission → Authorization → Validation",
@@ -8022,7 +9347,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 15,
+  "topic": "Thứ tự xử lý request ở API server"
  },
  {
   "id": "D14-13",
@@ -8041,11 +9369,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 14,
+  "topic": "Xóa PV đang bound với PVC"
  },
  {
   "id": "D14-14",
-  "day": 14,
+  "day": 16,
   "q": "Which label is automatically added to all Kubernetes namespaces to support NetworkPolicy?",
   "opts": [
    "name",
@@ -8060,11 +9391,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 16,
+  "topic": "Label namespace dùng trong NetworkPolicy"
  },
  {
   "id": "D14-15",
-  "day": 14,
+  "day": 16,
   "q": "In a NetworkPolicy, what does an empty `{}` selector match?",
   "opts": [
    "Nothing",
@@ -8079,7 +9413,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 16,
+  "topic": "podSelector rỗng trong NetworkPolicy"
  },
  {
   "id": "D14-16",
@@ -8098,11 +9435,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 14,
+  "topic": "StorageClass allowVolumeExpansion"
  },
  {
   "id": "D14-17",
-  "day": 14,
+  "day": 16,
   "q": "Which admission controller automatically adds the default ServiceAccount to Pods that don't specify one?",
   "opts": [
    "ServiceAccount",
@@ -8117,11 +9457,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 16,
+  "topic": "Admission controller ServiceAccount"
  },
  {
   "id": "D14-18",
-  "day": 14,
+  "day": 8,
   "q": "What is the effect of setting `hostNetwork: true` in a Pod spec?",
   "opts": [
    "Pod gets a unique IP",
@@ -8136,11 +9479,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 8,
+  "topic": "hostNetwork và Linux network namespace"
  },
  {
   "id": "D14-19",
-  "day": 14,
+  "day": 15,
   "q": "What happens when you set `automountServiceAccountToken: false` in a Pod spec?",
   "opts": [
    "Pod creation fails",
@@ -8155,7 +9501,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 15,
+  "topic": "automountServiceAccountToken"
  },
  {
   "id": "D14-20",
@@ -8174,11 +9523,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 14,
+  "topic": "Sửa volumeClaimTemplate của StatefulSet"
  },
  {
   "id": "D14-21",
-  "day": 14,
+  "day": 12,
   "q": "What is the default DNS policy for Pods in Kubernetes?",
   "opts": [
    "Default",
@@ -8193,11 +9545,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 12,
+  "topic": "dnsPolicy ClusterFirst và CoreDNS"
  },
  {
   "id": "D14-22",
-  "day": 14,
+  "day": 12,
   "q": "What is the effect of setting `dnsPolicy: None` in a Pod spec?",
   "opts": [
    "Uses cluster DNS",
@@ -8212,11 +9567,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 12,
+  "topic": "dnsPolicy None"
  },
  {
   "id": "D14-23",
-  "day": 14,
+  "day": 13,
   "q": "Which annotation is used to specify the Ingress class for an Ingress resource?",
   "opts": [
    "ingress.class",
@@ -8231,7 +9589,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 13,
+  "topic": "Annotation ingress.class"
  },
  {
   "id": "D14-24",
@@ -8250,11 +9611,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 14,
+  "topic": "persistentVolumeReclaimPolicy"
  },
  {
   "id": "D14-25",
-  "day": 14,
+  "day": 4,
   "q": "What is the primary purpose of an init container in Kubernetes?",
   "opts": [
    "To run alongside the main container throughout the pod's lifecycle",
@@ -8268,11 +9632,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 4,
+  "topic": "Init container"
  },
  {
   "id": "D14-26",
-  "day": 14,
+  "day": 16,
   "q": "Which Pod Security Standard provides the most restrictive security policies?",
   "opts": [
    "Privileged",
@@ -8286,11 +9653,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 16,
+  "topic": "Pod Security Standard Restricted"
  },
  {
   "id": "D14-27",
-  "day": 14,
+  "day": 4,
   "q": "You have a database application that requires persistent storage and stable network identity. Which workload type should you use?",
   "opts": [
    "Deployment",
@@ -8304,11 +9674,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 14,
+  "topicDay": 4,
+  "topic": "StatefulSet cho database"
  },
  {
   "id": "D15-0",
-  "day": 15,
+  "day": 5,
   "q": "What is the purpose of a namespace in Kubernetes?",
   "opts": [
    "To provide network isolation between pods",
@@ -8322,11 +9695,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 5,
+  "topic": "Namespace"
  },
  {
   "id": "D15-1",
-  "day": 15,
+  "day": 3,
   "q": "What is a pod in Kubernetes?",
   "opts": [
    "A single container",
@@ -8340,11 +9716,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 3,
+  "topic": "Pod"
  },
  {
   "id": "D15-2",
-  "day": 15,
+  "day": 11,
   "q": "What is the purpose of a Service in Kubernetes?",
   "opts": [
    "To provide persistent storage for pods",
@@ -8358,11 +9737,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 11,
+  "topic": "Service"
  },
  {
   "id": "D15-3",
-  "day": 15,
+  "day": 16,
   "q": "Which Pod Security Standard should be used for security-sensitive workloads that require maximum isolation?",
   "opts": [
    "Privileged",
@@ -8376,11 +9758,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 16,
+  "topic": "Pod Security Standard Restricted"
  },
  {
   "id": "D15-4",
-  "day": 15,
+  "day": 4,
   "q": "Which Kubernetes object stores non-sensitive configuration data as key-value pairs?",
   "opts": [
    "Secret",
@@ -8394,11 +9779,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 4,
+  "topic": "ConfigMap"
  },
  {
   "id": "D15-5",
-  "day": 15,
+  "day": 4,
   "q": "What is the purpose of a DaemonSet?",
   "opts": [
    "To run a copy of a pod on all (or some) nodes in the cluster",
@@ -8412,11 +9800,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 4,
+  "topic": "DaemonSet"
  },
  {
   "id": "D15-6",
-  "day": 15,
+  "day": 14,
   "q": "What type of storage is best suited for a StatefulSet running a database?",
   "opts": [
    "emptyDir",
@@ -8430,11 +9821,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 14,
+  "topic": "PV với access mode ReadWriteOnce"
  },
  {
   "id": "D15-7",
-  "day": 15,
+  "day": 4,
   "q": "What is the primary difference between a Deployment and a StatefulSet?",
   "opts": [
    "Deployments are for stateless apps; StatefulSets provide stable network identity and persistent storage",
@@ -8448,11 +9842,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 4,
+  "topic": "Deployment và StatefulSet khác nhau"
  },
  {
   "id": "D15-8",
-  "day": 15,
+  "day": 16,
   "q": "Which network policy type controls incoming traffic to pods?",
   "opts": [
    "Egress",
@@ -8466,11 +9863,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 16,
+  "topic": "NetworkPolicy Ingress"
  },
  {
   "id": "D15-9",
-  "day": 15,
+  "day": 14,
   "q": "Which volume type is suitable for sharing files between containers in the same pod?",
   "opts": [
    "PersistentVolume",
@@ -8484,11 +9884,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 14,
+  "topic": "emptyDir"
  },
  {
   "id": "D15-10",
-  "day": 15,
+  "day": 4,
   "q": "Which resource is used to store sensitive information like passwords?",
   "opts": [
    "ConfigMap",
@@ -8502,11 +9905,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 4,
+  "topic": "Secret"
  },
  {
   "id": "D15-11",
-  "day": 15,
+  "day": 16,
   "q": "How are Secrets stored in Kubernetes by default?",
   "opts": [
    "Encrypted at rest automatically",
@@ -8520,11 +9926,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 16,
+  "topic": "Secret chỉ là base64"
  },
  {
   "id": "D15-12",
-  "day": 15,
+  "day": 13,
   "q": "What is the purpose of an Ingress controller?",
   "opts": [
    "To manage container lifecycle",
@@ -8538,11 +9947,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 13,
+  "topic": "Ingress controller"
  },
  {
   "id": "D15-13",
-  "day": 15,
+  "day": 4,
   "q": "You have an application that requires a database with persistent storage and consistent network identity. Which statement is correct?",
   "opts": [
    "Use a Deployment because it's more flexible",
@@ -8556,11 +9968,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 4,
+  "topic": "StatefulSet cho database"
  },
  {
   "id": "D15-14",
-  "day": 15,
+  "day": 1,
   "q": "Which component stores the cluster state in Kubernetes?",
   "opts": [
    "API Server",
@@ -8574,11 +9989,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 1,
+  "topic": "etcd"
  },
  {
   "id": "D15-15",
-  "day": 15,
+  "day": 14,
   "q": "What is the purpose of a PersistentVolumeClaim (PVC)?",
   "opts": [
    "To create a new storage volume on a node",
@@ -8592,11 +10010,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 14,
+  "topic": "PersistentVolumeClaim"
  },
  {
   "id": "D15-16",
-  "day": 15,
+  "day": 16,
   "q": "Which Pod Security Standard allows unrestricted access and privileges?",
   "opts": [
    "Baseline",
@@ -8610,11 +10031,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 16,
+  "topic": "Pod Security Standard Privileged"
  },
  {
   "id": "D15-17",
-  "day": 15,
+  "day": 4,
   "q": "When should you use a StatefulSet instead of a Deployment?",
   "opts": [
    "When you need more replicas",
@@ -8628,11 +10052,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 4,
+  "topic": "Khi nào dùng StatefulSet"
  },
  {
   "id": "D15-18",
-  "day": 15,
+  "day": 14,
   "q": "Which volume type persists data beyond the pod's lifecycle?",
   "opts": [
    "emptyDir",
@@ -8646,11 +10073,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 14,
+  "topic": "PersistentVolume"
  },
  {
   "id": "D15-19",
-  "day": 15,
+  "day": 3,
   "q": "What is a sidecar container pattern used for?",
   "opts": [
    "Replacing the main container",
@@ -8664,11 +10094,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 3,
+  "topic": "Sidecar container"
  },
  {
   "id": "D15-20",
-  "day": 15,
+  "day": 16,
   "q": "Which network policy direction controls traffic leaving pods?",
   "opts": [
    "Ingress",
@@ -8682,11 +10115,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 16,
+  "topic": "NetworkPolicy Egress"
  },
  {
   "id": "D15-21",
-  "day": 15,
+  "day": 14,
   "q": "What is the purpose of a hostPath volume?",
   "opts": [
    "To mount a file or directory from the host node into a pod",
@@ -8700,11 +10136,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 14,
+  "topic": "hostPath"
  },
  {
   "id": "D15-22",
-  "day": 15,
+  "day": 16,
   "q": "How should you encrypt Secrets at rest in Kubernetes?",
   "opts": [
    "Secrets are automatically encrypted",
@@ -8718,11 +10157,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 16,
+  "topic": "Encryption at rest cho Secret"
  },
  {
   "id": "D15-23",
-  "day": 15,
+  "day": 16,
   "q": "What is the default encoding method for Kubernetes Secrets?",
   "opts": [
    "AES-256 encryption",
@@ -8736,11 +10178,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 16,
+  "topic": "Secret mã hóa base64"
  },
  {
   "id": "D15-24",
-  "day": 15,
+  "day": 4,
   "q": "What is the difference between ConfigMap and Secret?",
   "opts": [
    "ConfigMap is for non-sensitive data; Secret is for sensitive data",
@@ -8754,11 +10199,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 4,
+  "topic": "ConfigMap và Secret khác nhau"
  },
  {
   "id": "D15-25",
-  "day": 15,
+  "day": 13,
   "q": "Which Gateway API resource defines the actual gateway that handles traffic?",
   "opts": [
    "GatewayClass",
@@ -8772,11 +10220,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 13,
+  "topic": "Gateway API: Gateway"
  },
  {
   "id": "D15-26",
-  "day": 15,
+  "day": 13,
   "q": "What is an advantage of Gateway API over Ingress?",
   "opts": [
    "It only works with HTTP",
@@ -8790,11 +10241,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 13,
+  "topic": "Gateway API và Ingress"
  },
  {
   "id": "D15-27",
-  "day": 15,
+  "day": 13,
   "q": "What is the role of an Ingress controller?",
   "opts": [
    "To schedule pods",
@@ -8808,11 +10262,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 15,
+  "topicDay": 13,
+  "topic": "Vai trò Ingress controller"
  },
  {
   "id": "D16-0",
-  "day": 16,
+  "day": 4,
   "q": "You need to deploy a message queue (like Kafka) that requires stable network identity for cluster formation. Which workload type should you use?",
   "opts": [
    "Deployment",
@@ -8826,11 +10283,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 4,
+  "topic": "StatefulSet cho Kafka"
  },
  {
   "id": "D16-1",
-  "day": 16,
+  "day": 4,
   "q": ": ConfigMaps and Secrets (Single-Select) You have sensitive database passwords that need to be passed to your Pod. Which object should you use?",
   "opts": [
    "ConfigMap",
@@ -8844,11 +10304,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 4,
+  "topic": "Secret cho mật khẩu"
  },
  {
   "id": "D16-2",
-  "day": 16,
+  "day": 15,
   "q": ": RBAC Concepts (Single-Select) Which Kubernetes object defines a set of permissions that can be assigned to users?",
   "opts": [
    "RoleBinding",
@@ -8862,11 +10325,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 15,
+  "topic": "RBAC Role"
  },
  {
   "id": "D16-3",
-  "day": 16,
+  "day": 14,
   "q": ": Storage Basics (Single-Select) Which of these is NOT a valid reason to use PersistentVolumes in Kubernetes?",
   "opts": [
    "To provide storage that survives Pod restarts",
@@ -8880,11 +10346,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 14,
+  "topic": "Mục đích của PersistentVolume"
  },
  {
   "id": "D16-4",
-  "day": 16,
+  "day": 13,
   "q": ": Ingress Resource (Single-Select) What does an Ingress resource provide in Kubernetes?",
   "opts": [
    "A load balancer for distributing traffic across Pods",
@@ -8898,7 +10367,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 13,
+  "topic": "Ingress resource"
  },
  {
   "id": "D16-5",
@@ -8917,11 +10389,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 16,
+  "topic": "Best practice bảo mật image"
  },
  {
   "id": "D16-6",
-  "day": 16,
+  "day": 15,
   "q": "In Kubernetes RBAC, what object binds a Role or ClusterRole to a user or group?",
   "opts": [
    "Secret",
@@ -8935,11 +10410,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test2)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 15,
+  "topic": "RBAC RoleBinding / ClusterRoleBinding"
  },
  {
   "id": "D16-7",
-  "day": 16,
+  "day": 4,
   "q": "What distinguishes a Kubernetes Secret from a ConfigMap?",
   "opts": [
    "Secrets are namespaced, ConfigMaps are not",
@@ -8954,11 +10432,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 4,
+  "topic": "ConfigMap vs Secret"
  },
  {
   "id": "D16-8",
-  "day": 16,
+  "day": 11,
   "q": "Which API object represents a single point of access to a set of Pods providing the same functionality, acting as an internal load balancer?",
   "opts": [
    "Ingress",
@@ -8973,11 +10454,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 11,
+  "topic": "Service"
  },
  {
   "id": "D16-9",
-  "day": 16,
+  "day": 4,
   "q": "If you want a specific Pod to run on every node in the cluster (or a subset), which resource is most appropriate?",
   "opts": [
    "Deployment",
@@ -8992,11 +10476,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 4,
+  "topic": "DaemonSet"
  },
  {
   "id": "D16-10",
-  "day": 16,
+  "day": 15,
   "q": "What is the function of an Admission Controller in the Kubernetes API request lifecycle?",
   "opts": [
    "To authenticate the user making the request",
@@ -9011,11 +10498,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 15,
+  "topic": "Admission controller"
  },
  {
   "id": "D16-11",
-  "day": 16,
+  "day": 4,
   "q": "Which resource defines constraints on the total amount of compute resources (CPU, memory) that can be consumed within a specific Namespace?",
   "opts": [
    "LimitRange",
@@ -9030,11 +10520,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 4,
+  "topic": "ResourceQuota"
  },
  {
   "id": "D16-12",
-  "day": 16,
+  "day": 14,
   "q": "If multiple Pods need to share persistent data, which volume type allows simultaneous mounting by multiple Pods (potentially with read/write access)?",
   "opts": [
    "hostPath",
@@ -9049,11 +10542,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 14,
+  "topic": "Access modes ReadWriteMany"
  },
  {
   "id": "D16-13",
-  "day": 16,
+  "day": 14,
   "q": "What type of container volume shares the Pod's lifecycle and is initially empty, useful for temporary data sharing between containers in a Pod?",
   "opts": [
    "hostPath",
@@ -9068,11 +10564,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 14,
+  "topic": "emptyDir"
  },
  {
   "id": "D16-14",
-  "day": 16,
+  "day": 15,
   "q": "Which resource configuration allows a Pod to securely access the Kubernetes API server using the Pod's own identity?",
   "opts": [
    "Mounting a Secret containing API keys",
@@ -9087,11 +10586,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 15,
+  "topic": "ServiceAccount token"
  },
  {
   "id": "D16-15",
-  "day": 16,
+  "day": 15,
   "q": "In Kubernetes RBAC, what is the difference between a Role and a ClusterRole?",
   "opts": [
    "A Role grants permissions to users, ClusterRole to ServiceAccounts",
@@ -9106,11 +10608,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 15,
+  "topic": "Role vs ClusterRole"
  },
  {
   "id": "D16-16",
-  "day": 16,
+  "day": 1,
   "q": "Which Kubernetes networking component is responsible for ensuring that traffic sent to a Service's IP address is correctly routed to one of its backing Pods?",
   "opts": [
    "CNI plugin",
@@ -9125,11 +10630,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 1,
+  "topic": "kube-proxy"
  },
  {
   "id": "D16-17",
-  "day": 16,
+  "day": 12,
   "q": "What fundamental problem does a Service Mesh aim to solve for microservices that is not inherently addressed by basic Kubernetes Services?",
   "opts": [
    "Providing stable IP addresses for Pods",
@@ -9144,11 +10652,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 12,
+  "topic": "Service mesh"
  },
  {
   "id": "D16-18",
-  "day": 16,
+  "day": 14,
   "q": "What is the role of a PersistentVolumeClaim (PVC) in Kubernetes storage?",
   "opts": [
    "It defines a specific type of storage backend (e.g., SSD, HDD)",
@@ -9163,11 +10674,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 14,
+  "topic": "PersistentVolumeClaim"
  },
  {
   "id": "D16-19",
-  "day": 16,
+  "day": 15,
   "q": "What is the primary purpose of a ServiceAccount in Kubernetes security?",
   "opts": [
    "To provide an identity for human users to log into the cluster",
@@ -9182,11 +10696,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 15,
+  "topic": "ServiceAccount"
  },
  {
   "id": "D16-20",
-  "day": 16,
+  "day": 12,
   "q": "What role does the Container Network Interface (CNI) play in Kubernetes networking?",
   "opts": [
    "It defines the API for how kube-proxy implements Services",
@@ -9201,11 +10718,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 12,
+  "topic": "CNI plugin"
  },
  {
   "id": "D16-21",
-  "day": 16,
+  "day": 12,
   "q": "Which feature is typically NOT offered as a core capability by a Service Mesh?",
   "opts": [
    "Automatic mTLS encryption between services",
@@ -9220,11 +10740,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 12,
+  "topic": "Service mesh capabilities"
  },
  {
   "id": "D16-22",
-  "day": 16,
+  "day": 14,
   "q": "What is the primary function of a StorageClass in Kubernetes?",
   "opts": [
    "To directly provide storage to a Pod",
@@ -9239,7 +10762,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 14,
+  "topic": "StorageClass dynamic provisioning"
  },
  {
   "id": "D16-23",
@@ -9258,11 +10784,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 16,
+  "topic": "NetworkPolicy"
  },
  {
   "id": "D16-24",
-  "day": 16,
+  "day": 11,
   "q": "What is the primary mechanism for service discovery within a Kubernetes cluster for applications running in Pods?",
   "opts": [
    "Manually configuring IP addresses in each Pod",
@@ -9277,11 +10806,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 11,
+  "topic": "Service discovery qua DNS"
  },
  {
   "id": "D16-25",
-  "day": 16,
+  "day": 12,
   "q": "If a company wants to implement zero-trust security for inter-service communication within their Kubernetes cluster, what would a Service Mesh primarily contribute?",
   "opts": [
    "Encrypting persistent data at rest",
@@ -9296,11 +10828,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 12,
+  "topic": "Service mesh mTLS"
  },
  {
   "id": "D16-26",
-  "day": 16,
+  "day": 14,
   "q": "The Container Storage Interface (CSI) was developed to address what challenge in Kubernetes storage?",
   "opts": [
    "To provide a standard for defining StorageClass parameters",
@@ -9315,11 +10850,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 14,
+  "topic": "CSI"
  },
  {
   "id": "D16-27",
-  "day": 16,
+  "day": 4,
   "q": "What is the primary purpose of a Kubernetes Secret?",
   "opts": [
    "To define network policies for a Pod",
@@ -9334,7 +10872,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 16,
+  "topicDay": 4,
+  "topic": "Secret"
  },
  {
   "id": "D17-0",
@@ -9353,7 +10894,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 13,
+  "topic": "Ingress"
  },
  {
   "id": "D17-1",
@@ -9372,7 +10916,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 12,
+  "topic": "Service mesh traffic splitting"
  },
  {
   "id": "D17-2",
@@ -9391,7 +10938,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 14,
+  "topic": "emptyDir"
  },
  {
   "id": "D17-3",
@@ -9410,7 +10960,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 16,
+  "topic": "SecurityContext runAsNonRoot"
  },
  {
   "id": "D17-4",
@@ -9429,7 +10982,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 11,
+  "topic": "EndpointSlice"
  },
  {
   "id": "D17-5",
@@ -9448,7 +11004,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 12,
+  "topic": "Service mesh data plane sidecar"
  },
  {
   "id": "D17-6",
@@ -9467,7 +11026,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 11,
+  "topic": "Headless Service cho StatefulSet"
  },
  {
   "id": "D17-7",
@@ -9486,7 +11048,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 14,
+  "topic": "PVC Pending, StorageClass"
  },
  {
   "id": "D17-8",
@@ -9505,7 +11070,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 15,
+  "topic": "RBAC least privilege"
  },
  {
   "id": "D17-9",
@@ -9524,7 +11092,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 11,
+  "topic": "Service LoadBalancer"
  },
  {
   "id": "D17-10",
@@ -9543,7 +11114,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 12,
+  "topic": "Service mesh control plane"
  },
  {
   "id": "D17-11",
@@ -9562,7 +11136,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 14,
+  "topic": "Reclaim policy Delete"
  },
  {
   "id": "D17-12",
@@ -9581,7 +11158,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 16,
+  "topic": "PodSecurityContext"
  },
  {
   "id": "D17-13",
@@ -9600,7 +11180,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 12,
+  "topic": "kube-proxy iptables vs IPVS"
  },
  {
   "id": "D17-14",
@@ -9619,11 +11202,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 16,
+  "topic": "Service mesh vs NetworkPolicy"
  },
  {
   "id": "D17-15",
-  "day": 17,
+  "day": 22,
   "q": "How does a VolumeSnapshot object in Kubernetes relate to a PersistentVolumeClaim?",
   "opts": [
    "It defines the maximum size a PVC can grow to",
@@ -9638,7 +11224,11 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 0,
+  "topic": "VolumeSnapshot",
+  "outside": true
  },
  {
   "id": "D17-16",
@@ -9657,7 +11247,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 16,
+  "topic": "Pod Security Admission"
  },
  {
   "id": "D17-17",
@@ -9676,11 +11269,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 11,
+  "topic": "Service DNS cùng namespace"
  },
  {
   "id": "D17-18",
-  "day": 17,
+  "day": 22,
   "q": "What is the purpose of the volumeMode field (e.g., Filesystem, Block) in a PersistentVolume and PersistentVolumeClaim?",
   "opts": [
    "To specify whether the volume should be encrypted",
@@ -9695,7 +11291,11 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 0,
+  "topic": "volumeMode Filesystem/Block",
+  "outside": true
  },
  {
   "id": "D17-19",
@@ -9714,7 +11314,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test4)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 16,
+  "topic": "SecurityContext runAsUser"
  },
  {
   "id": "D17-20",
@@ -9733,7 +11336,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 9,
+  "topic": "Persona Platform Engineer / SRE"
  },
  {
   "id": "D17-21",
@@ -9752,7 +11358,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 12,
+  "topic": "CNI"
  },
  {
   "id": "D17-22",
@@ -9771,11 +11380,14 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 14,
+  "topic": "CSI và PVC/StorageClass"
  },
  {
   "id": "D17-23",
-  "day": 17,
+  "day": 23,
   "q": "What core principle do standards like OCI, CRI, CNI, and CSI all enable within the Kubernetes ecosystem?",
   "opts": [
    "Reduced complexity for application developers writing business logic",
@@ -9790,7 +11402,10 @@ window.BANK = [
   "dom": "Orchestration",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 17,
+  "topicDay": 23,
+  "topic": "Open standards OCI/CRI/CNI/CSI"
  },
  {
   "id": "D18-0",
@@ -9809,11 +11424,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 18,
+  "topic": "GitOps single source of truth"
  },
  {
   "id": "D18-1",
-  "day": 18,
+  "day": 19,
   "q": "In a CI/CD pipeline for a cloud native application, what is the typical output of the \"Continuous Integration\" (CI) phase?",
   "opts": [
    "A running application in production",
@@ -9828,11 +11446,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 19,
+  "topic": "Pipeline CI output"
  },
  {
   "id": "D18-2",
-  "day": 18,
+  "day": 21,
   "q": "What is the primary benefit of implementing CI/CD pipelines for application delivery?",
   "opts": [
    "It eliminates the need for testing",
@@ -9847,11 +11468,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 21,
+  "topic": "Lợi ích CI/CD"
  },
  {
   "id": "D18-3",
-  "day": 18,
+  "day": 19,
   "q": "What is a key advantage of using GitOps for managing Kubernetes deployments compared to traditional CI/CD push-based deployments?",
   "opts": [
    "GitOps pipelines are significantly faster to execute.",
@@ -9866,11 +11490,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 19,
+  "topic": "Push vs Pull, least privilege"
  },
  {
   "id": "D18-4",
-  "day": 18,
+  "day": 21,
   "q": "Which of these is a core component of a \"Continuous Delivery\" pipeline but NOT necessarily \"Continuous Deployment\"?",
   "opts": [
    "Automated building of code into an artifact.",
@@ -9885,7 +11512,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 21,
+  "topic": "Continuous Delivery vs Deployment"
  },
  {
   "id": "D18-5",
@@ -9903,7 +11533,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 18,
+  "topic": "Định nghĩa GitOps"
  },
  {
   "id": "D18-6",
@@ -9921,11 +11554,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 18,
+  "topic": "GitOps vs IaC"
  },
  {
   "id": "D18-7",
-  "day": 18,
+  "day": 21,
   "q": "What does \"CI\" stand for in the context of application delivery?",
   "opts": [
    "Continuous Integration",
@@ -9939,11 +11575,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 21,
+  "topic": "CI = Continuous Integration"
  },
  {
   "id": "D18-8",
-  "day": 18,
+  "day": 21,
   "q": "What does \"CD\" stand for in CI/CD?",
   "opts": [
    "Container Deployment",
@@ -9957,11 +11596,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 21,
+  "topic": "CD = Continuous Delivery/Deployment"
  },
  {
   "id": "D18-9",
-  "day": 18,
+  "day": 19,
   "q": "Which stage in a typical CI/CD pipeline for Kubernetes usually involves creating a container image?",
   "opts": [
    "Testing",
@@ -9975,11 +11617,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 19,
+  "topic": "Stage build image"
  },
  {
   "id": "D18-10",
-  "day": 18,
+  "day": 19,
   "q": "Which tool is commonly used in CI/CD pipelines to automate the build, test, and deployment processes?",
   "opts": [
    "Kubernetes",
@@ -9993,11 +11638,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 19,
+  "topic": "Công cụ CI: Jenkins, GitHub Actions"
  },
  {
   "id": "D18-11",
-  "day": 18,
+  "day": 21,
   "q": "What is the primary goal of Application Delivery in a cloud native context?",
   "opts": [
    "To secure the cluster",
@@ -10011,11 +11659,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 21,
+  "topic": "Mục tiêu Application Delivery"
  },
  {
   "id": "D18-12",
-  "day": 18,
+  "day": 21,
   "q": "What is the primary characteristic of the `Recreate` deployment strategy in Kubernetes?",
   "opts": [
    "It ensures zero downtime during updates.",
@@ -10030,11 +11681,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 21,
+  "topic": "Chiến lược Recreate"
  },
  {
   "id": "D18-13",
-  "day": 18,
+  "day": 16,
   "q": "What is `container image signing` primarily intended to achieve in a secure software supply chain?",
   "opts": [
    "To reduce the size of container images.",
@@ -10049,11 +11703,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 16,
+  "topic": "Image signing"
  },
  {
   "id": "D18-14",
-  "day": 18,
+  "day": 19,
   "q": "What is the primary goal of `Continuous Integration` (CI) in a CI/CD pipeline?",
   "opts": [
    "To deploy code directly to production.",
@@ -10068,11 +11725,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 19,
+  "topic": "Mục đích của CI"
  },
  {
   "id": "D18-15",
-  "day": 18,
+  "day": 5,
   "q": "What is the main advantage of using `Declarative Deployments` (e.g., Kubernetes YAML) over `Imperative Commands` (e.g., Docker run) in a CI/CD pipeline?",
   "opts": [
    "Declarative deployments are faster to write for one-off tasks.",
@@ -10087,11 +11747,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 5,
+  "topic": "Declarative vs imperative"
  },
  {
   "id": "D18-16",
-  "day": 18,
+  "day": 8,
   "q": "What is the primary reason for using a `Container Registry` (e.g., Docker Hub, GCR, ECR) in a cloud native workflow?",
   "opts": [
    "To store application source code.",
@@ -10106,11 +11769,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 18,
+  "topicDay": 8,
+  "topic": "Container Registry"
  },
  {
   "id": "D19-0",
-  "day": 19,
+  "day": 18,
   "q": "What is the primary goal of `GitOps` when applied to infrastructure management (Infrastructure as Code)?",
   "opts": [
    "To allow manual changes directly on production servers.",
@@ -10125,7 +11791,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 18,
+  "topic": "GitOps cho IaC"
  },
  {
   "id": "D19-1",
@@ -10144,11 +11813,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 19,
+  "topic": "Bản đồ công cụ: Helm"
  },
  {
   "id": "D19-2",
-  "day": 19,
+  "day": 21,
   "q": "Which type of cloud native application delivery strategy involves deploying a new version alongside the old one and gradually shifting traffic to the new version, often with a manual or automated rollback option?",
   "opts": [
    "Blue/Green Deployment",
@@ -10163,7 +11835,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 21,
+  "topic": "Canary Release"
  },
  {
   "id": "D19-3",
@@ -10181,11 +11856,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 19,
+  "topic": "Persona: Cloud Engineer vs DevOps Engineer"
  },
  {
   "id": "D19-4",
-  "day": 19,
+  "day": 21,
   "q": "Continuous delivery is ______.",
   "opts": [
    "Manually deploying the code",
@@ -10198,11 +11876,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 21,
+  "topic": "Continuous Delivery"
  },
  {
   "id": "D19-5",
-  "day": 19,
+  "day": 21,
   "q": "Which Kubernetes feature allows you to roll back to a previous Deployment revision automatically if the new rollout fails health checks?",
   "opts": [
    "ReplicaSet",
@@ -10217,11 +11898,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 21,
+  "topic": "Deployment Rollback"
  },
  {
   "id": "D19-6",
-  "day": 19,
+  "day": 16,
   "q": "Which Kubernetes resource is best suited for managing secrets in a cloud-native, GitOps-driven workflow with strong encryption and auditability?",
   "opts": [
    "ConfigMap",
@@ -10236,11 +11920,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 16,
+  "topic": "Secret management: Sealed Secrets/ESO"
  },
  {
   "id": "D19-7",
-  "day": 19,
+  "day": 1,
   "q": "Which of the following tools is primarily used for managing containerized applications across multiple hosts in production environments?",
   "opts": [
    "Jenkins",
@@ -10254,11 +11941,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 1,
+  "topic": "Vai trò của Kubernetes"
  },
  {
   "id": "D19-8",
-  "day": 19,
+  "day": 20,
   "q": "What is a significant advantage of using Helm in Kubernetes environments?",
   "opts": [
    "It is a container runtime engine.",
@@ -10272,11 +11962,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 20,
+  "topic": "Lợi ích của Helm"
  },
  {
   "id": "D19-9",
-  "day": 19,
+  "day": 18,
   "q": "What is GitOps primarily used for in the context of Cloud Native Application Delivery?",
   "opts": [
    "To manage cloud storage services.",
@@ -10290,11 +11983,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 18,
+  "topic": "GitOps"
  },
  {
   "id": "D19-10",
-  "day": 19,
+  "day": 18,
   "q": "Which of the following are key principles of GitOps?",
   "opts": [
    "Declarative descriptions and versioned and immutable storage.",
@@ -10308,7 +12004,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 18,
+  "topic": "Nguyên tắc OpenGitOps"
  },
  {
   "id": "D19-11",
@@ -10326,11 +12025,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 19,
+  "topic": "Mục đích của CI"
  },
  {
   "id": "D19-12",
-  "day": 19,
+  "day": 21,
   "q": "What is a common advantage of implementing Continuous Deployment (CD) in a cloud-native environment?",
   "opts": [
    "It eliminates the need for version control systems.",
@@ -10344,11 +12046,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 21,
+  "topic": "Lợi ích của Continuous Deployment"
  },
  {
   "id": "D19-13",
-  "day": 19,
+  "day": 22,
   "q": "Which field in a Deployment spec controls how long to wait before considering a rollout failed?",
   "opts": [
    "progressDeadlineSeconds",
@@ -10363,11 +12068,15 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 0,
+  "topic": "Deployment progressDeadlineSeconds",
+  "outside": true
  },
  {
   "id": "D19-14",
-  "day": 19,
+  "day": 18,
   "q": "What is the primary purpose of ArgoCD?",
   "opts": [
    "Container image building",
@@ -10381,11 +12090,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 18,
+  "topic": "ArgoCD"
  },
  {
   "id": "D19-15",
-  "day": 19,
+  "day": 20,
   "q": "What is a Helm chart?",
   "opts": [
    "A performance monitoring tool",
@@ -10399,11 +12111,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 20,
+  "topic": "Helm chart"
  },
  {
   "id": "D19-16",
-  "day": 19,
+  "day": 18,
   "q": "What is the main advantage of GitOps?",
   "opts": [
    "Faster container startup times",
@@ -10417,11 +12132,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 19,
+  "topicDay": 18,
+  "topic": "Lợi ích của GitOps"
  },
  {
   "id": "D20-0",
-  "day": 20,
+  "day": 21,
   "q": "Which deployment strategy involves running two identical production environments (old and new)?",
   "opts": [
    "Rolling update",
@@ -10435,11 +12153,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 21,
+  "topic": "Blue/Green deployment"
  },
  {
   "id": "D20-1",
-  "day": 20,
+  "day": 13,
   "q": "What advantage does Gateway API have over traditional Ingress?",
   "opts": [
    "Faster performance",
@@ -10453,11 +12174,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 13,
+  "topic": "Gateway API vs Ingress"
  },
  {
   "id": "D20-2",
-  "day": 20,
+  "day": 18,
   "q": "Which tool would you use to deploy applications to multiple Kubernetes clusters from a Git repository?",
   "opts": [
    "Helm",
@@ -10471,11 +12195,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 18,
+  "topic": "ArgoCD multi-cluster"
  },
  {
   "id": "D20-3",
-  "day": 20,
+  "day": 23,
   "q": "Which of the following is a core principle of cloud-native architecture?",
   "opts": [
    "Monolithic application design",
@@ -10489,11 +12216,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 23,
+  "topic": "Nguyên tắc cloud native"
  },
  {
   "id": "D20-4",
-  "day": 20,
+  "day": 5,
   "q": "Which kubectl command can create resources from a YAML file?",
   "opts": [
    "`kubectl create -f file.yaml`",
@@ -10507,11 +12237,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 5,
+  "topic": "kubectl create vs apply"
  },
  {
   "id": "D20-5",
-  "day": 20,
+  "day": 18,
   "q": "When would you choose ArgoCD over Helm?",
   "opts": [
    "For simple one-time deployments",
@@ -10525,11 +12258,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 18,
+  "topic": "ArgoCD vs Helm"
  },
  {
   "id": "D20-6",
-  "day": 20,
+  "day": 21,
   "q": "What deployment strategy gradually shifts traffic from old to new versions?",
   "opts": [
    "Blue-green deployment",
@@ -10543,11 +12279,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 21,
+  "topic": "Canary deployment"
  },
  {
   "id": "D20-7",
-  "day": 20,
+  "day": 18,
   "q": "What is the primary benefit of using GitOps?",
   "opts": [
    "Faster container startup",
@@ -10561,11 +12300,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 18,
+  "topic": "Lợi ích của GitOps"
  },
  {
   "id": "D20-8",
-  "day": 20,
+  "day": 18,
   "q": "Which practice is central to GitOps?",
   "opts": [
    "Manual deployments",
@@ -10579,11 +12321,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 18,
+  "topic": "GitOps: Git là nguồn sự thật"
  },
  {
   "id": "D20-9",
-  "day": 20,
+  "day": 19,
   "q": ": CI/CD Pipeline (Single-Select) What is the purpose of the “Continuous Integration” phase in a CI/CD pipeline?",
   "opts": [
    "To automatically deploy code to production",
@@ -10597,11 +12342,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 19,
+  "topic": "Mục đích của CI"
  },
  {
   "id": "D20-10",
-  "day": 20,
+  "day": 23,
   "q": "What core principle of cloud-native application delivery emphasizes treating infrastructure components and application deployments as disposable units replaced on update?",
   "opts": [
    "Statefulness",
@@ -10616,11 +12364,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 23,
+  "topic": "Immutability trong cloud native"
  },
  {
   "id": "D20-11",
-  "day": 20,
+  "day": 18,
   "q": "In GitOps, what serves as the single source of truth for the desired state of the application and infrastructure?",
   "opts": [
    "The running cluster state queried via kubectl",
@@ -10635,11 +12386,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 18,
+  "topic": "GitOps single source of truth"
  },
  {
   "id": "D20-12",
-  "day": 20,
+  "day": 5,
   "q": "How does the declarative nature of Kubernetes manifests support cloud-native application delivery?",
   "opts": [
    "By allowing manual modifications to running Pods",
@@ -10654,11 +12408,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 5,
+  "topic": "Declarative manifest"
  },
  {
   "id": "D20-13",
-  "day": 20,
+  "day": 18,
   "q": "What is the role of a GitOps agent or operator (like ArgoCD or Flux)?",
   "opts": [
    "To push code changes directly to the CI server",
@@ -10673,11 +12430,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 18,
+  "topic": "Agent GitOps: ArgoCD/Flux"
  },
  {
   "id": "D20-14",
-  "day": 20,
+  "day": 21,
   "q": "What distinguishes Continuous Delivery from Continuous Deployment within a CI/CD pipeline?",
   "opts": [
    "Continuous Delivery involves manual testing; Continuous Deployment is fully automated",
@@ -10692,11 +12452,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 21,
+  "topic": "Continuous Delivery vs Continuous Deployment"
  },
  {
   "id": "D20-15",
-  "day": 20,
+  "day": 21,
   "q": "Why is a feedback loop important in cloud-native application delivery?",
   "opts": [
    "It eliminates the need for version control systems like Git",
@@ -10711,11 +12474,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 21,
+  "topic": "Feedback loop trong CI/CD"
  },
  {
   "id": "D20-16",
-  "day": 20,
+  "day": 18,
   "q": "In the 'pull-based' GitOps model, where does the initiative for updating the cluster state originate?",
   "opts": [
    "The CI server pushes changes directly to the Kubernetes API server",
@@ -10730,11 +12496,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 20,
+  "topicDay": 18,
+  "topic": "GitOps pull model"
  },
  {
   "id": "D21-0",
-  "day": 21,
+  "day": 8,
   "q": "What is the primary function of a container registry (e.g., Docker Hub, Google Container Registry, Harbor) in the CI/CD process?",
   "opts": [
    "To store source code repositories",
@@ -10749,7 +12518,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 8,
+  "topic": "Container Registry"
  },
  {
   "id": "D21-1",
@@ -10768,11 +12540,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 21,
+  "topic": "Canary Release"
  },
  {
   "id": "D21-2",
-  "day": 21,
+  "day": 18,
   "q": "What benefit does GitOps provide regarding auditability and rollback?",
   "opts": [
    "It eliminates the need for logging application events",
@@ -10787,11 +12562,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 18,
+  "topic": "GitOps: audit và rollback"
  },
  {
   "id": "D21-3",
-  "day": 21,
+  "day": 19,
   "q": "In a typical Kubernetes CI/CD pipeline, what stage usually occurs immediately after building the container image?",
   "opts": [
    "Deploying the image to the production Kubernetes cluster",
@@ -10806,7 +12584,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 19,
+  "topic": "Các bước pipeline CI"
  },
  {
   "id": "D21-4",
@@ -10825,11 +12606,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 21,
+  "topic": "Blue/Green deployment"
  },
  {
   "id": "D21-5",
-  "day": 21,
+  "day": 18,
   "q": "How does the concept of 'configuration drift' relate to GitOps?",
   "opts": [
    "GitOps intentionally introduces configuration drift for flexibility",
@@ -10844,7 +12628,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 18,
+  "topic": "Configuration drift trong GitOps"
  },
  {
   "id": "D21-6",
@@ -10863,11 +12650,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 21,
+  "topic": "Automated testing trong CI/CD"
  },
  {
   "id": "D21-7",
-  "day": 21,
+  "day": 5,
   "q": "Which practice aligns best with the principle of using declarative specifications for application delivery?",
   "opts": [
    "Writing shell scripts that execute a series of kubectl commands to deploy",
@@ -10882,11 +12672,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 5,
+  "topic": "Declarative manifest"
  },
  {
   "id": "D21-8",
-  "day": 21,
+  "day": 16,
   "q": "What is a potential challenge or consideration when implementing GitOps?",
   "opts": [
    "It makes rollbacks significantly more difficult than traditional methods",
@@ -10901,11 +12694,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 16,
+  "topic": "Secret trong GitOps"
  },
  {
   "id": "D21-9",
-  "day": 21,
+  "day": 22,
   "q": "What is 'pipeline-as-code' in the context of CI/CD?",
   "opts": [
    "Writing application code directly within the CI/CD tool's UI",
@@ -10920,11 +12716,15 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 0,
+  "topic": "Pipeline-as-code",
+  "outside": true
  },
  {
   "id": "D21-10",
-  "day": 21,
+  "day": 19,
   "q": "How does the concept of 'least privilege' apply to GitOps operators?",
   "opts": [
    "The operator should run with cluster-admin privileges for maximum flexibility",
@@ -10939,11 +12739,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 19,
+  "topic": "Least privilege cho agent GitOps"
  },
  {
   "id": "D21-11",
-  "day": 21,
+  "day": 20,
   "q": "What is the purpose of tools like Helm or Kustomize in Kubernetes application delivery?",
   "opts": [
    "To replace the need for container image registries",
@@ -10958,11 +12761,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 20,
+  "topic": "Helm và Kustomize"
  },
  {
   "id": "D21-12",
-  "day": 21,
+  "day": 18,
   "q": "In a GitOps workflow, how are changes typically promoted across different environments (e.g., staging to production)?",
   "opts": [
    "By directly modifying the live production cluster using kubectl",
@@ -10977,11 +12783,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 18,
+  "topic": "Promote môi trường bằng GitOps"
  },
  {
   "id": "D21-13",
-  "day": 21,
+  "day": 8,
   "q": "What is the significance of using unique, immutable tags (e.g., Git SHA, semantic version) for container images in a CI/CD pipeline?",
   "opts": [
    "It allows developers to overwrite existing tags like 'latest' for simplicity",
@@ -10996,7 +12805,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 8,
+  "topic": "Image tag immutable"
  },
  {
   "id": "D21-14",
@@ -11015,11 +12827,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 21,
+  "topic": "Lợi ích tự động hóa CI/CD"
  },
  {
   "id": "D21-15",
-  "day": 21,
+  "day": 18,
   "q": "If a discrepancy exists between the state defined in Git and the live cluster state, what is the expected behavior of a GitOps reconciliation loop?",
   "opts": [
    "It sends an alert to the developer asking them to manually fix the cluster",
@@ -11034,11 +12849,14 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 18,
+  "topic": "Reconciliation loop của GitOps"
  },
  {
   "id": "D21-16",
-  "day": 21,
+  "day": 16,
   "q": "What security practice should be integrated into a CI pipeline dealing with container images?",
   "opts": [
    "Disabling all network access for the CI runner",
@@ -11053,7 +12871,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 21,
+  "topicDay": 16,
+  "topic": "Image scanning"
  },
  {
   "id": "D22-0",
@@ -11072,7 +12893,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 3,
+  "topic": "Rolling update và image tag"
  },
  {
   "id": "D22-1",
@@ -11091,7 +12915,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 16,
+  "topic": "Shift left security"
  },
  {
   "id": "D22-2",
@@ -11110,7 +12937,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 18,
+  "topic": "GitOps vs IaC: Crossplane"
  },
  {
   "id": "D22-3",
@@ -11129,7 +12959,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 21,
+  "topic": "Smoke test trong CD"
  },
  {
   "id": "D22-4",
@@ -11148,7 +12981,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 18,
+  "topic": "Rollback trong GitOps"
  },
  {
   "id": "D22-5",
@@ -11167,7 +13003,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 18,
+  "topic": "Quan hệ CI và GitOps"
  },
  {
   "id": "D22-6",
@@ -11186,7 +13025,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 19,
+  "topic": "CI pipeline trigger"
  },
  {
   "id": "D22-7",
@@ -11205,7 +13047,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 19,
+  "topic": "Push vs Pull GitOps"
  },
  {
   "id": "D22-8",
@@ -11224,7 +13069,11 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 0,
+  "topic": "SAST trong CI/CD",
+  "outside": true
  },
  {
   "id": "D22-9",
@@ -11243,7 +13092,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 18,
+  "topic": "GitOps và collaboration"
  },
  {
   "id": "D22-10",
@@ -11262,7 +13114,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 20,
+  "topic": "Helm trong GitOps"
  },
  {
   "id": "D22-11",
@@ -11281,7 +13136,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 5,
+  "topic": "Idempotency, declarative apply"
  },
  {
   "id": "D22-12",
@@ -11300,7 +13158,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 16,
+  "topic": "Secret management, Sealed Secrets"
  },
  {
   "id": "D22-13",
@@ -11319,7 +13180,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 3,
+  "topic": "Deployment rolling update"
  },
  {
   "id": "D22-14",
@@ -11338,7 +13202,10 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 18,
+  "topic": "Application definition trong GitOps"
  },
  {
   "id": "D22-15",
@@ -11357,11 +13224,15 @@ window.BANK = [
   "dom": "Application Delivery",
   "src": "kub-prep(test7)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 22,
+  "topicDay": 0,
+  "topic": "Feature flags",
+  "outside": true
  },
  {
   "id": "D23-0",
-  "day": 23,
+  "day": 7,
   "q": "What is the primary goal of Horizontal Pod Autoscaling (HPA) in Kubernetes?",
   "opts": [
    "To increase the resource limits of existing Pods",
@@ -11376,7 +13247,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 7,
+  "topic": "HPA"
  },
  {
   "id": "D23-1",
@@ -11395,7 +13269,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 23,
+  "topic": "Serverless vs PaaS"
  },
  {
   "id": "D23-2",
@@ -11414,11 +13291,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 23,
+  "topic": "Vai trò CNCF"
  },
  {
   "id": "D23-3",
-  "day": 23,
+  "day": 19,
   "q": "In a typical cloud native environment, which persona is most concerned with ensuring application uptime, performance, and managing incident response?",
   "opts": [
    "Application Developer",
@@ -11433,11 +13313,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 19,
+  "topic": "Persona SRE"
  },
  {
   "id": "D23-4",
-  "day": 23,
+  "day": 8,
   "q": "Why are Open Standards, like those defined by the Open Container Initiative (OCI), critical for the cloud native ecosystem?",
   "opts": [
    "They guarantee better application performance",
@@ -11452,11 +13335,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 8,
+  "topic": "Open standards, OCI"
  },
  {
   "id": "D23-5",
-  "day": 23,
+  "day": 24,
   "q": "Which type of telemetry data is most suitable for understanding the sequence of operations and latency across multiple microservices for a single user request?",
   "opts": [
    "Logs",
@@ -11471,11 +13357,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Distributed tracing"
  },
  {
   "id": "D23-6",
-  "day": 23,
+  "day": 24,
   "q": "Prometheus is primarily designed for which type of observability data?",
   "opts": [
    "Distributed tracing",
@@ -11490,11 +13379,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Prometheus metrics"
  },
  {
   "id": "D23-7",
-  "day": 23,
+  "day": 24,
   "q": "In Prometheus, what is an \"exporter\"?",
   "opts": [
    "A component that sends alerts to notification channels",
@@ -11509,11 +13401,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Prometheus exporter"
  },
  {
   "id": "D23-8",
-  "day": 23,
+  "day": 25,
   "q": "What is a key challenge in cost management specifically related to shared Kubernetes clusters?",
   "opts": [
    "High cost of Kubernetes control plane components",
@@ -11528,7 +13423,11 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 0,
+  "topic": "Cost management, FinOps",
+  "outside": true
  },
  {
   "id": "D23-9",
@@ -11547,11 +13446,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 23,
+  "topic": "Đặc điểm cloud native"
  },
  {
   "id": "D23-10",
-  "day": 23,
+  "day": 7,
   "q": "What is a primary characteristic of Vertical Pod Autoscaling (VPA)?",
   "opts": [
    "It adjusts the number of Pod replicas.",
@@ -11566,11 +13468,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 7,
+  "topic": "VPA"
  },
  {
   "id": "D23-11",
-  "day": 23,
+  "day": 24,
   "q": "Which statement accurately describes a key aspect of \"observability\" in cloud native systems?",
   "opts": [
    "It is solely focused on collecting system logs.",
@@ -11585,11 +13490,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Định nghĩa observability"
  },
  {
   "id": "D23-12",
-  "day": 23,
+  "day": 24,
   "q": "In Prometheus, what does the up metric typically indicate for a scraped target?",
   "opts": [
    "The version number of the target application.",
@@ -11604,11 +13512,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Prometheus up metric"
  },
  {
   "id": "D23-13",
-  "day": 23,
+  "day": 25,
   "q": "From a FinOps perspective in a Kubernetes environment, why is tagging resources (e.g. with labels) important?",
   "opts": [
    "It improves the scheduling efficiency of Pods.",
@@ -11623,7 +13534,11 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 0,
+  "topic": "FinOps labels, cost allocation",
+  "outside": true
  },
  {
   "id": "D23-14",
@@ -11642,7 +13557,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 23,
+  "topic": "CNCF Trail Map"
  },
  {
   "id": "D23-15",
@@ -11661,11 +13579,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 23,
+  "topic": "Serverless / FaaS"
  },
  {
   "id": "D23-16",
-  "day": 23,
+  "day": 24,
   "q": "When instrumenting an application for Prometheus, what is the typical way metrics are exposed by the application?",
   "opts": [
    "Writing metrics directly to Prometheus's storage.",
@@ -11680,11 +13601,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Prometheus /metrics endpoint"
  },
  {
   "id": "D23-17",
-  "day": 23,
+  "day": 7,
   "q": "Which mechanism allows Kubernetes to automatically adjust the number of Pods in a Deployment based on CPU utilization or custom metrics?",
   "opts": [
    "Vertical Pod Autoscaler (VPA)",
@@ -11698,11 +13622,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 7,
+  "topic": "HPA"
  },
  {
   "id": "D23-18",
-  "day": 23,
+  "day": 7,
   "q": "What is the primary goal of the Cluster Autoscaler?",
   "opts": [
    "Scale Pod replicas",
@@ -11716,7 +13643,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 7,
+  "topic": "Cluster Autoscaler"
  },
  {
   "id": "D23-19",
@@ -11734,7 +13664,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 23,
+  "topic": "Microservices"
  },
  {
   "id": "D23-20",
@@ -11752,7 +13685,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 23,
+  "topic": "Serverless"
  },
  {
   "id": "D23-21",
@@ -11770,11 +13706,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 23,
+  "topic": "CNCF"
  },
  {
   "id": "D23-22",
-  "day": 23,
+  "day": 8,
   "q": "What is the benefit of using open standards in cloud native technologies?",
   "opts": [
    "Vendor lock-in",
@@ -11788,11 +13727,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 8,
+  "topic": "Open standards"
  },
  {
   "id": "D23-23",
-  "day": 23,
+  "day": 19,
   "q": "In a typical cloud native environment, which persona is primarily responsible for designing and building the application?",
   "opts": [
    "Operator",
@@ -11806,11 +13748,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 19,
+  "topic": "Persona Developer"
  },
  {
   "id": "D23-24",
-  "day": 23,
+  "day": 19,
   "q": "Which persona is typically focused on the reliability, scalability, and maintenance of the underlying Kubernetes platform?",
   "opts": [
    "End User",
@@ -11824,11 +13769,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 19,
+  "topic": "Persona Platform Operator / SRE"
  },
  {
   "id": "D23-25",
-  "day": 23,
+  "day": 24,
   "q": "What are the three pillars of observability in cloud native systems?",
   "opts": [
    "Alerts, Dashboards, Reports",
@@ -11842,11 +13790,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "3 pillars observability"
  },
  {
   "id": "D23-26",
-  "day": 23,
+  "day": 24,
   "q": "What type of telemetry data records discrete events that happened at a specific time?",
   "opts": [
    "Metrics",
@@ -11860,11 +13811,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Logs"
  },
  {
   "id": "D23-27",
-  "day": 23,
+  "day": 24,
   "q": "What type of telemetry data represents a measurement sampled over time, often aggregated?",
   "opts": [
    "Metrics",
@@ -11878,11 +13832,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Metrics"
  },
  {
   "id": "D23-28",
-  "day": 23,
+  "day": 24,
   "q": "What type of telemetry data shows the path and duration of a request as it flows through multiple services?",
   "opts": [
    "Metrics",
@@ -11896,11 +13853,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Traces"
  },
  {
   "id": "D23-29",
-  "day": 23,
+  "day": 24,
   "q": "Which open-source monitoring system, graduated by the CNCF, is widely used for collecting and querying time-series metrics in Kubernetes?",
   "opts": [
    "Grafana",
@@ -11914,11 +13874,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Prometheus"
  },
  {
   "id": "D23-30",
-  "day": 23,
+  "day": 24,
   "q": "How does Prometheus typically gather metrics from applications and infrastructure?",
   "opts": [
    "Pushing metrics to endpoints",
@@ -11932,11 +13895,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Prometheus pull scraping"
  },
  {
   "id": "D23-31",
-  "day": 23,
+  "day": 24,
   "q": "What language is used to write queries in Prometheus?",
   "opts": [
    "SQL",
@@ -11950,11 +13916,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "PromQL"
  },
  {
   "id": "D23-32",
-  "day": 23,
+  "day": 25,
   "q": "In cloud native cost management, what does \"FinOps\" primarily focus on?",
   "opts": [
    "Optimizing application code",
@@ -11968,11 +13937,15 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 0,
+  "topic": "FinOps",
+  "outside": true
  },
  {
   "id": "D23-33",
-  "day": 23,
+  "day": 25,
   "q": "Why can cost management be challenging in Kubernetes environments?",
   "opts": [
    "Lack of monitoring tools",
@@ -11986,11 +13959,15 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 0,
+  "topic": "Cost management Kubernetes",
+  "outside": true
  },
  {
   "id": "D23-34",
-  "day": 23,
+  "day": 24,
   "q": "What is the primary benefit of `Distributed Tracing` in a microservices environment?",
   "opts": [
    "It provides a centralized logging solution.",
@@ -12005,11 +13982,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Distributed tracing"
  },
  {
   "id": "D23-35",
-  "day": 23,
+  "day": 3,
   "q": "Which pattern involves an application connecting to a remote service via a local proxy running in the same Pod?",
   "opts": [
    "Sidecar",
@@ -12024,11 +14004,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 3,
+  "topic": "Ambassador pattern"
  },
  {
   "id": "D23-36",
-  "day": 23,
+  "day": 7,
   "q": "What is the main challenge `Horizontal Pod Autoscaler` (HPA) addresses regarding resource allocation?",
   "opts": [
    "Over-provisioning or under-provisioning of Pod replicas based on fluctuating load.",
@@ -12043,11 +14026,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 7,
+  "topic": "HPA"
  },
  {
   "id": "D23-37",
-  "day": 23,
+  "day": 18,
   "q": "What is the primary benefit of `Infrastructure as Code` (IaC) in a cloud native environment?",
   "opts": [
    "It enables manual configuration of infrastructure components.",
@@ -12062,11 +14048,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 18,
+  "topic": "Infrastructure as Code"
  },
  {
   "id": "D23-38",
-  "day": 23,
+  "day": 24,
   "q": "What is the main advantage of `Prometheus`'s pull-based metric collection model?",
   "opts": [
    "It requires applications to constantly push metrics, increasing network load.",
@@ -12081,7 +14070,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Prometheus pull model"
  },
  {
   "id": "D23-39",
@@ -12100,11 +14092,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 23,
+  "topic": "Microservices"
  },
  {
   "id": "D23-40",
-  "day": 23,
+  "day": 24,
   "q": "Which tool is primarily used for log aggregation and analysis in a Kubernetes environment?",
   "opts": [
    "Prometheus",
@@ -12119,11 +14114,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Fluentd log aggregation"
  },
  {
   "id": "D23-41",
-  "day": 23,
+  "day": 4,
   "q": "When designing a cloud native application, what is the primary benefit of designing services to be `stateless`?",
   "opts": [
    "They require persistent storage on the node.",
@@ -12138,11 +14136,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 4,
+  "topic": "Stateless app"
  },
  {
   "id": "D23-42",
-  "day": 23,
+  "day": 24,
   "q": "What is the primary function of `Prometheus`'s `node_exporter`?",
   "opts": [
    "To collect application-specific metrics.",
@@ -12157,11 +14158,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "node_exporter"
  },
  {
   "id": "D23-43",
-  "day": 23,
+  "day": 7,
   "q": "What is the primary purpose of a `Horizontal Pod Autoscaler` (HPA) using `resource metrics` (e.g., CPU, Memory)?",
   "opts": [
    "To adjust the resource requests and limits of existing Pods.",
@@ -12176,7 +14180,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 7,
+  "topic": "HPA resource metrics"
  },
  {
   "id": "D23-44",
@@ -12195,11 +14202,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 23,
+  "topic": "Microservices"
  },
  {
   "id": "D23-45",
-  "day": 23,
+  "day": 25,
   "q": "What does `node-problem-detector` typically identify in a Kubernetes cluster?",
   "opts": [
    "Issues with application code within Pods.",
@@ -12214,11 +14224,15 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 0,
+  "topic": "node-problem-detector",
+  "outside": true
  },
  {
   "id": "D23-46",
-  "day": 23,
+  "day": 7,
   "q": "What is the primary benefit of integrating `external metrics` with `Horizontal Pod Autoscaler` (HPA)?",
   "opts": [
    "To scale Pods based on CPU or memory usage only.",
@@ -12233,7 +14247,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 7,
+  "topic": "HPA external metrics"
  },
  {
   "id": "D23-47",
@@ -12252,11 +14269,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 23,
+  "topic": "Microservices data consistency"
  },
  {
   "id": "D23-48",
-  "day": 23,
+  "day": 3,
   "q": "What is the primary benefit of `Sidecar Containers` in a Pod?",
   "opts": [
    "To provide a completely isolated environment for each application.",
@@ -12271,11 +14291,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 3,
+  "topic": "Sidecar container"
  },
  {
   "id": "D23-49",
-  "day": 23,
+  "day": 7,
   "q": "What is the primary purpose of a `Horizontal Pod Autoscaler` (HPA) using `custom metrics`?",
   "opts": [
    "To scale Pods based on CPU or memory usage only.",
@@ -12290,11 +14313,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 7,
+  "topic": "HPA custom metrics"
  },
  {
   "id": "D23-50",
-  "day": 23,
+  "day": 24,
   "q": "In a cloud native observability stack, what is the role of a `Collector` (e.g., OpenTelemetry Collector, Fluentd)?",
   "opts": [
    "To visualize metrics and logs on a dashboard.",
@@ -12309,11 +14335,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "OpenTelemetry Collector, Fluentd"
  },
  {
   "id": "D23-51",
-  "day": 23,
+  "day": 24,
   "q": "What is the primary benefit of `OpenTracing` or `OpenTelemetry` for distributed systems?",
   "opts": [
    "To provide a centralized log aggregation solution.",
@@ -12328,11 +14357,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "OpenTelemetry, distributed tracing"
  },
  {
   "id": "D23-52",
-  "day": 23,
+  "day": 8,
   "q": "What is the core principle of the `Immutable Container` pattern in cloud native?",
   "opts": [
    "Containers should be constantly updated in place to apply patches.",
@@ -12347,11 +14379,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 8,
+  "topic": "Immutable container, image vs container"
  },
  {
   "id": "D23-53",
-  "day": 23,
+  "day": 16,
   "q": "What does a `Distroless` container image primarily aim to achieve?",
   "opts": [
    "To include all necessary operating system tools for debugging.",
@@ -12366,11 +14401,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 16,
+  "topic": "Distroless image, image security"
  },
  {
   "id": "D23-54",
-  "day": 23,
+  "day": 17,
   "q": "What is the `event` type most relevant for understanding lifecycle changes and issues within Kubernetes resources (e.g., Pod scheduling failures, image pull errors)?",
   "opts": [
    "Metrics",
@@ -12385,11 +14423,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 17,
+  "topic": "Kubernetes Events, troubleshooting"
  },
  {
   "id": "D23-55",
-  "day": 23,
+  "day": 21,
   "q": "In a cloud native context, what does `DevOps` primarily emphasize?",
   "opts": [
    "Strict separation of development and operations teams.",
@@ -12404,11 +14445,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 21,
+  "topic": "DevOps, CI/CD"
  },
  {
   "id": "D23-56",
-  "day": 23,
+  "day": 24,
   "q": "What is the primary function of `Prometheus Alertmanager`?",
   "opts": [
    "To collect metrics from targets.",
@@ -12423,11 +14467,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Prometheus Alertmanager"
  },
  {
   "id": "D23-57",
-  "day": 23,
+  "day": 24,
   "q": "What is the primary challenge addressed by `Prometheus `s `federation`?",
   "opts": [
    "Collecting metrics from a single, large application.",
@@ -12442,11 +14489,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Prometheus federation"
  },
  {
   "id": "D23-58",
-  "day": 23,
+  "day": 7,
   "q": "You’ve been asked to implement automatic scaling (depending on the load) for an application running in Kubernetes. Which of the following tools will be helpful?",
   "opts": [
    "CA",
@@ -12460,11 +14510,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 7,
+  "topic": "HPA, autoscaling"
  },
  {
   "id": "D23-59",
-  "day": 23,
+  "day": 3,
   "q": "Containers running in one pod share which of the following options?",
   "opts": [
    "Name",
@@ -12478,11 +14531,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 3,
+  "topic": "Pod: share network và storage"
  },
  {
   "id": "D23-60",
-  "day": 23,
+  "day": 7,
   "q": "Which of the following is not the Kubernetes AutoScaling Strategy?",
   "opts": [
    "Horizontal Pod Autoscaler",
@@ -12496,11 +14552,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 7,
+  "topic": "Các kiểu autoscaling"
  },
  {
   "id": "D23-61",
-  "day": 23,
+  "day": 24,
   "q": "In distributed system tracing, is the term used to refer to a request as it passes through a single component of the distributed system?",
   "opts": [
    "Log",
@@ -12514,11 +14573,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "Span trong tracing"
  },
  {
   "id": "D23-62",
-  "day": 23,
+  "day": 24,
   "q": "Which of the following are not the metrics for Site Reliability Engineering?",
   "opts": [
    "Service Level Objectives 'SLO'",
@@ -12532,11 +14594,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 23,
+  "topicDay": 24,
+  "topic": "SLI, SLO, SLA"
  },
  {
   "id": "D24-0",
-  "day": 24,
+  "day": 23,
   "q": "What does CNCF stand for?",
   "opts": [
    "Cloud Native Computing Foundation",
@@ -12549,11 +14614,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "CNCF"
  },
  {
   "id": "D24-1",
-  "day": 24,
+  "day": 12,
   "q": "What is the name for the tool that manages communication between pods, injects a sidecar proxy container into each pod and directs network traffic through the proxy container?",
   "opts": [
    "namespace",
@@ -12568,11 +14636,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 12,
+  "topic": "Service mesh, sidecar proxy"
  },
  {
   "id": "D24-2",
-  "day": 24,
+  "day": 23,
   "q": "Which project is not a dominant CNCF project in the storage landscape?",
   "opts": [
    "Envoy",
@@ -12586,11 +14657,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "CNCF landscape: storage projects"
  },
  {
   "id": "D24-3",
-  "day": 24,
+  "day": 23,
   "q": "What tool allows you to create self-managing, self-scaling, self-healing storage?",
   "opts": [
    "Persistent Volume",
@@ -12605,11 +14679,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "Rook, CNCF storage"
  },
  {
   "id": "D24-4",
-  "day": 24,
+  "day": 23,
   "q": "Notary and the update framework are leading security projects in CNCF",
   "opts": [
    "TRUE",
@@ -12621,11 +14698,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "Notary, TUF, CNCF security projects"
  },
  {
   "id": "D24-5",
-  "day": 24,
+  "day": 7,
   "q": "Which of the following is not a Kubernetes AutoScaling Strategy?",
   "opts": [
    "Horizontal Pod Autoscaler",
@@ -12639,7 +14719,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 7,
+  "topic": "Các kiểu autoscaling"
  },
  {
   "id": "D24-6",
@@ -12658,11 +14741,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "SRE và SLI/SLO/SLA"
  },
  {
   "id": "D24-7",
-  "day": 24,
+  "day": 21,
   "q": "What is the effect of setting spec.strategy.rollingUpdate.maxSurge to 0 in a Deployment?",
   "opts": [
    "No new Pods will be created during an update",
@@ -12677,11 +14763,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 21,
+  "topic": "Rolling update maxSurge"
  },
  {
   "id": "D24-8",
-  "day": 24,
+  "day": 7,
   "q": "What is the primary function of the HorizontalPodAutoscaler resource?",
   "opts": [
    "To scale nodes",
@@ -12696,11 +14785,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 7,
+  "topic": "HPA"
  },
  {
   "id": "D24-9",
-  "day": 24,
+  "day": 7,
   "q": "Which Kubernetes resource allows you to define a set of rules for automatically scaling nodes in a cluster based on pending Pods?",
   "opts": [
    "ClusterAutoscaler",
@@ -12715,11 +14807,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 7,
+  "topic": "Cluster Autoscaler"
  },
  {
   "id": "D24-10",
-  "day": 24,
+  "day": 7,
   "q": "What is the purpose of the Horizontal Pod Autoscaler in Kubernetes?",
   "opts": [
    "To increase the number of nodes in a cluster based on CPU utilization.",
@@ -12733,11 +14828,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 7,
+  "topic": "HPA"
  },
  {
   "id": "D24-11",
-  "day": 24,
+  "day": 7,
   "q": "Which component is responsible for monitoring resource utilization and scaling decisions in Kubernetes Autoscaling?",
   "opts": [
    "Kube-scheduler",
@@ -12751,11 +14849,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 7,
+  "topic": "Metrics Server, autoscaling"
  },
  {
   "id": "D24-12",
-  "day": 24,
+  "day": 23,
   "q": "Which of the following is a key characteristic of serverless computing?",
   "opts": [
    "Requires manual scaling of resources.",
@@ -12769,11 +14870,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "Serverless"
  },
  {
   "id": "D24-13",
-  "day": 24,
+  "day": 23,
   "q": "In the context of serverless architecture, what does FaaS stand for?",
   "opts": [
    "Function as a Service.",
@@ -12787,11 +14891,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "FaaS"
  },
  {
   "id": "D24-14",
-  "day": 24,
+  "day": 23,
   "q": "Which foundation is responsible for the governance of the Kubernetes project?",
   "opts": [
    "Apache Software Foundation",
@@ -12805,11 +14912,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "CNCF quản lý Kubernetes"
  },
  {
   "id": "D24-15",
-  "day": 24,
+  "day": 25,
   "q": "What role does the Kubernetes Steering Committee play in the project?",
   "opts": [
    "They oversee the technical direction of Kubernetes development.",
@@ -12823,11 +14933,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 25,
+  "topic": "Kubernetes Steering Committee"
  },
  {
   "id": "D24-16",
-  "day": 24,
+  "day": 19,
   "q": "Which role in a cloud-native environment is primarily responsible for managing the architecture and ensuring the infrastructure supports application scalability and reliability?",
   "opts": [
    "Developer",
@@ -12841,11 +14954,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 19,
+  "topic": "Persona: DevOps Engineer"
  },
  {
   "id": "D24-17",
-  "day": 24,
+  "day": 19,
   "q": "Who among the following is mainly concerned with the security aspects of cloud-native applications, focusing on vulnerability assessments and compliance?",
   "opts": [
    "Developer",
@@ -12859,11 +14975,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 19,
+  "topic": "Persona: Security Specialist"
  },
  {
   "id": "D24-18",
-  "day": 24,
+  "day": 23,
   "q": "Which of the following best describes the role of open standards in cloud-native architecture?",
   "opts": [
    "They are proprietary protocols used by specific vendors.",
@@ -12877,11 +14996,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "Open standards"
  },
  {
   "id": "D24-19",
-  "day": 24,
+  "day": 23,
   "q": "Why are open standards important in the development and deployment of cloud-native applications?",
   "opts": [
    "They limit the portability and scalability of applications.",
@@ -12895,7 +15017,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "Open standards"
  },
  {
   "id": "D24-20",
@@ -12913,7 +15038,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Grafana"
  },
  {
   "id": "D24-21",
@@ -12931,7 +15059,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Prometheus"
  },
  {
   "id": "D24-22",
@@ -12949,7 +15080,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Prometheus"
  },
  {
   "id": "D24-23",
@@ -12967,11 +15101,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Prometheus Server scrape"
  },
  {
   "id": "D24-24",
-  "day": 24,
+  "day": 25,
   "q": "Which tool is often used for monitoring and managing the cost efficiency of cloud-native applications deployed on Kubernetes?",
   "opts": [
    "Prometheus.",
@@ -12985,11 +15122,15 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 0,
+  "topic": "Kubecost, quản lý chi phí",
+  "outside": true
  },
  {
   "id": "D24-25",
-  "day": 24,
+  "day": 4,
   "q": "What approach can help optimize cloud-native resources in Kubernetes to improve cost management?",
   "opts": [
    "Over-provisioning resources.",
@@ -13003,7 +15144,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 4,
+  "topic": "ResourceQuota"
  },
  {
   "id": "D24-26",
@@ -13021,7 +15165,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Jaeger, observability"
  },
  {
   "id": "D24-27",
@@ -13039,7 +15186,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Prometheus metric types: Gauge"
  },
  {
   "id": "D24-28",
@@ -13058,11 +15208,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kcna.vercel.app",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "SRE và SLI/SLO/SLA"
  },
  {
   "id": "D24-29",
-  "day": 24,
+  "day": 4,
   "q": "What happens when a pod's liveness probe fails?",
   "opts": [
    "The pod is marked as unhealthy but continues running",
@@ -13076,11 +15229,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 4,
+  "topic": "Liveness probe"
  },
  {
   "id": "D24-30",
-  "day": 24,
+  "day": 3,
   "q": "What is the purpose of a sidecar container?",
   "opts": [
    "To replace the main container when it fails",
@@ -13094,11 +15250,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 3,
+  "topic": "Sidecar container"
  },
  {
   "id": "D24-31",
-  "day": 24,
+  "day": 7,
   "q": "What does HPA (Horizontal Pod Autoscaler) scale based on?",
   "opts": [
    "Node capacity only",
@@ -13112,11 +15271,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 7,
+  "topic": "HPA metrics"
  },
  {
   "id": "D24-32",
-  "day": 24,
+  "day": 4,
   "q": "Which workload type is best for running a web application that sends requests to other microservices?",
   "opts": [
    "StatefulSet",
@@ -13130,7 +15292,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 4,
+  "topic": "Chọn workload: Deployment"
  },
  {
   "id": "D24-33",
@@ -13148,7 +15313,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Prometheus"
  },
  {
   "id": "D24-34",
@@ -13166,7 +15334,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Distributed tracing"
  },
  {
   "id": "D24-35",
@@ -13184,11 +15355,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Span"
  },
  {
   "id": "D24-36",
-  "day": 24,
+  "day": 23,
   "q": "What is the role of the CNCF (Cloud Native Computing Foundation)?",
   "opts": [
    "To sell cloud computing services",
@@ -13202,11 +15376,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-1",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "Vai trò của CNCF"
  },
  {
   "id": "D24-37",
-  "day": 24,
+  "day": 17,
   "q": "Which kubectl command can display resource usage (CPU/memory) for pods?",
   "opts": [
    "`kubectl top pods`",
@@ -13220,11 +15397,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 17,
+  "topic": "kubectl top"
  },
  {
   "id": "D24-38",
-  "day": 24,
+  "day": 4,
   "q": "What happens when a startup probe fails?",
   "opts": [
    "The container is marked unhealthy but continues running",
@@ -13238,11 +15418,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 4,
+  "topic": "Startup probe"
  },
  {
   "id": "D24-39",
-  "day": 24,
+  "day": 7,
   "q": "What metrics can HPA use for autoscaling?",
   "opts": [
    "CPU and memory only",
@@ -13256,11 +15439,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 7,
+  "topic": "HPA metrics"
  },
  {
   "id": "D24-40",
-  "day": 24,
+  "day": 4,
   "q": "Which resource type is best for running a monitoring agent on every node?",
   "opts": [
    "Deployment",
@@ -13274,7 +15460,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 4,
+  "topic": "DaemonSet"
  },
  {
   "id": "D24-41",
@@ -13292,7 +15481,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Jaeger"
  },
  {
   "id": "D24-42",
@@ -13310,7 +15502,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Prometheus metrics"
  },
  {
   "id": "D24-43",
@@ -13328,11 +15523,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "msahihi-2",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Trace"
  },
  {
   "id": "D24-44",
-  "day": 24,
+  "day": 7,
   "q": ": Horizontal Pod Autoscaler (Single-Select) An HPA is configured to scale a Deployment between 2 and 10 replicas based on CPU utilization. Currently, the Deployment has 5 replicas and CPU usage is 30%. If the target CPU is 50%, what happens?",
   "opts": [
    "HPA immediately scales down to 2 replicas",
@@ -13346,11 +15544,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 7,
+  "topic": "Tính toán HPA"
  },
  {
   "id": "D24-45",
-  "day": 24,
+  "day": 23,
   "q": ": Microservices Architecture (Single-Select) Which characteristic is essential for microservices architecture?",
   "opts": [
    "All services use the same programming language",
@@ -13364,11 +15565,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "Microservices"
  },
  {
   "id": "D24-46",
-  "day": 24,
+  "day": 23,
   "q": ": 12-Factor App Principle (Single-Select) Which principle from the 12-Factor App methodology relates to configuration?",
   "opts": [
    "Configuration should be stored in the codebase",
@@ -13382,7 +15586,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "12-Factor: Config"
  },
  {
   "id": "D24-47",
@@ -13401,7 +15608,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "3 pillars of observability"
  },
  {
   "id": "D24-48",
@@ -13419,11 +15629,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "sailor",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Monitoring vs Observability"
  },
  {
   "id": "D24-49",
-  "day": 24,
+  "day": 23,
   "q": "What is the primary motivation behind using 'Serverless Functions'?",
   "opts": [
    "To achieve higher compute density on physical servers",
@@ -13438,7 +15651,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test1)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "Serverless / FaaS"
  },
  {
   "id": "D24-50",
@@ -13456,11 +15672,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test2)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 24,
+  "topic": "Prometheus pull model"
  },
  {
   "id": "D24-51",
-  "day": 24,
+  "day": 1,
   "q": "Which of the following is NOT a standard component of the Kubernetes control plane?",
   "opts": [
    "etcd",
@@ -13475,11 +15694,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 1,
+  "topic": "Thành phần control plane"
  },
  {
   "id": "D24-52",
-  "day": 24,
+  "day": 1,
   "q": "What Kubernetes component serves as the backing store and source of truth for the entire cluster?",
   "opts": [
    "kube-apiserver",
@@ -13494,11 +15716,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 1,
+  "topic": "etcd"
  },
  {
   "id": "D24-53",
-  "day": 24,
+  "day": 2,
   "q": "What fundamental concept allows Kubernetes controllers to operate effectively without needing constant instructions?",
   "opts": [
    "Imperative command execution",
@@ -13513,11 +15738,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 2,
+  "topic": "Control loop / reconciliation"
  },
  {
   "id": "D24-54",
-  "day": 24,
+  "day": 1,
   "q": "Which control plane component is primarily responsible for running controllers like the Node Controller, Deployment Controller, and Service Controller?",
   "opts": [
    "etcd",
@@ -13532,11 +15760,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 1,
+  "topic": "kube-controller-manager"
  },
  {
   "id": "D24-55",
-  "day": 24,
+  "day": 2,
   "q": "What is the concept of 'desired state reconciliation' fundamental to Kubernetes?",
   "opts": [
    "Users manually reconcile cluster state using kubelet",
@@ -13551,11 +15782,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 2,
+  "topic": "Desired state reconciliation"
  },
  {
   "id": "D24-56",
-  "day": 24,
+  "day": 11,
   "q": "Which resource attribute is primarily used by a Service to determine which Pods should receive traffic?",
   "opts": [
    "metadata.name",
@@ -13570,11 +15804,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 11,
+  "topic": "Service label selector"
  },
  {
   "id": "D24-57",
-  "day": 24,
+  "day": 3,
   "q": "Which architectural pattern describes running a helper container alongside a main application container in the same Pod to provide auxiliary functionality?",
   "opts": [
    "Init Container",
@@ -13589,11 +15826,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 3,
+  "topic": "Sidecar container"
  },
  {
   "id": "D24-58",
-  "day": 24,
+  "day": 2,
   "q": "If a Node fails, what component detects this failure and updates the Node's status in etcd?",
   "opts": [
    "kubelet on the failed node",
@@ -13608,11 +15848,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 2,
+  "topic": "Node controller khi node chết"
  },
  {
   "id": "D24-59",
-  "day": 24,
+  "day": 9,
   "q": "In a typical Kubernetes cluster setup, where does the kube-scheduler run?",
   "opts": [
    "On every worker node",
@@ -13627,11 +15870,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test3)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 9,
+  "topic": "Static pod trên control plane"
  },
  {
   "id": "D24-60",
-  "day": 24,
+  "day": 7,
   "q": "Which Kubernetes autoscaling mechanism adjusts the CPU and memory requests and limits of existing Pods based on historical usage data?",
   "opts": [
    "Horizontal Pod Autoscaler (HPA)",
@@ -13646,11 +15892,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 7,
+  "topic": "VPA"
  },
  {
   "id": "D24-61",
-  "day": 24,
+  "day": 23,
   "q": "What is the fundamental characteristic of a 'Serverless' computing model from the developer's perspective?",
   "opts": [
    "The complete absence of servers in the underlying infrastructure",
@@ -13665,11 +15914,14 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "Serverless"
  },
  {
   "id": "D24-62",
-  "day": 24,
+  "day": 23,
   "q": "What is the primary role of the Cloud Native Computing Foundation (CNCF)?",
   "opts": [
    "To develop and sell commercial distributions of Kubernetes",
@@ -13684,7 +15936,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 24,
+  "topicDay": 23,
+  "topic": "Vai trò CNCF"
  },
  {
   "id": "D25-0",
@@ -13703,7 +15958,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 7,
+  "topic": "HPA"
  },
  {
   "id": "D25-1",
@@ -13722,7 +15980,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 23,
+  "topic": "FaaS"
  },
  {
   "id": "D25-2",
@@ -13741,7 +16002,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 23,
+  "topic": "CNCF maturity: Graduated"
  },
  {
   "id": "D25-3",
@@ -13760,7 +16024,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 7,
+  "topic": "Cluster Autoscaler"
  },
  {
   "id": "D25-4",
@@ -13779,7 +16046,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 23,
+  "topic": "Serverless scale-to-zero"
  },
  {
   "id": "D25-5",
@@ -13798,7 +16068,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 25,
+  "topic": "SIG / TAG"
  },
  {
   "id": "D25-6",
@@ -13817,7 +16090,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "HPA custom metrics qua Prometheus"
  },
  {
   "id": "D25-7",
@@ -13836,7 +16112,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 23,
+  "topic": "FaaS cold start"
  },
  {
   "id": "D25-8",
@@ -13855,7 +16134,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 23,
+  "topic": "DevOps culture"
  },
  {
   "id": "D25-9",
@@ -13874,7 +16156,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 7,
+  "topic": "Cluster Autoscaler và chi phí"
  },
  {
   "id": "D25-10",
@@ -13893,7 +16178,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 23,
+  "topic": "Serverless ngoài FaaS"
  },
  {
   "id": "D25-11",
@@ -13912,7 +16200,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 20,
+  "topic": "Artifact Hub"
  },
  {
   "id": "D25-12",
@@ -13931,7 +16222,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "OpenTelemetry"
  },
  {
   "id": "D25-13",
@@ -13950,7 +16244,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 7,
+  "topic": "HPA và readiness probe"
  },
  {
   "id": "D25-14",
@@ -13969,7 +16266,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 23,
+  "topic": "FaaS giảm gánh vận hành"
  },
  {
   "id": "D25-15",
@@ -13988,7 +16288,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 23,
+  "topic": "Linux Foundation và CNCF"
  },
  {
   "id": "D25-16",
@@ -14007,7 +16310,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Observability chuẩn hóa theo persona"
  },
  {
   "id": "D25-17",
@@ -14026,7 +16332,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 7,
+  "topic": "VPA updateMode Off"
  },
  {
   "id": "D25-18",
@@ -14045,7 +16354,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 23,
+  "topic": "Knative Serving"
  },
  {
   "id": "D25-19",
@@ -14064,7 +16376,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test5)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 25,
+  "topic": "Open source governance"
  },
  {
   "id": "D25-20",
@@ -14083,7 +16398,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Distributed tracing"
  },
  {
   "id": "D25-21",
@@ -14102,7 +16420,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Prometheus scrape"
  },
  {
   "id": "D25-22",
@@ -14121,7 +16442,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 7,
+  "topic": "Resource usage và cost"
  },
  {
   "id": "D25-23",
@@ -14140,7 +16464,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Monitoring vs Observability"
  },
  {
   "id": "D25-24",
@@ -14159,7 +16486,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Prometheus exporter"
  },
  {
   "id": "D25-25",
@@ -14178,7 +16508,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 4,
+  "topic": "ResourceQuota"
  },
  {
   "id": "D25-26",
@@ -14197,7 +16530,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "3 pillars of observability"
  },
  {
   "id": "D25-27",
@@ -14216,7 +16552,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "PromQL labels"
  },
  {
   "id": "D25-28",
@@ -14235,7 +16574,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Traces tìm query chậm"
  },
  {
   "id": "D25-29",
@@ -14254,7 +16596,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Instrumentation"
  },
  {
   "id": "D25-30",
@@ -14273,7 +16618,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Alertmanager"
  },
  {
   "id": "D25-31",
@@ -14292,7 +16640,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 7,
+  "topic": "Requests vs usage"
  },
  {
   "id": "D25-32",
@@ -14311,7 +16662,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Logs"
  },
  {
   "id": "D25-33",
@@ -14330,7 +16684,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Prometheus service discovery"
  },
  {
   "id": "D25-34",
@@ -14349,7 +16706,11 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 0,
+  "topic": "Showback / chargeback",
+  "outside": true
  },
  {
   "id": "D25-35",
@@ -14368,7 +16729,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "OpenTelemetry"
  },
  {
   "id": "D25-36",
@@ -14387,7 +16751,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Metric type: Gauge"
  },
  {
   "id": "D25-37",
@@ -14406,7 +16773,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 5,
+  "topic": "Labels cho cost allocation"
  },
  {
   "id": "D25-38",
@@ -14425,7 +16795,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Grafana"
  },
  {
   "id": "D25-39",
@@ -14444,7 +16817,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "PromQL rate()"
  },
  {
   "id": "D25-40",
@@ -14463,7 +16839,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 14,
+  "topic": "PVC cleanup"
  },
  {
   "id": "D25-41",
@@ -14482,7 +16861,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "SLO"
  },
  {
   "id": "D25-42",
@@ -14501,7 +16883,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Metric type: Histogram"
  },
  {
   "id": "D25-43",
@@ -14520,7 +16905,11 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 0,
+  "topic": "Network egress cost",
+  "outside": true
  },
  {
   "id": "D25-44",
@@ -14539,7 +16928,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Distributed tracing: Jaeger, Zipkin"
  },
  {
   "id": "D25-45",
@@ -14558,7 +16950,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Prometheus job label"
  },
  {
   "id": "D25-46",
@@ -14577,7 +16972,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 4,
+  "topic": "LimitRange default requests/limits"
  },
  {
   "id": "D25-47",
@@ -14596,7 +16994,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Logs vs metrics trong observability"
  },
  {
   "id": "D25-48",
@@ -14615,7 +17016,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Correlation giữa các signal"
  },
  {
   "id": "D25-49",
@@ -14634,7 +17038,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "PromQL và time series"
  },
  {
   "id": "D25-50",
@@ -14653,7 +17060,11 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 0,
+  "topic": "Reserved instances vs on-demand",
+  "outside": true
  },
  {
   "id": "D25-51",
@@ -14672,7 +17083,11 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 0,
+  "topic": "FinOps trong Kubernetes",
+  "outside": true
  },
  {
   "id": "D25-52",
@@ -14691,7 +17106,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Chi phí thu thập traces"
  },
  {
   "id": "D25-53",
@@ -14710,7 +17128,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Prometheus label cardinality"
  },
  {
   "id": "D25-54",
@@ -14729,7 +17150,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 7,
+  "topic": "Limits: CPU throttling, OOMKilled"
  },
  {
   "id": "D25-55",
@@ -14748,7 +17172,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Metrics để phát hiện chủ động"
  },
  {
   "id": "D25-56",
@@ -14767,7 +17194,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Prometheus alerting rule 'for'"
  },
  {
   "id": "D25-57",
@@ -14786,7 +17216,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 7,
+  "topic": "Right-sizing requests/limits"
  },
  {
   "id": "D25-58",
@@ -14805,7 +17238,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Logs tốn dung lượng lưu trữ"
  },
  {
   "id": "D25-59",
@@ -14824,7 +17260,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Metric tự giám sát của exporter"
  },
  {
   "id": "D25-60",
@@ -14843,7 +17282,11 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 0,
+  "topic": "Cloud cost explorer",
+  "outside": true
  },
  {
   "id": "D25-61",
@@ -14862,7 +17305,10 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 5,
+  "topic": "Namespace để phân bổ chi phí"
  },
  {
   "id": "D25-62",
@@ -14881,6 +17327,9 @@ window.BANK = [
   "dom": "Architecture",
   "src": "kub-prep(test6)",
   "vi": null,
-  "note": null
+  "note": null,
+  "srcDay": 25,
+  "topicDay": 24,
+  "topic": "Prometheus metric 'up'"
  }
 ];
