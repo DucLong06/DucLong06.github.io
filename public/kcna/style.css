@@ -79,3 +79,7 @@ details.bq>div{padding:0 12px 12px}
 .hide{display:none}
 
 .lesson > :first-child{margin-top:0}
+.flagbtn{font:inherit;font-size:.78rem;padding:1px 10px;border-radius:99px;border:1px dashed var(--line);background:none;color:var(--mut);cursor:pointer}
+.flagbtn.on{color:var(--amber);border:1px solid var(--amber);font-weight:600}
+.sugg .sg{margin:8px 0;padding-top:8px;border-top:1px solid var(--line,#ddd)}
+.sugg .vid{margin:6px 0 0}
