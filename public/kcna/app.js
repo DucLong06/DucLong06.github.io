@@ -90,6 +90,12 @@ function renderMd(src) {
       out.push(d && d.svg ? '<figure class="fig">' + d.svg + '<figcaption>' + esc(d.t || '') + '</figcaption></figure>'
         : '<figure class="fig missing">Hình "' + m[1] + '": diagram đang cập nhật</figure>');
       i++;
+    } else if ((m = /^\s*VIDEO\s+(.+?):\s+(https?:\/\/[^\s<>]+)\s*$/.exec(ln)) && ytParse(m[2]) && ytParse(m[2]).kind === 'video') {
+      // lesson explainer clip: "VIDEO <title>: <youtube url>" -> same playable card as the day Video section
+      const v = ytParse(m[2]);
+      out.push('<div class="card vid lvid"><button class="th" data-act="play" data-id="' + v.id + '" aria-label="Phát video"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v.id +
+        '/hqdefault.jpg"><i>&#9654;</i></button><div><b>' + mdInline(m[1]) + '</b><div class="small"><a href="' + m[2] + '" target="_blank" rel="noopener">Mở trên YouTube</a></div></div></div>');
+      i++;
     } else if ((m = /^(#{1,3})\s+(.*)$/.exec(ln))) {
       out.push('<h' + (m[1].length + 1) + '>' + mdInline(m[2]) + '</h' + (m[1].length + 1) + '>'); i++;
     } else if (/^\s*\|/.test(ln) && i + 1 < L.length && /^\s*\|?\s*:?-{3,}/.test(L[i + 1])) {
@@ -108,7 +114,7 @@ function renderMd(src) {
       out.push('<blockquote>' + mdInline(buf.join(' ')) + '</blockquote>');
     } else {
       const buf = [];
-      while (i < L.length && !/^\s*$/.test(L[i]) && !/^(```|#{1,3}\s|\s*\|)/.test(L[i]) && !/^\s*([-*]|\d+\.)\s+/.test(L[i]) && !/^\s*\[\[fig:/.test(L[i])) buf.push(L[i++]);
+      while (i < L.length && !/^\s*$/.test(L[i]) && !/^(```|#{1,3}\s|\s*\|)/.test(L[i]) && !/^\s*([-*]|\d+\.)\s+/.test(L[i]) && !/^\s*\[\[fig:/.test(L[i]) && !/^\s*VIDEO\s+.+:\s+https?:\/\//.test(L[i])) buf.push(L[i++]);
       if (!buf.length) { buf.push(L[i++]); }
       out.push('<p>' + mdInline(buf.join(' ')) + '</p>');
     }
