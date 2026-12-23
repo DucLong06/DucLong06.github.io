@@ -1,7 +1,7 @@
 /**
- * gateway-packets.ts — requests moving through the hero diagram.
- * The lanes themselves are static SVG; this only draws the packets, and only
- * while the diagram is on screen and motion is welcome.
+ * gateway-packets.ts — requests moving through the flat hero diagram. It runs
+ * until the 3D stage is ready, and for good where the stage cannot run.
+ * The lanes themselves are static SVG; this only draws the packets.
  */
 import { GATE, LANES, laneY } from '../lib/gateway-flow';
 
@@ -23,9 +23,10 @@ function spawn(x: number): Packet {
   };
 }
 
-function start(flow: HTMLElement, canvas: HTMLCanvasElement): void {
+/** Starts the traffic and returns a function that stops it. */
+export function startPackets(flow: HTMLElement, canvas: HTMLCanvasElement): () => void {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) return () => {};
   const style = getComputedStyle(flow);
   const pass = style.getPropertyValue('--accent').trim();
   const stop = style.getPropertyValue('--stop').trim();
@@ -35,7 +36,7 @@ function start(flow: HTMLElement, canvas: HTMLCanvasElement): void {
   let last = 0;
   let frame = 0;
 
-  new ResizeObserver(() => {
+  const resize = new ResizeObserver(() => {
     const ratio = Math.min(devicePixelRatio, 2);
     w = canvas.clientWidth;
     h = canvas.clientHeight;
@@ -43,7 +44,8 @@ function start(flow: HTMLElement, canvas: HTMLCanvasElement): void {
     canvas.height = h * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.lineWidth = 2;
-  }).observe(canvas);
+  });
+  resize.observe(canvas);
 
   const drawTail = ({ lane, x }: Packet, color: string, alpha: number) => {
     const from = x - TAIL;
@@ -87,23 +89,19 @@ function start(flow: HTMLElement, canvas: HTMLCanvasElement): void {
     frame = requestAnimationFrame(tick);
   };
 
-  new IntersectionObserver(([entry]) => {
+  const visible = new IntersectionObserver(([entry]) => {
     cancelAnimationFrame(frame);
     if (entry.isIntersecting) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
-  }).observe(flow);
-}
-
-const flow = document.querySelector<HTMLElement>('[data-flow]');
-const canvas = flow?.querySelector('canvas');
-if (flow && canvas) {
-  // Lanes near the pointer light up through a CSS mask that follows it.
-  flow.addEventListener('pointermove', (event) => {
-    const box = flow.getBoundingClientRect();
-    flow.style.setProperty('--mx', `${event.clientX - box.left}px`);
-    flow.style.setProperty('--my', `${event.clientY - box.top}px`);
   });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) start(flow, canvas);
+  visible.observe(flow);
+
+  return () => {
+    cancelAnimationFrame(frame);
+    resize.disconnect();
+    visible.disconnect();
+    ctx.clearRect(0, 0, w, h);
+  };
 }

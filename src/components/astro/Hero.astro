@@ -1,11 +1,12 @@
 ---
 /**
  * Hero.astro — the statement, then a diagram of the gateway Long runs.
- * The lanes are static SVG, so the diagram is complete without JavaScript;
- * scripts/gateway-packets.ts adds the traffic.
+ * The lanes are static SVG, so the diagram is complete without JavaScript.
+ * scripts/hero-stage.ts adds the traffic, then swaps in the 3D stage with the
+ * operator (`data-stage="3d"`) or a still of the operator (`data-stage="flat"`).
  */
 import { getEntry } from 'astro:content';
-import { GATE, GATE_SPAN, LANES, lanePath } from '../../lib/gateway-flow';
+import { GATE, GATE_SPAN, GATE_Y, LANES, lanePath } from '../../lib/gateway-flow';
 import { t, type Lang } from '../../lib/i18n-helpers';
 
 interface Props { lang: Lang }
@@ -29,26 +30,31 @@ const lanes = Array.from({ length: LANES }, (_, lane) => lanePath(lane, 1000, 10
     </div>
   </div>
 
-  <figure class="flow" data-flow style={`--gate:${GATE * 100}%;--gate-span:${GATE_SPAN * 100}%`}>
-    <div class="flow__box" aria-hidden="true">
-      <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d={lanes} vector-effect="non-scaling-stroke" /></svg>
-      <svg class="flow__lit" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d={lanes} vector-effect="non-scaling-stroke" /></svg>
-      <canvas></canvas>
+  <figure class="flow" style={`--gate:${GATE * 100}%;--gate-y:${GATE_Y * 100}%;--gate-span:${GATE_SPAN * 100}%`}>
+    <div class="flow__box">
+      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d={lanes} vector-effect="non-scaling-stroke" /></svg>
+      <canvas aria-hidden="true"></canvas>
       <i class="flow__gate"></i>
+      <button class="flow__person" type="button" aria-label={t('stage_wave', lang)}>
+        <img src="/operator.webp" alt="" width="660" height="1080" loading="lazy" decoding="async" />
+      </button>
     </div>
-    <div class="flow__labels" aria-hidden="true">
-      <span>{t('flow_in', lang)}</span><span class="flow__at-gate">{t('flow_gate', lang)}</span><span>{t('flow_out', lang)}</span>
+    <div class="flow__labels">
+      <span class="flow__in">{t('flow_in', lang)}<button class="flow__attack" type="button">{t('stage_attack', lang)}</button></span>
+      <span class="flow__at-gate" aria-live="polite" data-blocked={t('stage_blocked', lang)}>{t('flow_gate', lang)}</span>
+      <span>{t('flow_out', lang)}</span>
     </div>
     <figcaption class="sr-only">{t('flow_caption', lang)}</figcaption>
   </figure>
 </section>
 
 <script>
-  import '../../scripts/gateway-packets';
+  import '../../scripts/hero-stage';
 </script>
 
 <style>
   .hero {
+    position: relative;
     display: flex;
     flex-direction: column;
     min-height: max(100svh, 40rem);
@@ -56,7 +62,9 @@ const lanes = Array.from({ length: LANES }, (_, lane) => lanePath(lane, 1000, 10
     overflow: hidden;
   }
 
+  .hero :global(.hero__stage) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
   .hero__text {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 20rem;
     align-items: end;
@@ -73,6 +81,7 @@ const lanes = Array.from({ length: LANES }, (_, lane) => lanePath(lane, 1000, 10
     letter-spacing: -0.045em;
   }
   :lang(vi) .hero__statement { line-height: 1.12; letter-spacing: -0.04em; }
+  .hero__aside { position: relative; z-index: 1; } /* its buttons win where the operator's hit area reaches them */
   .hero__aside p { color: var(--muted); }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
 
@@ -80,24 +89,36 @@ const lanes = Array.from({ length: LANES }, (_, lane) => lanePath(lane, 1000, 10
   .flow__box { position: relative; flex: 1; }
   .flow__box > :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
   .flow path { fill: none; stroke: #34373E; stroke-width: 1; }
-  .flow__lit {
-    opacity: 0;
-    transition: opacity var(--duration-slow);
-    -webkit-mask: radial-gradient(circle 13rem at var(--mx, 50%) var(--my, 50%), #000, transparent);
-    mask: radial-gradient(circle 13rem at var(--mx, 50%) var(--my, 50%), #000, transparent);
-  }
-  .flow__lit path { stroke: var(--accent); }
-  .flow:hover .flow__lit { opacity: 0.8; }
   .flow__gate {
     position: absolute;
     left: var(--gate);
-    top: calc(50% - var(--gate-span) / 2);
+    top: calc(var(--gate-y) - var(--gate-span) / 2);
     width: 6px;
     height: var(--gate-span);
     margin-left: -3px;
     border-radius: 3px;
     background: var(--cobalt);
   }
+
+  /* The gate stands 15 cm in from the left edge of a box 1.1 m wide and 1.8 m tall;
+     stage.ts fits the 3D figure to this box, and operator.webp is a render of it. */
+  .flow__person {
+    position: absolute;
+    left: var(--gate);
+    bottom: 0;
+    height: min(100% + 12rem, 30rem);
+    aspect-ratio: 11 / 18;
+    translate: -13.6% 0;
+    visibility: hidden;
+    border-radius: var(--r-lg);
+  }
+  .flow__person img { display: none; width: 100%; height: 100%; }
+  [data-stage] .flow__person { visibility: visible; }
+  [data-stage='flat'] .flow__person { pointer-events: none; }
+  [data-stage='flat'] .flow__person img { display: block; }
+  [data-stage] .flow__gate { opacity: 0; }
+  [data-stage='3d'] .flow__box { cursor: crosshair; }
+  [data-stage='3d'] .flow__box > svg { opacity: 0; transition: opacity 900ms; }
 
   .flow__labels {
     position: relative;
@@ -108,25 +129,33 @@ const lanes = Array.from({ length: LANES }, (_, lane) => lanePath(lane, 1000, 10
     line-height: 1.4;
     color: var(--muted);
   }
-  .flow__at-gate { position: absolute; left: var(--gate); translate: -50% 0; color: var(--text); font-weight: 550; }
+  .flow__at-gate { position: absolute; left: var(--gate); translate: -50% 0; color: var(--text); font-weight: 550; transition: color var(--duration-base); }
+  .flow__at-gate:global(.is-blocked) { color: var(--stop); }
+  .flow__in { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+  .flow__attack { position: relative; display: none; line-height: inherit; color: var(--stop); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+  .flow__attack::after { content: ''; position: absolute; inset: -0.75rem -0.5rem; } /* a finger-sized target */
+  .flow__attack:hover { color: var(--text); }
+  [data-stage='3d'] .flow__attack { display: inline; }
 
   @media (prefers-reduced-motion: no-preference) {
     .hero__name, .hero__statement, .hero__aside { animation: rise 900ms var(--ease-soft) both; }
     .hero__statement { animation-delay: 70ms; }
     .hero__aside { animation-delay: 180ms; }
-    .flow__box { animation: open 1600ms var(--ease-soft) 250ms both; }
+    .flow__box > svg { animation: open 1600ms var(--ease-soft) 250ms both; }
     @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
     @keyframes open { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1279px) {
     .hero__text { grid-template-columns: minmax(0, 1fr); }
     .hero__aside { max-width: 34rem; }
-    .hero__statement { font-size: clamp(2.5rem, 11.5vw, 6.5rem); }
+    .hero__statement { font-size: clamp(2.5rem, min(11.5vw, 11vh), 6.5rem); }
+    .flow { min-height: 26rem; }
+    .flow__person { height: calc(100% - 0.5rem); }
   }
   @media (max-width: 640px) {
-    .flow { min-height: 14rem; }
     .flow__labels { font-size: 0.875rem; }
+    .flow__in { flex-direction: column; }
     .flow__labels span:last-child { max-width: 6.5rem; text-align: right; }
   }
 </style>

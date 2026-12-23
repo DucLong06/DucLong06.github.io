@@ -7,10 +7,10 @@ Personal portfolio for Hoàng Đức Long (full-stack AI engineer). Built with *
 | Layer | Technology |
 |---|---|
 | Framework | Astro 5 (static output) |
-| Home page | Static HTML; hero traffic from `src/scripts/gateway-packets.ts` over `src/lib/gateway-flow.ts` |
+| Home page | Static HTML; hero is a three.js stage in `src/scripts/hero-stage/` (loaded when idle by `hero-stage.ts`), with a flat fallback in `gateway-packets.ts`; both share `src/lib/gateway-flow.ts`. The operator's badge shows `public/avatar.webp` |
 | Dormant | Guardrail Story canvas, Metamorphosis canvas, Vue/R3F 3D islands (not on any page) |
 | Styling | Tailwind CSS v3 over CSS tokens (`src/styles/tokens.css`), dark with light and cobalt sections |
-| Animation | CSS entry and scroll reveal, one canvas in the hero |
+| Animation | CSS entry and scroll reveal, one canvas in the hero (3D where WebGL runs) |
 | Fonts | Mona Sans, JetBrains Mono (code) via @fontsource (self-hosted) |
 | Checks | `npm run typecheck`, `npm run build` |
 | OG image | `scripts/og-image.svg` rendered by resvg at build time |

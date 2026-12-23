@@ -1,23 +1,26 @@
 /**
  * gateway-flow.ts — geometry of the hero diagram, shared by the static SVG
- * (Hero.astro) and the moving packets (scripts/gateway-packets.ts).
+ * (Hero.astro), the 2D packets (scripts/gateway-packets.ts) and the 3D stage
+ * (scripts/hero-stage/).
  * Everything is in a 0..1 box. Requests start spread out, squeeze through the
  * guardrail at GATE, and leave in two bundles, one per DGX Spark.
  */
 export const LANES = 30;
 export const GATE = 0.56;
-/** the gate's height, as a share of the box */
-export const GATE_SPAN = 0.34;
+/** the gate's middle and height, as shares of the box */
+export const GATE_Y = 0.6;
+export const GATE_SPAN = 0.32;
 
-const LEFT = [0.06, GATE - 0.05] as const;   // the squeeze
-const RIGHT = [GATE + 0.04, 0.86] as const;  // the split
+export const LEFT = [0.06, GATE - 0.05] as const;   // the squeeze
+export const RIGHT = [GATE + 0.04, 0.86] as const;  // the split
 
-function levels(lane: number): [number, number, number] {
+/** Height of a lane before the gate, at the gate, and at its DGX Spark. */
+export function levels(lane: number): [number, number, number] {
   const spread = lane / (LANES - 1);
   const half = LANES / 2;
   const spark = lane < half ? 0.24 : 0.76;
   const inBundle = (lane % half) / (half - 1) - 0.5;
-  return [0.02 + 0.96 * spread, 0.5 + (spread - 0.5) * GATE_SPAN * 0.8, spark + inBundle * 0.1];
+  return [0.02 + 0.96 * spread, GATE_Y + (spread - 0.5) * GATE_SPAN * 0.8, spark + inBundle * 0.1];
 }
 
 const smoothstep = (t: number) => t * t * (3 - 2 * t);
