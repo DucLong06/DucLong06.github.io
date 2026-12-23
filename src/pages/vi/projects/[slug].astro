@@ -1,10 +1,10 @@
 ---
 /** Project detail page (VI). Route: /vi/projects/<slug>/. All projects, featured or not. */
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import ProjectDetail from '../../../components/astro/ProjectDetail.astro';
 
 export async function getStaticPaths() {
-  return (await getCollection('projects')).map((entry) => ({
+  return (await getCollection('projects')).map((entry: CollectionEntry<'projects'>) => ({
     // entry.id keeps the file extension
     params: { slug: entry.id.replace(/\.(md|mdx)$/, '') },
     props: { entry },

@@ -1,16 +1,17 @@
 ---
 /** Experience.astro — huyền, the falling tone: each earlier job steps down and to the right. */
-import { getCollection, render } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { t, type Lang } from '../../lib/i18n-helpers';
 import ToneSection from './ToneSection.astro';
 import ToneMark from './ToneMark.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+type Job = CollectionEntry<'experience'>;
 const jobs = await Promise.all(
   (await getCollection('experience'))
-    .sort((a, b) => a.data.order - b.data.order)
-    .map(async (entry) => ({ ...entry.data, Notes: (await render(entry)).Content })),
+    .sort((a: Job, b: Job) => a.data.order - b.data.order)
+    .map(async (entry: Job) => ({ ...entry.data, Notes: (await render(entry)).Content })),
 );
 const year = (date: string) => date.slice(0, 4);
 ---
@@ -28,7 +29,7 @@ const year = (date: string) => date.slice(0, 4);
           <h3>{job.company}</h3>
           <p class="job__role">{job.role[lang]}{job.unit && `, ${job.unit[lang]}`}</p>
           <dl class:list={{ 'is-long': job.highlights.length > 2 }}>
-            {job.highlights.map((item) => (
+            {job.highlights.map((item: Job['data']['highlights'][number]) => (
               <div>
                 <dt>{item.title[lang]}</dt>
                 <dd>{item.body[lang]}</dd>

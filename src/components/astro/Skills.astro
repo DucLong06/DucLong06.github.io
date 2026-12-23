@@ -1,6 +1,6 @@
 ---
 /** Skills.astro — sắc, the sharp tone: words weighted by level, indented into a rising slash. */
-import { getEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../../lib/i18n-helpers';
 import ToneSection from './ToneSection.astro';
 import ToneMark from './ToneMark.astro';
@@ -9,13 +9,15 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const { groups } = (await getEntry('skills', 'main'))!.data;
 const VI: Record<string, string> = { Languages: 'Ngôn ngữ', Security: 'Bảo mật', 'DevOps / Cloud': 'DevOps / Cloud' };
-const byLevel = <T extends { level: number }>(items: T[]) => [...items].sort((a, b) => b.level - a.level);
+type Group = CollectionEntry<'skills'>['data']['groups'][number];
+type Skill = Group['items'][number];
+const byLevel = (items: Skill[]) => [...items].sort((a, b) => b.level - a.level);
 ---
 
 <ToneSection tone="sac" lang={lang}>
   <ToneMark slot="mark" tone="sac" class="skills-mark" />
   <div class="slash">
-    {groups.map((group, row) => (
+    {groups.map((group: Group, row: number) => (
       <section class="row" style={`--up:${groups.length - 1 - row}`}>
         <h3>{lang === 'vi' ? VI[group.category] ?? group.category : group.category}</h3>
         <ul role="list">

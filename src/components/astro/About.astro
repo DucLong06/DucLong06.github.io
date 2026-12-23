@@ -1,13 +1,13 @@
 ---
 /** About.astro — ngang, the level tone: Long's own text, set level and plain. */
-import { getCollection, getEntry, render } from 'astro:content';
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../../lib/i18n-helpers';
 import ToneSection from './ToneSection.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const profile = (await getEntry('profile', 'main'))!.data;
-const bio = (await getCollection('about')).find((e) => e.id.startsWith(`bio.${lang}`))!;
+const bio = (await getCollection('about')).find((e: CollectionEntry<'about'>) => e.id.startsWith(`bio.${lang}`))!;
 const { Content } = await render(bio);
 ---
 

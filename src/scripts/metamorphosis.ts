@@ -37,6 +37,9 @@ export interface MMData {
   CHIPS: string[];
 }
 
+/** x, y and an optional colour of its own */
+type Point = [number, number, number[]?];
+
 export function initMM(root: HTMLElement, d: MMData): void {
   (function () {
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -57,8 +60,8 @@ export function initMM(root: HTMLElement, d: MMData): void {
       red: [252, 98, 85], grey: [159, 163, 181], dim: [60, 66, 100], ink: [11, 13, 24],
     };
     function rgba(c: number[], a: number) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + clamp(a, 0, 1) + ')'; }
-    function serif(px: number, w: number, it?: boolean) { g.font = (it ? 'italic ' : '') + (w || 400) + ' ' + Math.round(Math.max(9, px)) + 'px "STIX Two Text", Georgia, serif'; }
-    function mono(px: number, w: number) { g.font = (w || 400) + ' ' + Math.round(Math.max(9, px)) + 'px "JetBrains Mono", monospace'; }
+    function serif(px: number, w?: number, it?: boolean) { g.font = (it ? 'italic ' : '') + (w || 400) + ' ' + Math.round(Math.max(9, px)) + 'px "STIX Two Text", Georgia, serif'; }
+    function mono(px: number, w?: number) { g.font = (w || 400) + ' ' + Math.round(Math.max(9, px)) + 'px "JetBrains Mono", monospace'; }
     function rr(x: number, y: number, w: number, h: number, r: number) {
       g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
       g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
@@ -75,7 +78,7 @@ export function initMM(root: HTMLElement, d: MMData): void {
     /* ===================== PARTICLES ===================== */
     var N = 3000, shapes: any[] = [], meta: any = {}, off = new Float32Array(N * 2);
     (function () { var R = rnd(3); for (var i = 0; i < N * 2; i++) off[i] = (R() - .5); })();
-    function fromList(list: number[][], color: number[]) {
+    function fromList(list: Point[], color: number[]) {
       var p = new Float32Array(N * 2), c = new Float32Array(N * 3), R = rnd(17);
       for (var i = 0; i < N; i++) {
         var q = list[i < list.length ? i : Math.floor(R() * list.length)];
@@ -84,7 +87,7 @@ export function initMM(root: HTMLElement, d: MMData): void {
         c[i * 3] = col[0]; c[i * 3 + 1] = col[1]; c[i * 3 + 2] = col[2];
       } return { p: p, c: c };
     }
-    function shuffle(list: number[][], seed: number) {
+    function shuffle(list: Point[], seed: number) {
       var R = rnd(seed);
       for (var k = list.length - 1; k > 0; k--) { var q = Math.floor(R() * (k + 1)); var t = list[k]; list[k] = list[q]; list[q] = t; }
       return list;
@@ -94,13 +97,13 @@ export function initMM(root: HTMLElement, d: MMData): void {
       oc.width = w; oc.height = h; o.fillStyle = '#fff';
       o.font = '600 150px "STIX Two Text", Georgia, serif'; o.textAlign = 'center'; o.textBaseline = 'middle';
       o.fillText(txt, w / 2, h / 2);
-      var dd = o.getImageData(0, 0, w, h).data, list: number[][] = [], sc = widthPx / o.measureText(txt).width;
+      var dd = o.getImageData(0, 0, w, h).data, list: Point[] = [], sc = widthPx / o.measureText(txt).width;
       for (var y = 0; y < h; y += 3) for (var x = 0; x < w; x += 3)
         if (dd[(y * w + x) * 4 + 3] > 128) list.push([(x - w / 2) * sc, (y - h / 2) * sc + (yoff || 0), color]);
       return list;
     }
     function rectPts(cx: number, cy: number, w: number, h: number, color: number[], count: number, R: () => number, fillFrac?: number) {
-      var l: number[][] = [];
+      var l: Point[] = [];
       for (var k = 0; k < count; k++) {
         if (k >= count * (fillFrac || .3)) {
           var s = Math.floor(R() * 4), t = R();
@@ -110,7 +113,7 @@ export function initMM(root: HTMLElement, d: MMData): void {
       } return l;
     }
     function circPts(cx: number, cy: number, r: number, color: number[], count: number, R: () => number, ringFrac?: number) {
-      var l: number[][] = [];
+      var l: Point[] = [];
       for (var k = 0; k < count; k++) {
         var th = R() * 6.283, rad = k < count * (ringFrac || .6) ? r : r * Math.sqrt(R());
         l.push([cx + Math.cos(th) * rad, cy + Math.sin(th) * rad, color]);
@@ -156,7 +159,7 @@ export function initMM(root: HTMLElement, d: MMData): void {
 
     function shapeName() { return fromList(shuffle(textPts(d.name, nameWidth(), COL.white, 0), 29), COL.white); }
     function shapeNet() {
-      layoutNet(); var m = meta.net, R = rnd(41), list: number[][] = [], per = Math.floor(N * .55 / m.real.length);
+      layoutNet(); var m = meta.net, R = rnd(41), list: Point[] = [], per = Math.floor(N * .55 / m.real.length);
       m.real.forEach(function (e: any) {
         for (var k = 0; k < per; k++) { var t = .06 + R() * .88; list.push([e.a.x + (e.b.x - e.a.x) * t, e.a.y + (e.b.y - e.a.y) * t, COL.blue]); }
       });
@@ -165,18 +168,18 @@ export function initMM(root: HTMLElement, d: MMData): void {
       return fromList(list, COL.white);
     }
     function shapeMat() {
-      layoutMat(); var m = meta.mat, R = rnd(53), list: number[][] = [], per = Math.floor(N * .8 / 24);
+      layoutMat(); var m = meta.mat, R = rnd(53), list: Point[] = [], per = Math.floor(N * .8 / 24);
       m.cells.forEach(function (c: any) { list = list.concat(rectPts(c.x, c.y, m.cellW, m.cellH, c.t ? COL.blue : COL.dim, per, R, c.t ? .45 : .1)); });
       for (var r = 0; r < 4; r++) list = list.concat(rectPts(m.outX, m.y0 + r * (m.cellH + m.gap) + m.cellH / 2, m.outW, m.cellH, COL.yellow, Math.floor(N * .05), R, .4));
       return fromList(list, COL.blue);
     }
     function shapeDom() {
-      layoutDom(); var R = rnd(67), list: number[][] = [], per = Math.floor(N / 10);
+      layoutDom(); var R = rnd(67), list: Point[] = [], per = Math.floor(N / 10);
       meta.dom.tiles.forEach(function (t: any) { list = list.concat(rectPts(t.x, t.y, t.w, t.w, t.d.k === 'security' ? COL.green : COL.blue, per, R, .25)); });
       return fromList(list, COL.blue);
     }
     function shapeAch() {
-      layoutAch(); var m = meta.ach, R = rnd(71), list: number[][] = [], per = Math.floor(N / 10);
+      layoutAch(); var m = meta.ach, R = rnd(71), list: Point[] = [], per = Math.floor(N / 10);
       m.aw.forEach(function (a: any) { list = list.concat(circPts(a.x, a.y, U * .07, COL.yellow, per, R, .5)); });
       m.pr.forEach(function (qq: any) { list = list.concat(rectPts(qq.x, qq.y, m.cw, m.ch, COL.blue, per, R, .2)); });
       return fromList(list, COL.blue);
@@ -549,7 +552,7 @@ export function initMM(root: HTMLElement, d: MMData): void {
     for (var dsc = 0; dsc < SCENES; dsc++) {
       var b = document.createElement('button');
       b.type = 'button'; b.setAttribute('aria-label', 'Go to ' + names[dsc]); b.innerHTML = '<i></i>'; b.dataset.i = String(dsc);
-      b.addEventListener('click', function (this: HTMLElement) { pause(); setP(+this.dataset.i / (SCENES - 1)); });
+      b.addEventListener('click', function (this: HTMLElement) { pause(); setP(+this.dataset.i! / (SCENES - 1)); });
       dots.appendChild(b); dotBtns.push(b);
     }
     play.addEventListener('click', function () { auto ? pause() : resume(); });

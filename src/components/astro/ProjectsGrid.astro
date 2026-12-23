@@ -3,7 +3,7 @@
  * ProjectsGrid.astro — ngã, the broken tone: project labels riding a tilde.
  * Each card is a nhãn vở, the name label pupils stick on their notebooks.
  */
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { FEATURED_ORDER } from '../../lib/featured-projects-order';
 import { getAllRepoMeta } from '../../lib/github-repo-meta';
 import { getGitHubStats } from '../../lib/github-stats';
@@ -17,7 +17,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const [all, repoMeta, github] = await Promise.all([getCollection('projects'), getAllRepoMeta(PROJECT_REPOS), getGitHubStats()]);
 const projects = FEATURED_ORDER.flatMap((slug) => {
-  const entry = all.find((e) => e.id.replace(/\.(md|mdx)$/, '') === slug);
+  const entry = all.find((e: CollectionEntry<'projects'>) => e.id.replace(/\.(md|mdx)$/, '') === slug);
   return entry ? [{ slug, ...entry.data, stars: repoMeta[slug]?.stars ?? entry.data.stars ?? 0 }] : [];
 });
 const root = lang === 'vi' ? '/vi' : '';

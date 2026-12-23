@@ -1,6 +1,6 @@
 ---
 /** Papers.astro — hỏi, the asking tone: the paper, awards, education and certificates. */
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { AWARDS, CERTIFICATES, EDUCATION } from '../../data/cv-extras';
 import { t, type Lang } from '../../lib/i18n-helpers';
 import ToneSection from './ToneSection.astro';
@@ -8,12 +8,12 @@ import ToneMark from './ToneMark.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const papers = (await getCollection('papers')).filter((p) => p.data.pdf);
+const papers = (await getCollection('papers')).filter((p: CollectionEntry<'papers'>) => p.data.pdf);
 ---
 
 <ToneSection tone="hoi" lang={lang}>
   <ToneMark slot="mark" tone="hoi" class="hook" />
-  {papers.map(({ data }) => (
+  {papers.map(({ data }: CollectionEntry<'papers'>) => (
     <article class="paper">
       <p>{t('research_paper_label', lang)}</p>
       <h3 lang="en">{data.title}</h3>
