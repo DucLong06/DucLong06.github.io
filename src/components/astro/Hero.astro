@@ -1,224 +1,134 @@
 ---
 /**
- * Hero.astro — Full-viewport hero section.
- * Copy from brainstorm §16.9. LiquidShader canvas behind text (client:visible).
- * Profile data pulled from content collection. Bilingual via lang prop.
+ * Hero.astro — the name on a five-line pitch staff.
+ * The red line is a tone's contour. Visitors can draw their own line and the page
+ * names the tone (src/scripts/tones.ts). Without JS it is a level line on "Long".
  */
 import { getEntry } from 'astro:content';
-import LiquidShader from '../react/LiquidShader';
+import { TONES, contourPath } from '../../data/tones';
 import { t, type Lang } from '../../lib/i18n-helpers';
+import ToneWord from './ToneWord.astro';
 
-interface Props {
-  lang?: Lang;
-}
-const { lang = 'en' } = Astro.props;
-
-const profile = await getEntry('profile', 'main');
-const name    = profile.data.name[lang] ?? profile.data.name.en;
-const tagline = profile.data.tagline[lang] ?? profile.data.tagline.en;
-const email   = profile.data.email;
-const cvFile  = profile.data.cvFile;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const profile = (await getEntry('profile', 'main'))!.data;
 ---
 
-<section class="hero" aria-label="Introduction">
-  <!-- Shader canvas — absolutely behind text, aria-hidden -->
-  <div class="hero-canvas-wrap" aria-hidden="true">
-    <LiquidShader client:visible />
+<div class="hero o-ly" data-hero>
+  <div class="hero__top">
+    <h1><span class="hero__family"><ToneWord word="Hoàng Đức" /></span> <span class="sr-only">Long</span></h1>
+    <p>{profile.summary[lang]}</p>
   </div>
 
-  <!-- Hero content -->
-  <div class="hero-content">
-    <h1 class="hero-name">{name}</h1>
-
-    <p class="hero-tagline">
-      {tagline}<br />
-      {t('hero_tech_stack', lang)}
-    </p>
-
-    <p class="hero-meta">
-      {t('hero_meta', lang)}<br />
-      <span aria-label="Trophy">🏆</span> {t('hero_award_alqac', lang)} ·
-      <span aria-label="Medal">🏅</span> {t('hero_award_saokhe', lang)}.
-    </p>
-
-    <!-- CTAs -->
-    <div class="hero-ctas" role="list">
-      <a href="#work" class="hero-cta hero-cta--primary" role="listitem">
-        {t('hero_cta_work', lang)} <span aria-hidden="true">→</span>
-      </a>
-      <a
-        href={cvFile}
-        class="hero-cta hero-cta--secondary"
-        role="listitem"
-        download
-      >
-        {t('hero_cta_cv', lang)}
-      </a>
-      <a
-        href={`mailto:${email}`}
-        class="hero-cta hero-cta--secondary"
-        role="listitem"
-      >
-        {t('hero_cta_email', lang)}
-      </a>
+  <div class="hero__stage" data-stage>
+    <div class="hero__staff" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
     </div>
-
-    <!-- Scroll hint -->
-    <div class="hero-scroll-hint" aria-hidden="true">
-      <span class="hero-scroll-arrow">↓</span>
+    <div class="hero__long" aria-hidden="true">
+      <span>LONG</span>
+      {TONES.map(({ id, mark }) => mark && (
+        <svg
+          data-hero-mark={id}
+          viewBox={`0 0 ${mark.w} ${mark.h}`}
+          style={`left:${mark.x / 1000}em;top:${(700 - mark.top) / 1000}em;width:${mark.w / 1000}em;height:${mark.h / 1000}em`}
+        ><path d={mark.d} fill="currentColor" /></svg>
+      ))}
     </div>
+    <svg class="hero__ribbon" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <path data-ribbon d={contourPath(TONES[0], 1000, 100)} vector-effect="non-scaling-stroke" />
+    </svg>
   </div>
-</section>
+
+  <div class="hero__foot">
+    <p class="hand" aria-live="polite" data-hero-text data-result={t('hero_result', lang)} data-go={t('hero_result_go', lang)}>{t('hero_draw_hint', lang)}</p>
+    <button type="button" class="btn" data-listen-all>{t('hero_hear_all', lang)}</button>
+  </div>
+</div>
 
 <style>
   .hero {
-    position: relative;
-    min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-
-  /* Canvas fill — behind everything */
-  .hero-canvas-wrap {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  /* Content stack above canvas */
-  .hero-content {
-    position: relative;
-    z-index: 1;
+    /* one em of the big word: as wide as the page or as tall as the screen allows */
+    --em: min(44vw, calc((100svh - 64px - var(--bar) - 246px) / 1.02));
+    margin-top: -64px;
+    padding-top: 64px;
+    min-height: calc(100svh - var(--bar));
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 2rem 1.5rem;
-    max-width: 860px;
-    gap: 1.25rem;
+    justify-content: space-between;
+    overflow: hidden;
   }
-
-  /* Giant Instrument Serif italic — §16.9 */
-  .hero-name {
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-style: italic;
-    font-size: clamp(3rem, 10vw, 5.5rem); /* ~88px at wide viewport */
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-    /* Soft aurora gradient text on hover / always in dark mode */
-    background: var(--aurora-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-tagline {
-    font-size: clamp(1rem, 2.5vw, 1.25rem);
-    color: var(--text-secondary);
-    line-height: 1.6;
-    max-width: 560px;
-  }
-
-  .hero-meta {
-    font-size: 0.9375rem;
-    color: var(--text-tertiary);
-    line-height: 1.7;
-  }
-
-  /* CTA row */
-  .hero-ctas {
+  .hero__top {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: center;
-    margin-top: 0.5rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem 4rem;
+    padding: 1rem var(--gutter) 0;
+  }
+  h1 { font-size: clamp(3.25rem, 8.5vw, 8rem); font-weight: 900; line-height: 1.05; white-space: nowrap; text-transform: uppercase; }
+  .hero__top p { max-width: 27rem; padding-top: 0.6rem; font-weight: 500; }
+
+  .hero__stage {
+    position: relative;
+    height: calc(var(--em) * 0.7);
+    margin-block: calc(var(--em) * 0.19) calc(var(--em) * 0.13);
+    font-size: var(--em);
+    cursor: crosshair;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .hero__staff { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .hero__staff i { height: 2px; margin-block: -1px; background: var(--violet); opacity: 0.45; }
+
+  .hero__long {
+    position: absolute;
+    left: var(--gutter);
+    top: 0;
+    height: 0.7em;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-kerning: none;
+    line-height: 0.7;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  /* centre the caps in a box exactly one cap height tall */
+  .hero__long span { display: block; margin-top: var(--cap-shift, 0); }
+  .hero__long svg {
+    position: absolute;
+    max-width: none;
+    color: var(--red);
+    opacity: 0;
+    transform: translateY(-0.09em) rotate(-10deg);
+    transition: opacity 120ms, transform 420ms var(--ease-spring);
+  }
+  .hero__long svg.is-on { opacity: 1; transform: none; }
+
+  .hero__ribbon { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
+  .hero__ribbon path {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: clamp(8px, 1.1vw, 16px);
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .hero-cta {
-    display: inline-flex;
+  .hero__foot {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.625rem 1.375rem;
-    border-radius: var(--r-md);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition:
-      transform var(--duration-fast) var(--ease-soft),
-      box-shadow var(--duration-fast) var(--ease-soft),
-      background-color var(--duration-fast) var(--ease-soft);
+    gap: 1rem 3rem;
+    padding: 0 var(--gutter) 1.4rem;
   }
+  .hero__foot p { max-width: 54rem; line-height: 1.9; }
+  .hero__foot .btn { flex: none; background: var(--paper); }
+  .hero__foot .btn:hover { background: var(--ink); color: var(--paper); }
+  .hero__foot :global(a) { font-weight: 400; border-bottom: 2px solid var(--red); }
 
-  .hero-cta--primary {
-    background: var(--aurora-gradient);
-    color: #fff;
-  }
-
-  .hero-cta--primary:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-aurora);
-  }
-
-  .hero-cta--primary:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-aurora);
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-  }
-
-  .hero-cta--secondary {
-    background: var(--bg-elevated);
-    color: var(--text-primary);
-    border: 1px solid var(--border-strong);
-  }
-
-  .hero-cta--secondary:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    background: var(--bg-subtle);
-  }
-
-  .hero-cta--secondary:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    background: var(--bg-subtle);
-    outline: 2px solid var(--aurora-1);
-    outline-offset: 2px;
-  }
-
-  /* Scroll hint */
-  .hero-scroll-hint {
-    margin-top: 1rem;
-  }
-
-  .hero-scroll-arrow {
-    display: inline-block;
-    color: var(--text-tertiary);
-    font-size: 1.25rem;
-    animation: bounce 2s ease-in-out infinite;
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0);    opacity: 0.5; }
-    50%       { transform: translateY(6px); opacity: 1;   }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-scroll-arrow {
-      animation: none;
-    }
-    .hero-cta {
-      transition: none;
-    }
-    .hero-cta--primary:hover,
-    .hero-cta--primary:focus-visible,
-    .hero-cta--secondary:hover,
-    .hero-cta--secondary:focus-visible {
-      transform: none;
-    }
+  @media (max-width: 860px) {
+    .hero { --em: min(43vw, 60svh); justify-content: flex-start; gap: 1.5rem; padding-bottom: 1.5rem; }
+    .hero__top, .hero__foot { flex-direction: column; align-items: flex-start; }
+    h1 { font-size: 18.5vw; }
+    .hero__stage { margin-top: calc(var(--em) * 0.3); }
   }
 </style>

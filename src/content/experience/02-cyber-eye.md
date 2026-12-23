@@ -17,6 +17,15 @@ stack:
   - Docker
   - Nginx
 order: 2
+highlights:
+  - title: { en: "AX-OCR", vi: "AX-OCR" }
+    body:
+      en: "Vietnamese OCR engine, winner of the Sao Khuê Award 2022 (VINASA). I led text segmentation and post-processing: 98% on digits, 96% on handwritten characters. Inference runs offline in C++ on CPU, for scanners and printers. PDF to DOCX keeps about 80% of the formatting."
+      vi: "Engine OCR tiếng Việt, đạt Giải thưởng Sao Khuê 2022 (VINASA). Tôi phụ trách phân đoạn văn bản và hậu xử lý: 98% với chữ số, 96% với chữ viết tay. Suy luận chạy offline bằng C++ trên CPU, dùng cho máy quét và máy in. Chuyển PDF sang DOCX giữ khoảng 80% định dạng."
+  - title: { en: "API Marketplace", vi: "API Marketplace" }
+    body:
+      en: "A RapidAPI-style platform that packages AX-OCR as a consumable service with trial and billing, plus data pipelines for bidding statistics."
+      vi: "Nền tảng kiểu RapidAPI, đóng gói AX-OCR thành dịch vụ có dùng thử và tính phí, cùng các data pipeline thống kê đấu thầu."
 ---
 
 ## AX-OCR — Vietnamese OCR Engine

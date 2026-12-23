@@ -1,131 +1,44 @@
 ---
-/**
- * Nav.astro — Sticky frosted-blur top navigation
- * Mounts LangToggle as a client:idle React island.
- * Accepts lang prop to translate nav labels.
- */
-import LangToggle from '../react/LangToggle';
-import { t, type Lang } from '../../lib/i18n-helpers';
+/** Nav.astro — top strip of every page: name, profiles, language switch. */
+import { t, mirrorUrl, type Lang } from '../../lib/i18n-helpers';
 
 interface Props {
   lang?: Lang;
+  /** page the language links mirror; the 404 page has no mirror and passes "/" */
+  path?: string;
 }
-const { lang = 'en' } = Astro.props;
-
-const navLinks = [
-  // '#about' was dropped when Metamorphosis replaced the Hero+About sections.
-  { label: t('nav_work',    lang), href: '#work'    },
-  { label: t('nav_papers',  lang), href: '#papers'  },
-  { label: t('nav_contact', lang), href: '#contact' },
+const { lang = 'en', path = Astro.url.pathname } = Astro.props;
+const languages: { code: Lang; label: string }[] = [
+  { code: 'en', label: 'English' },
+  { code: 'vi', label: 'Tiếng Việt' },
 ];
-
-// Home href: VI pages link back to /vi/, EN to /
-const homeHref = lang === 'vi' ? '/vi/' : '/';
 ---
 
-<header
-  class="nav-header"
-  role="banner"
->
-  <nav
-    class="nav-inner"
-    aria-label="Main navigation"
-  >
-    <!-- Logo / wordmark -->
-    <a href={homeHref} class="nav-logo" aria-label={t('nav_home_label', lang)}>
-      <span aria-hidden="true">HDL</span>
-    </a>
-
-    <!-- Desktop links -->
-    <ul class="nav-links" role="list">
-      {navLinks.map(({ label, href }) => (
-        <li>
-          <a href={href} class="nav-link">{label}</a>
-        </li>
-      ))}
-    </ul>
-
-    <!-- Controls -->
-    <div class="nav-controls">
-      <LangToggle client:idle />
-    </div>
+<header class="top">
+  <a class="top__name" href={lang === 'vi' ? '/vi/' : '/'} aria-label={t('nav_home_label', lang)}>Hoàng Đức Long</a>
+  <nav aria-label={lang === 'vi' ? 'Ngôn ngữ' : 'Language'}>
+    {languages.map(({ code, label }) => (
+      <a href={mirrorUrl(path, code)} lang={code} hreflang={code} aria-current={code === lang ? 'page' : undefined}>{label}</a>
+    ))}
   </nav>
 </header>
 
 <style>
-  .nav-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    width: 100%;
-    background-color: rgba(11, 13, 24, 0.8);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-    height: 60px;
+  .top {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
-    gap: 2rem;
-  }
-
-  .nav-logo {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.875rem;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 64px;
+    padding-inline: var(--gutter);
+    font-size: 0.9375rem;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    color: var(--text-primary);
-    text-decoration: none;
-    flex-shrink: 0;
   }
-
-  .nav-links {
-    display: flex;
-    list-style: none;
-    gap: 0.25rem;
-    margin-left: auto;
-  }
-
-  .nav-link {
-    display: inline-block;
-    padding: 0.375rem 0.75rem;
-    border-radius: var(--r-sm);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 400;
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color var(--duration-fast) var(--ease-soft),
-                background-color var(--duration-fast) var(--ease-soft);
-  }
-
-  .nav-link:hover {
-    color: var(--text-primary);
-    background-color: transparent;
-  }
-
-  .nav-link:focus-visible {
-    color: var(--text-primary);
-    outline: 2px solid var(--cyan);
-    outline-offset: 2px;
-  }
-
-  .nav-controls {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-shrink: 0;
-  }
-
-  /* Mobile: hide text links, keep controls */
-  @media (max-width: 640px) {
-    .nav-links {
-      display: none;
-    }
-  }
+  .top__name { font-weight: 700; white-space: nowrap; }
+  nav { display: flex; gap: 1.1rem; white-space: nowrap; }
+  a { padding-block: 0.5rem; border-bottom: 2px solid transparent; }
+  a:hover { border-color: currentColor; }
+  a[aria-current='page'] { border-color: var(--red); }
 </style>

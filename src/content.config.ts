@@ -12,6 +12,7 @@ const profile = defineCollection({
   schema: z.object({
     name: z.object({ en: z.string(), vi: z.string() }),
     tagline: z.object({ en: z.string(), vi: z.string() }),
+    summary: z.object({ en: z.string(), vi: z.string() }),
     location: z.string(),
     email: z.string().email(),
     socials: z.object({
@@ -29,9 +30,15 @@ const experience = defineCollection({
     company: z.string(),
     role: z.object({ en: z.string(), vi: z.string() }),
     period: z.object({ start: z.string(), end: z.string().nullable() }),
+    unit: z.object({ en: z.string(), vi: z.string() }).optional(),
     logo: z.string().optional(),
     stack: z.array(z.string()),
     order: z.number(),
+    // Short bilingual list shown on the home page; the markdown body holds the long notes.
+    highlights: z.array(z.object({
+      title: z.object({ en: z.string(), vi: z.string() }),
+      body: z.object({ en: z.string(), vi: z.string() }),
+    })),
   }),
 });
 

@@ -1,47 +1,56 @@
 ---
 /**
- * PortfolioHome.astro — Shared home body for EN (/) and VI (/vi/).
- *
- * Two parts, top to bottom:
- *   1. <GuardrailStory> — the scroll/autoplay canvas story (name as an inspected
- *      request → x · W = ŷ → network → chip). Text is server-rendered.
- *   2. The classic sections inside #classic-site — Experience, Skills, Projects,
- *      Papers, Contact — the SEO/no-JS/a11y baseline, all from src/content/**.
+ * PortfolioHome.astro — shared home body for EN (/) and VI (/vi/).
+ * One name, six tones, six sections. See src/data/tones.ts for the idea.
+ * Everything is static HTML; one small script adds the hero, the voice and the
+ * current-section mark in the bar.
  */
 import Nav from './Nav.astro';
-import Marquee from './Marquee.astro';
+import Hero from './Hero.astro';
+import ToneBar from './ToneBar.astro';
+import About from './About.astro';
 import Experience from './Experience.astro';
 import Skills from './Skills.astro';
-import ProjectsGrid from './ProjectsGrid.astro';
 import Papers from './Papers.astro';
+import ProjectsGrid from './ProjectsGrid.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
-import GuardrailStory from './GuardrailStory.astro';
 import type { Lang } from '../../lib/i18n-helpers';
 
-interface Props {
-  lang: Lang;
-  currentPath: string;
-}
-const { lang, currentPath } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 ---
 
-{/*
-  Guardrail Story (canvas) replaces Metamorphosis as the home-page opener.
-  The classic sections below the track are the SEO/no-JS/a11y baseline —
-  recruiters can still Ctrl+F them.
-*/}
-<GuardrailStory lang={lang} />
+<Nav lang={lang} />
+<main id="main-content" tabindex="-1">
+  <Hero lang={lang} />
+  <ToneBar lang={lang} home />
+  <About lang={lang} />
+  <Experience lang={lang} />
+  <Skills lang={lang} />
+  <Papers lang={lang} />
+  <ProjectsGrid lang={lang} />
+  <Contact lang={lang} />
+</main>
+<Footer lang={lang} />
 
-<div id="classic-site">
-  <Nav lang={lang} />
-  <main id="main-content" tabindex="-1">
-    <Marquee />
-    <Experience lang={lang} />
-    <Skills lang={lang} />
-    <ProjectsGrid id="work" lang={lang} />
-    <Papers lang={lang} />
-    <Contact lang={lang} />
-  </main>
-  <Footer lang={lang} currentPath={currentPath} />
-</div>
+<script>
+  import '../../scripts/tones-home';
+</script>
+
+<style is:global>
+  /* Giant marks travel the way their tone does */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .xp-mark, .skills-mark, .hook, .tilde { animation: linear both; animation-timeline: view(); }
+      .xp-mark { animation-name: mark-fall; }
+      .skills-mark { animation-name: mark-rise; }
+      .hook { animation-name: mark-nod; transform-origin: 40% 100%; }
+      .tilde { animation-name: mark-sway; }
+      @keyframes mark-fall { from { translate: -14vw -9vw; } to { translate: 10vw 7vw; } }
+      @keyframes mark-rise { from { translate: -10vw 8vw; } to { translate: 14vw -9vw; } }
+      @keyframes mark-nod { from { rotate: -14deg; } to { rotate: 12deg; } }
+      @keyframes mark-sway { from { translate: -7vw 0; } 50% { translate: 0 4vw; } to { translate: 7vw 0; } }
+    }
+  }
+</style>
