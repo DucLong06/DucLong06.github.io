@@ -1,0 +1,80 @@
+---
+/**
+ * ProjectDetail.astro — shared body of /projects/<slug>/ and /vi/projects/<slug>/.
+ * Opens on the project's notebook label, then the write-up on plain paper.
+ */
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from './Nav.astro';
+import ToneBar from './ToneBar.astro';
+import Footer from './Footer.astro';
+import { t, type Lang } from '../../lib/i18n-helpers';
+import { getAllRepoMeta } from '../../lib/github-repo-meta';
+import { PROJECT_REPOS } from '../../../scripts/project-repos.config.mjs';
+import { getProjectReadme } from '../../lib/project-readme';
+
+interface Props { entry: CollectionEntry<'projects'>; lang: Lang }
+const { entry, lang } = Astro.props;
+const { title, summary, stack, repo, demo, category, publishedAt } = entry.data;
+const { Content } = await render(entry);
+const slug = entry.id.replace(/\.(md|mdx)$/, '');
+const stars = (await getAllRepoMeta(PROJECT_REPOS))[slug]?.stars ?? entry.data.stars;
+
+// README section pulled at build time; only present when the repo has markers.
+const readme = await getProjectReadme(slug);
+const Readme = readme && (await render(readme)).Content;
+
+const date = publishedAt.toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-US', { year: 'numeric', month: 'long' });
+---
+
+<BaseLayout title={`${title} — Hoàng Đức Long`} description={summary[lang]} lang={lang}>
+  <Nav lang={lang} />
+  <ToneBar lang={lang} />
+  <main id="main-content" tabindex="-1">
+    <header>
+      <a class="back" href={`${lang === 'vi' ? '/vi/' : '/'}#work`}>{t('project_back_link', lang)}</a>
+      <h1>{title}</h1>
+      <p class="summary">{summary[lang]}</p>
+      <dl>
+        <div><dt>{t('projects_stack', lang)}</dt><dd class="hand">{stack.join(', ')}</dd></div>
+        <div><dt>{t('projects_year', lang)}</dt><dd class="hand">{date}, {category}{stars ? `, ${stars} ★` : ''}</dd></div>
+      </dl>
+      <p class="links">
+        {repo && <a class="btn" href={repo} target="_blank" rel="noopener noreferrer">{t('project_source', lang)}</a>}
+        {demo && <a class="btn" href={demo} target="_blank" rel="noopener noreferrer">{t('project_demo', lang)}</a>}
+      </p>
+    </header>
+
+    <div class="wrap body">
+      <article class="prose"><Content /></article>
+      {Readme && (
+        <section class="readme">
+          <h2>{t('project_readme_heading', lang)}</h2>
+          {lang === 'vi' && <p class="hand">{t('project_readme_vi_note', lang)}</p>}
+          <article class="prose"><Readme /></article>
+        </section>
+      )}
+    </div>
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  header {
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 6vw, 5rem);
+    padding-inline: max(var(--gutter), calc((100vw - 1280px) / 2));
+    background: var(--sky);
+  }
+  .back { font-weight: 700; border-bottom: 2px solid var(--red); }
+  .back::before { content: '← '; }
+  h1 { max-width: 18ch; margin-top: 1.5rem; font-weight: 900; }
+  .summary { max-width: 44rem; margin-top: 1.25rem; font-size: 1.25rem; font-weight: 500; line-height: 1.55; }
+  dl { max-width: 44rem; margin-top: 2rem; }
+  dl > div { display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px dotted var(--ink); }
+  dt { flex: none; font-weight: 700; font-size: 0.9375rem; }
+  dd { line-height: 2.2; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .body { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .readme { margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--ink); }
+  .readme h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+</style>
