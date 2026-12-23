@@ -232,7 +232,7 @@ export const STRINGS = {
     // Contact section
     contact_eyebrow:    'Liên hệ',
     contact_title:      'Hãy nói chuyện.',
-    contact_open_badge: 'Hiện đang mở cơ hội việc làm',
+    contact_open_badge: 'Đang mở đón cơ hội nghề nghiệp',
     contact_email_label: 'Liên hệ trực tiếp',
     contact_download_cv: 'Tải CV',
 
