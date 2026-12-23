@@ -13,8 +13,8 @@
   left: 0;
   z-index: 9999;
   padding: 0.75rem 1.5rem;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--text);
+  color: var(--bg);
   font-family: var(--font-body);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -25,7 +25,7 @@
 
 .skip-link:focus {
   top: 0;
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--cobalt);
   outline-offset: -3px;
 }
 
@@ -44,6 +44,7 @@
 
 /* ─── REDUCED MOTION ─────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   html {
     scroll-behavior: auto;
   }

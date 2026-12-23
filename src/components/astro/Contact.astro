@@ -1,9 +1,8 @@
 ---
-/** Contact.astro — nặng, the heavy tone: one big dot, and the email address is in it. */
+/** Contact.astro — the address, as large as it fits, on cobalt. */
 import { existsSync } from 'node:fs';
 import { getEntry } from 'astro:content';
 import { t, type Lang } from '../../lib/i18n-helpers';
-import ToneSection from './ToneSection.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,56 +12,52 @@ const [user, domain] = email.split('@');
 const hasCv = existsSync(`${process.cwd()}/public${cvFile}`);
 ---
 
-<ToneSection tone="nang" lang={lang}>
-  <div class="contact">
-    <a class="dot" href={`mailto:${email}`}>
-      <span>{t('contact_email_label', lang)}</span>
-      <strong>{user}<wbr />@{domain}</strong>
-    </a>
-    <div class="side">
-      <p>{t('contact_open_badge', lang)}</p>
+<section id="contact" class="section cobalt" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">{t('nav_contact', lang)}</h2>
+    <a class="display email" href={`mailto:${email}`}>{user}<wbr />@{domain}</a>
+    <div class="actions">
+      <button type="button" class="btn" data-copy={email} data-done={t('contact_copied', lang)} aria-live="polite" hidden>{t('contact_copy', lang)}</button>
       <a class="btn" href={socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
       <a class="btn" href={socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
       {hasCv && <a class="btn" href={cvFile} download>{t('contact_download_cv', lang)}</a>}
     </div>
+    <p>{t('contact_open_badge', lang)}.</p>
   </div>
-</ToneSection>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const label = button.textContent;
+  let timer: number | undefined;
+  // clipboard needs a secure context; without it the button stays hidden
+  button.hidden = !navigator.clipboard;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+    } catch {
+      return; // refused: the address is on screen to select by hand
+    }
+    button.textContent = button.dataset.done!;
+    clearTimeout(timer);
+    timer = window.setTimeout(() => (button.textContent = label), 2000);
+  });
+</script>
 
 <style>
-  .contact { display: flex; align-items: center; gap: clamp(2rem, 7vw, 7rem); }
-  .dot {
-    flex: none;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: 0.5rem;
-    width: min(100%, 44rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--red);
-    color: var(--ink-deep);
-    text-align: center;
-    transition: background-color var(--duration-base);
+  .email {
+    display: inline-block;
+    max-width: 100%;
+    margin-block: clamp(2rem, 5vw, 4rem);
+    font-size: clamp(1.375rem, 6.4vw, 6rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 3px no-repeat;
+    border-bottom: 1px solid var(--line-strong);
+    transition: background-size var(--duration-slow) var(--ease-soft);
   }
-  .dot:hover { background: var(--pink); }
-  .dot span { font-weight: 700; }
-  .dot strong {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(1.5rem, 6.3vw, 3.6rem);
-    line-height: 1.05;
-    max-width: 94%;
-  }
-  .side { display: flex; flex-wrap: wrap; gap: 0.8rem; max-width: 22rem; }
-  .side p { flex-basis: 100%; font-size: 1.375rem; font-weight: 500; line-height: 1.4; margin-bottom: 0.5rem; }
-  @media (max-width: 860px) {
-    .contact { flex-direction: column; align-items: flex-start; }
-    .dot { align-self: center; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .dot { animation: drop linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
-      @keyframes drop { from { translate: 0 -55%; } to { translate: 0 0; } }
-    }
-  }
+  .email:hover { background-size: 100% 3px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .btn[hidden] { display: none; }
+  p { margin-top: 1.5rem; }
 </style>

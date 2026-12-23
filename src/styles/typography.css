@@ -1,85 +1,40 @@
 /*
- * typography.css — three families, all at home in Vietnamese. Self-hosted.
- *   Phudu          display, drawn from Vietnamese hand-painted signs (caps only)
- *   Be Vietnam Pro text and UI
- *   Playwrite VN   the handwriting taught in Vietnamese primary schools; notes only
- * JetBrains Mono is kept for code.
+ * typography.css — one family, two widths. Self-hosted, full Vietnamese set.
+ *   Mona Sans, wide (112%)    headings and figures
+ *   Mona Sans, normal width   text and UI
+ * JetBrains Mono is for code only.
  */
-@import '@fontsource-variable/phudu/wght.css';
-@import '@fontsource/be-vietnam-pro/400.css';
-@import '@fontsource/be-vietnam-pro/400-italic.css';
-@import '@fontsource/be-vietnam-pro/500.css';
-@import '@fontsource/be-vietnam-pro/700.css';
-@import '@fontsource-variable/playwrite-vn/wght.css';
+@import '@fontsource-variable/mona-sans/wdth.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 
-/* Phudu leaves + # - / and dashes hairline-thin at every weight; borrow heavier ones */
-@font-face {
-  font-family: 'Sign Marks';
-  font-weight: 300 900;
-  font-display: swap;
-  src: url('@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2') format('woff2');
-  unicode-range: U+23, U+2B, U+2D, U+2F, U+2013, U+2014;
-}
-
 :root {
-  --font-display: 'Sign Marks', 'Phudu Variable', 'Be Vietnam Pro', Impact, sans-serif;
-  --font-body:    'Be Vietnam Pro', system-ui, sans-serif;
-  --font-hand:    'Playwrite VN Variable', 'Be Vietnam Pro', cursive;
-  --font-mono:    'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-body:    'Mona Sans Variable', system-ui, sans-serif;
+  --font-display: var(--font-body);
   --font-serif:   var(--font-body);
+  --font-mono:    'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
 body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 1.12;
+h1, h2, h3, h4, h5, h6, .display {
+  font-stretch: 112%;
+  font-weight: 560;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-/* Vietnamese capitals stack two marks; keep the lines apart */
-:lang(vi) :is(h1, h2, h3, h4) {
-  line-height: 1.25;
-}
+/* Vietnamese letters stack two marks; keep the lines apart */
+:lang(vi) :is(h1, h2, h3, h4, .display) { line-height: 1.2; }
 
-h1 { font-size: clamp(2.5rem, 7vw, 5.5rem); }
-h2 { font-size: clamp(2.75rem, 8vw, 7rem); }
-h3 { font-size: 1.5rem; }
-h4 { font-size: 1.125rem; }
-
-.hand {
-  font-family: var(--font-hand);
-  font-weight: 400;
-  font-size: 1.0625rem;
-  line-height: 2;
-}
-
-/*
- * Two-ink lettering: the real text is set in red, and the same word without its
- * tone marks is laid over it in the text colour, so only the marks stay red.
- */
-.two-ink {
-  position: relative;
-  display: inline-block;
-  white-space: nowrap;
-  font-family: var(--font-display);
-  font-kerning: none;
-  color: var(--mark, var(--red));
-}
-.two-ink::after {
-  content: attr(data-base);
-  content: attr(data-base) / '';
-  position: absolute;
-  inset: 0;
-  color: var(--fg, var(--ink));
-  -webkit-text-stroke: 0.012em var(--fg, var(--ink));
-}
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); }
+h3 { font-size: 1.5rem; letter-spacing: -0.015em; }
+h4 { font-size: 1.125rem; letter-spacing: -0.01em; }
 
 code, kbd, samp, pre {
   font-family: var(--font-mono);

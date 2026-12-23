@@ -1,5 +1,8 @@
 ---
-/** Nav.astro — top strip of every page: name, profiles, language switch. */
+/**
+ * Nav.astro — fixed bar on every page: name, sections, language switch.
+ * Below 900px the sections move into a full-screen menu (native popover).
+ */
 import { t, mirrorUrl, type Lang } from '../../lib/i18n-helpers';
 
 interface Props {
@@ -8,37 +11,112 @@ interface Props {
   path?: string;
 }
 const { lang = 'en', path = Astro.url.pathname } = Astro.props;
-const languages: { code: Lang; label: string }[] = [
-  { code: 'en', label: 'English' },
-  { code: 'vi', label: 'Tiếng Việt' },
+const home = lang === 'vi' ? '/vi/' : '/';
+const sections = (['about', 'experience', 'skills', 'research', 'projects', 'contact'] as const)
+  .map((id) => ({ href: `${home}#${id}`, id, label: t(`nav_${id}`, lang) }));
+const languages: { code: Lang; label: string; name: string }[] = [
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'vi', label: 'VI', name: 'Tiếng Việt' },
 ];
 ---
 
-<header class="top">
-  <a class="top__name" href={lang === 'vi' ? '/vi/' : '/'} aria-label={t('nav_home_label', lang)}>Hoàng Đức Long</a>
-  <nav aria-label={lang === 'vi' ? 'Ngôn ngữ' : 'Language'}>
-    {languages.map(({ code, label }) => (
-      <a href={mirrorUrl(path, code)} lang={code} hreflang={code} aria-current={code === lang ? 'page' : undefined}>{label}</a>
+<header class="nav" data-nav>
+  <a class="nav__name" href={home} aria-label={t('nav_home_label', lang)}>Hoàng Đức Long</a>
+
+  <nav class="nav__sections" aria-label={t('nav_sections_label', lang)}>
+    {sections.map(({ href, id, label }) => <a href={href} data-section-link={id}>{label}</a>)}
+  </nav>
+
+  <nav class="nav__lang" aria-label={lang === 'vi' ? 'Ngôn ngữ' : 'Language'}>
+    {languages.map(({ code, label, name }) => (
+      <a href={mirrorUrl(path, code)} lang={code} hreflang={code} aria-label={name} aria-current={code === lang ? 'page' : undefined}>{label}</a>
     ))}
   </nav>
+
+  <button type="button" class="nav__toggle" popovertarget="menu">{t('nav_menu', lang)}</button>
 </header>
 
+<div id="menu" class="menu" popover>
+  <button type="button" class="nav__toggle menu__close" popovertarget="menu" popovertargetaction="hide">{t('nav_close', lang)}</button>
+  <nav aria-label={t('nav_sections_label', lang)}>
+    {sections.map(({ href, label }) => <a class="display" href={href}>{label}</a>)}
+  </nav>
+</div>
+
+<script>
+  const menu = document.getElementById('menu')!;
+  menu.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) menu.hidePopover();
+  });
+
+  // Mark the section under the upper third of the screen.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
+  const spy = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      links.find((link) => link.dataset.sectionLink === target.id)?.toggleAttribute('data-on', isIntersecting);
+    }
+  }, { rootMargin: '-33% 0px -66% 0px' });
+  for (const { dataset } of links) {
+    const section = document.getElementById(dataset.sectionLink!);
+    if (section) spy.observe(section);
+  }
+</script>
+
 <style>
-  .top {
-    position: relative;
-    z-index: 2;
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    height: 64px;
+    gap: 1.5rem;
+    height: var(--nav-h);
     padding-inline: var(--gutter);
+    background: var(--bg);
     font-size: 0.9375rem;
     font-weight: 500;
+    view-transition-name: nav;
   }
-  .top__name { font-weight: 700; white-space: nowrap; }
-  nav { display: flex; gap: 1.1rem; white-space: nowrap; }
-  a { padding-block: 0.5rem; border-bottom: 2px solid transparent; }
-  a:hover { border-color: currentColor; }
-  a[aria-current='page'] { border-color: var(--red); }
+  .nav__name { margin-right: auto; font-weight: 650; white-space: nowrap; }
+  .nav a, .nav__toggle { padding-block: 0.6rem; }
+
+  .nav__sections { display: flex; gap: clamp(1rem, 2.2vw, 2rem); }
+  .nav__sections a, .nav__lang a { color: var(--muted); transition: color var(--duration-fast); }
+  .nav a:hover, .nav__sections a[data-on], .nav__lang a[aria-current] { color: var(--text); }
+  .nav__sections a { position: relative; }
+  .nav__sections a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.25rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--cobalt);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-soft);
+  }
+  .nav__sections a[data-on]::after { transform: scaleX(1); }
+
+  .nav__lang { display: flex; gap: 0.9rem; padding-left: 1rem; }
+  .nav__lang a { padding-inline: 0.2rem; }
+  .nav__toggle { display: none; color: var(--text); font-weight: 600; }
+
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    padding: calc(var(--nav-h) + 2rem) var(--gutter) 2rem;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .menu a { display: block; padding-block: 0.7rem; border-bottom: 1px solid var(--line); font-size: 2.25rem; }
+  .menu__close { position: absolute; top: calc((var(--nav-h) - 2.8rem) / 2); right: var(--gutter); min-height: 2.8rem; }
+
+  @media (max-width: 900px) {
+    .nav__sections { display: none; }
+    .nav__toggle { display: block; }
+    .nav__lang { padding-left: 0; }
+  }
 </style>

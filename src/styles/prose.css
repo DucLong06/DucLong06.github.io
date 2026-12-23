@@ -1,24 +1,27 @@
 /* prose.css — rendered markdown: project write-ups and the vssh docs */
-.prose { max-width: 46rem; }
+/* --muted is too dim for long reading, so body copy sits close to --text */
+.prose { max-width: 46rem; color: color-mix(in srgb, var(--text) 75%, var(--muted)); }
 .prose > :first-child { margin-top: 0; }
-.prose h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 900; margin-bottom: 1.5rem; }
+.prose :is(h1, h2, h3, h4, strong, th) { color: var(--text); }
+.prose h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); margin-bottom: 1.5rem; }
 .prose h2 { font-size: clamp(1.6rem, 3vw, 2.125rem); margin: 3rem 0 0.9rem; }
 .prose h3 { font-size: 1.3125rem; margin: 2rem 0 0.6rem; }
 .prose p, .prose ul, .prose ol { margin-block: 1rem; }
-.prose ul { padding-left: 1.4rem; list-style: square; }
+.prose ul { padding-left: 1.4rem; list-style: disc; }
 .prose ol { padding-left: 1.6rem; list-style: decimal; }
 .prose li { margin-block: 0.4rem; }
-.prose li::marker { color: var(--red); font-weight: 700; }
-.prose a { font-weight: 500; color: var(--violet); text-decoration: underline; text-underline-offset: 3px; }
-.prose a:hover { color: var(--ink); text-decoration-color: var(--red); }
-.prose code { padding: 0.1em 0.35em; border-radius: var(--r-sm); background: var(--bg-subtle); overflow-wrap: anywhere; }
+.prose li::marker { color: var(--muted); }
+.prose a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.prose a:hover { color: var(--text); }
+.prose code { padding: 0.1em 0.35em; border-radius: var(--r-sm); background: var(--bg-raised); overflow-wrap: anywhere; }
 /* !important beats the inline colours Shiki writes on the block */
-.prose pre { margin-block: 1.5rem; padding: 1.2rem 1.4rem; overflow-x: auto; border-radius: var(--r-md); background: var(--ink-deep) !important; color: var(--paper); font-size: 0.9375rem; line-height: 1.6; }
+.prose pre { margin-block: 1.5rem; padding: 1.2rem 1.4rem; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-raised) !important; font-size: 0.9375rem; line-height: 1.6; }
 .prose pre code { padding: 0; background: none; overflow-wrap: normal; }
+.prose td code { overflow-wrap: normal; } /* let a wide table scroll, not split commands */
 .prose table { display: block; margin-block: 1.5rem; overflow-x: auto; border-collapse: collapse; font-size: 0.9688rem; }
-.prose th, .prose td { padding: 0.6rem 0.9rem 0.6rem 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-.prose th { border-bottom: 2px solid var(--ink); }
-.prose img { height: auto; margin-block: 1.75rem; border: 2px solid var(--ink); border-radius: var(--r-md); }
-.prose blockquote { margin-block: 1.5rem; padding: 0.8rem 1.2rem; background: var(--pink); }
+.prose th, .prose td { padding: 0.6rem 0.9rem 0.6rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose th { border-bottom-color: var(--line-strong); }
+.prose img { height: auto; margin-block: 1.75rem; border: 1px solid var(--line); border-radius: var(--r-md); }
+.prose blockquote { margin-block: 1.5rem; padding: 1rem 1.25rem; border-radius: var(--r-md); background: var(--bg-raised); }
 .prose blockquote p { margin: 0; }
-.prose hr { margin-block: 3rem; border: 0; border-top: 2px solid var(--ink); }
+.prose hr { margin-block: 3rem; border: 0; border-top: 1px solid var(--line); }

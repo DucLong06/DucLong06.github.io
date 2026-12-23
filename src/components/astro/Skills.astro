@@ -1,9 +1,10 @@
 ---
-/** Skills.astro — sắc, the sharp tone: words weighted by level, indented into a rising slash. */
-import { getEntry, type CollectionEntry } from 'astro:content';
-import type { Lang } from '../../lib/i18n-helpers';
-import ToneSection from './ToneSection.astro';
-import ToneMark from './ToneMark.astro';
+/**
+ * Skills.astro — level reads as brightness and weight. A tool used in a job or a
+ * project is a button that lists where; without JavaScript it is just the list.
+ */
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { t, type Lang } from '../../lib/i18n-helpers';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,49 +13,127 @@ const VI: Record<string, string> = { Languages: 'Ngôn ngữ', Security: 'Bảo 
 type Group = CollectionEntry<'skills'>['data']['groups'][number];
 type Skill = Group['items'][number];
 const byLevel = (items: Skill[]) => [...items].sort((a, b) => b.level - a.level);
+
+// Where each tool shows up, matched against the stacks of jobs and projects.
+const norm = (name: string) => name.toLowerCase().replace(/[^\p{L}\p{N}+#]/gu, '');
+const ALIASES: Record<string, string[]> = {
+  'c#net': ['c#'], llmrag: ['llm'], react: ['react', 'reactjs'], gkegcp: ['gke', 'gcp'], gitlabci: ['gitlabcicd'],
+};
+const root = lang === 'vi' ? '/vi' : '';
+const jobs = (await getCollection('experience'))
+  .sort((a: CollectionEntry<'experience'>, b: CollectionEntry<'experience'>) => a.data.order - b.data.order)
+  .map(({ data }: CollectionEntry<'experience'>) => ({ label: data.company, href: undefined, stack: data.stack.map(norm) }));
+const projects = (await getCollection('projects')).map((e: CollectionEntry<'projects'>) => ({
+  label: e.data.title,
+  href: `${root}/projects/${e.id.replace(/\.(md|mdx)$/, '')}/`,
+  stack: e.data.stack.map(norm),
+}));
+const places: { label: string; href?: string; stack: string[] }[] = [...jobs, ...projects];
+const usedIn = (name: string) => {
+  const keys = ALIASES[norm(name)] ?? [norm(name)];
+  return places.filter((place) => place.stack.some((tool) => keys.includes(tool)));
+};
 ---
 
-<ToneSection tone="sac" lang={lang}>
-  <ToneMark slot="mark" tone="sac" class="skills-mark" />
-  <div class="slash">
-    {groups.map((group: Group, row: number) => (
-      <section class="row" style={`--up:${groups.length - 1 - row}`}>
-        <h3>{lang === 'vi' ? VI[group.category] ?? group.category : group.category}</h3>
-        <ul role="list">
-          {byLevel(group.items).map((item) => (
-            <li class={`l${item.level}`}>{item.name}<span class="sr-only"> ({item.level}/5)</span></li>
-          ))}
-        </ul>
-      </section>
-    ))}
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="wrap" data-skills>
+    <h2 id="skills-title">{t('nav_skills', lang)}</h2>
+    <p class="hint" data-js hidden>{t('skills_hint', lang)}</p>
+    <div class="layout">
+      <div class="rows">
+        {groups.map((group: Group) => (
+          <div class="row">
+            <h3>{lang === 'vi' ? VI[group.category] ?? group.category : group.category}</h3>
+            <ul role="list" class="display">
+              {byLevel(group.items).map((item) => {
+                const used = usedIn(item.name);
+                return (
+                  <li class={`l${item.level}`}>
+                    {used.length ? <button type="button" data-skill>{item.name}</button> : item.name}<span class="sr-only"> ({item.level}/5)</span>
+                    {used.length > 0 && (
+                      <div hidden>
+                        <p class="panel__name display">{item.name}</p>
+                        <p class="panel__label">{t('skills_used_in', lang)}</p>
+                        <ul role="list">
+                          {used.map(({ label, href }) => <li>{href ? <a class="link" href={href}>{label}</a> : label}</li>)}
+                        </ul>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="panel" aria-live="polite" data-js hidden></div>
+    </div>
   </div>
-</ToneSection>
+</section>
 
-<style is:global>
-  .skills-mark {
-    position: absolute;
-    bottom: 14%;
-    left: -8vw;
-    width: 74vw;
-    max-width: none;
-    color: var(--pink);
-    opacity: 0.55;
+<script>
+  const root = document.querySelector<HTMLElement>('[data-skills]')!;
+  const panel = root.querySelector<HTMLElement>('.panel')!;
+  root.querySelectorAll<HTMLElement>('[data-js]').forEach((el) => (el.hidden = false));
+  root.setAttribute('data-live', '');
+
+  const layout = panel.parentElement!;
+  const wide = matchMedia('(min-width: 1101px)');
+
+  let active: HTMLButtonElement | undefined;
+  let timer: number | undefined;
+  // Wide screens: the panel is a column. Narrow ones: it opens under the picked row.
+  const place = () => (wide.matches ? layout : active?.closest('.row') ?? layout).append(panel);
+  const pick = (button: HTMLButtonElement) => {
+    clearTimeout(timer);
+    if (button === active) return;
+    active?.setAttribute('aria-pressed', 'false');
+    active = button;
+    button.setAttribute('aria-pressed', 'true');
+    const source = button.parentElement!.querySelector('div')!;
+    panel.replaceChildren(...[...source.children].map((child) => child.cloneNode(true)));
+    place();
+  };
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-skill]')];
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => pick(button));
+    // short delay, so crossing other words on the way to the panel keeps the selection
+    button.addEventListener('pointerenter', () => {
+      if (wide.matches) timer = window.setTimeout(pick, 120, button);
+    });
+    button.addEventListener('pointerleave', () => clearTimeout(timer));
   }
-</style>
+  wide.addEventListener('change', place);
+  if (wide.matches) pick(buttons[0]);
+</script>
 
 <style>
-  .row {
-    margin-left: calc(var(--up) * 6%);
-    padding-block: 1rem 1.4rem;
-    border-top: 2px solid var(--fg);
+  .hint { margin-top: 1rem; color: var(--muted); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--col-gap); margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.75rem var(--col-gap); align-items: baseline; padding-block: 1.6rem; border-top: 1px solid var(--line); }
+  h3 { font-size: 1rem; font-stretch: 100%; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+  .row ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35em 0.9em; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.2; }
+  .l5 { color: var(--text); font-weight: 650; }
+  .l4 { color: color-mix(in srgb, var(--text) 72%, var(--bg)); font-weight: 500; }
+  .l3, .l2, .l1 { color: color-mix(in srgb, var(--muted) 78%, var(--bg)); font-weight: 400; }
+  button { font: inherit; letter-spacing: inherit; color: inherit; }
+  [data-live] button { text-decoration: underline 1px var(--line-strong); text-underline-offset: 0.25em; }
+  [data-live] button:hover { text-decoration-color: currentColor; }
+  button[aria-pressed='true'] { color: var(--accent); }
+
+  .panel { position: sticky; top: calc(var(--nav-h) + 1.5rem); align-self: start; font-size: 1rem; }
+  .panel :global(.panel__name) { font-size: 1.5rem; }
+  .panel :global(.panel__label) { margin-block: 0.5rem 0.25rem; color: var(--muted); }
+  .panel :global(li) { padding-block: 0.45rem; border-top: 1px solid var(--line); line-height: 1.4; }
+
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .panel { position: static; grid-column: 1 / -1; padding: 1rem 1.25rem; border-radius: var(--r-md); background: var(--bg-raised); }
+    .panel:empty { display: none; }
+    .row .panel :global(ul) { display: block; font-size: 1rem; }
   }
-  h3 { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 700; margin-bottom: 0.5rem; }
-  ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem clamp(1rem, 2.4vw, 2.25rem); }
-  li { font-family: var(--font-display); line-height: 1.15; }
-  .l5 { font-size: clamp(2rem, 4.6vw, 4rem); font-weight: 900; }
-  .l4 { font-size: clamp(1.4rem, 2.7vw, 2.3rem); font-weight: 600; }
-  .l3 { font-size: clamp(1.15rem, 1.9vw, 1.6rem); font-weight: 400; }
   @media (max-width: 700px) {
-    .row { margin-left: calc(var(--up) * 0.6rem); }
+    .row { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

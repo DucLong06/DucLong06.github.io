@@ -1,8 +1,5 @@
 ---
-/**
- * ProjectsGrid.astro — ngã, the broken tone: project labels riding a tilde.
- * Each card is a nhãn vở, the name label pupils stick on their notebooks.
- */
+/** ProjectsGrid.astro — screenshots for what can be shown, plain rows for the rest. */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { FEATURED_ORDER } from '../../lib/featured-projects-order';
 import { getAllRepoMeta } from '../../lib/github-repo-meta';
@@ -10,126 +7,112 @@ import { getGitHubStats } from '../../lib/github-stats';
 import { PROJECT_REPOS } from '../../../scripts/project-repos.config.mjs';
 import { OPEN_SOURCE } from '../../data/cv-extras';
 import { t, type Lang } from '../../lib/i18n-helpers';
-import ToneSection from './ToneSection.astro';
-import ToneMark from './ToneMark.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const [all, repoMeta, github] = await Promise.all([getCollection('projects'), getAllRepoMeta(PROJECT_REPOS), getGitHubStats()]);
+const root = lang === 'vi' ? '/vi' : '';
 const projects = FEATURED_ORDER.flatMap((slug) => {
   const entry = all.find((e: CollectionEntry<'projects'>) => e.id.replace(/\.(md|mdx)$/, '') === slug);
-  return entry ? [{ slug, ...entry.data, stars: repoMeta[slug]?.stars ?? entry.data.stars ?? 0 }] : [];
+  return entry
+    ? [{ ...entry.data, href: `${root}/projects/${slug}/`, stars: repoMeta[slug]?.stars ?? entry.data.stars ?? 0 }]
+    : [];
 });
-const root = lang === 'vi' ? '/vi' : '';
+
+const tiles = [
+  ...projects
+    .filter((p) => p.screenshot)
+    .map((p) => ({ href: p.href, external: false, image: p.screenshot!, title: p.title, summary: p.summary[lang], stack: p.stack.join(', ') })),
+  ...OPEN_SOURCE.filter((item) => item.screenshot).map((item) => ({
+    href: item.href!, external: true, image: item.screenshot!, title: item.title[lang], summary: item.body[lang], stack: '',
+  })),
+];
+const more = projects.filter((p) => !p.screenshot).map((p) => ({
+  href: p.href,
+  external: false,
+  title: p.title,
+  summary: p.summary[lang],
+  meta: `${p.publishedAt.getFullYear()}${p.stars > 0 ? `, ${p.stars} ${t('projects_stars', lang)}` : ''}`,
+}));
+const oss = OPEN_SOURCE.filter((item) => !item.screenshot)
+  .map((item) => ({ href: item.href!, external: true, title: item.title[lang], summary: item.body[lang], meta: '' }));
+const lists = [
+  { heading: t('projects_more', lang), rows: more, isOss: false },
+  { heading: t('projects_oss', lang), rows: oss, isOss: true },
+];
+const newTab = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
-<ToneSection tone="nga" lang={lang}>
-  <ToneMark slot="mark" tone="nga" class="tilde" />
-  <ul role="list" class="wave">
-    {projects.map((project) => (
-      <li>
-        <a class="label" href={`${root}/projects/${project.slug}/`}>
-          <h3>{project.title}</h3>
-          <p>{project.summary[lang]}</p>
-          <dl>
-            <div><dt>{t('projects_stack', lang)}</dt><dd class="hand">{project.stack.slice(0, 3).join(', ')}</dd></div>
-            <div><dt>{t('projects_year', lang)}</dt><dd class="hand">{project.publishedAt.getFullYear()}{project.stars > 0 && `, ${project.stars} ★`}</dd></div>
-          </dl>
-        </a>
-      </li>
-    ))}
-  </ul>
-
-  <section class="oss">
-    <div>
-      <h3>{t('projects_oss', lang)}</h3>
-      <p>{t('projects_oss_note', lang)}</p>
-      <p><a href="https://github.com/DucLong06" target="_blank" rel="noopener noreferrer">github.com/DucLong06</a>: {github.totalRepos} {t('projects_repos', lang)}, {github.totalStars} {t('projects_stars', lang)}</p>
-    </div>
-    <ul role="list">
-      {OPEN_SOURCE.map((item) => (
-        <li><a href={item.href} target="_blank" rel="noopener noreferrer"><strong>{item.title[lang]}</strong><span>{item.body[lang]}</span></a></li>
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="wrap">
+    <h2 id="projects-title">{t('nav_projects', lang)}</h2>
+    <ul role="list" class="grid">
+      {tiles.map((tile) => (
+        <li class="reveal">
+          <a class="tile" href={tile.href} {...(tile.external ? newTab : {})}>
+            <span class="frame"><img src={tile.image} alt="" width="1440" height="900" loading="lazy" decoding="async" /></span>
+            <h3>{tile.title}</h3>
+            <p>{tile.summary}</p>
+            {tile.stack && <p class="stack">{tile.stack}</p>}
+          </a>
+        </li>
       ))}
     </ul>
-  </section>
-</ToneSection>
 
-<style is:global>
-  .tilde {
-    position: absolute;
-    top: 21rem;
-    left: -4vw;
-    width: 108vw;
-    max-width: none;
-    color: var(--sky);
-  }
-</style>
+    {lists.map(({ heading, rows, isOss }) => (
+      <div class="list">
+        <h3>{heading}</h3>
+        {isOss && (
+          <p class="note">
+            {t('projects_oss_note', lang)}{' '}
+            <a class="link" href="https://github.com/DucLong06" {...newTab}>github.com/DucLong06</a>: {github.totalRepos} {t('projects_repos', lang)}, {github.totalStars} {t('projects_stars', lang)}
+          </p>
+        )}
+        <ul role="list">
+          {rows.map((row) => (
+            <li>
+              <a class="row" href={row.href} {...(row.external ? newTab : {})}>
+                <h4>{row.title}</h4>
+                <p>{row.summary}</p>
+                <span>{row.meta}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
 
 <style>
-  .wave { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; }
-  .wave li { display: grid; }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 4.5rem) var(--col-gap); margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .grid li:nth-child(4n + 1), .grid li:nth-child(4n) { grid-column: span 7; }
+  .grid li:nth-child(4n + 2), .grid li:nth-child(4n + 3) { grid-column: span 5; }
+  .tile { display: block; }
+  .frame { display: block; height: clamp(14rem, 25vw, 23rem); overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transform-origin: top left; transition: transform var(--duration-slow) var(--ease-soft); }
+  .tile:hover img { transform: scale(1.02); }
+  .tile h3 { margin-top: 1.25rem; }
+  .tile:hover h3 { text-decoration: underline 1px; text-underline-offset: 0.2em; }
+  .tile p { max-width: 60ch; margin-top: 0.5rem; color: var(--muted); }
+  .tile .stack { font-size: 0.9375rem; }
 
-  .label {
-    --notch: 16px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 1.6rem 1.5rem 1.4rem;
-    background: var(--ink);
-    transition: transform var(--duration-slow) var(--ease-spring);
-  }
-  /* scooped corners, as on a printed notebook label; the sheet inside is concentric */
-  .label, .label::before {
-    --at: calc(-1 * var(--inset, 0px));
-    --far: calc(100% + var(--inset, 0px));
-    --hole: transparent calc(100% - 0.5px), #000;
-    -webkit-mask: var(--corners);
-    mask: var(--corners);
-    --corners:
-      radial-gradient(circle var(--notch) at var(--at) var(--at), var(--hole)) 0 0 / 51% 51% no-repeat,
-      radial-gradient(circle var(--notch) at var(--far) var(--at), var(--hole)) 100% 0 / 51% 51% no-repeat,
-      radial-gradient(circle var(--notch) at var(--at) var(--far), var(--hole)) 0 100% / 51% 51% no-repeat,
-      radial-gradient(circle var(--notch) at var(--far) var(--far), var(--hole)) 100% 100% / 51% 51% no-repeat;
-  }
-  .label::before {
-    --inset: 5px;
-    --notch: 22px;
-    content: '';
-    position: absolute;
-    inset: var(--inset);
-    background: var(--sheet);
-  }
-  .label > * { position: relative; }
-  .label:hover { transform: translateY(-6px) rotate(-1.2deg); }
-  .label:hover h3 { color: var(--violet); }
-  .label h3 { font-size: 1.5rem; line-height: 1.12; }
-  .label p { margin-top: 0.7rem; font-size: 0.9688rem; line-height: 1.55; color: var(--ink-soft); }
+  .list { margin-top: clamp(4rem, 8vw, 7rem); }
+  .list ul { margin-top: 1.5rem; border-top: 1px solid var(--line-strong); }
+  .note { max-width: 65ch; margin-top: 0.75rem; color: var(--muted); }
+  .note a { color: var(--text); }
+  .row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); gap: 0.5rem var(--col-gap); align-items: baseline; padding-block: 1.6rem; border-bottom: 1px solid var(--line); }
+  h4 { font-size: 1.75rem; line-height: 1.2; overflow-wrap: anywhere; transition: translate var(--duration-base) var(--ease-soft), color var(--duration-fast); }
+  .row:hover h4 { translate: 8px 0; color: var(--accent); }
+  .row p { max-width: 60ch; color: var(--muted); }
+  .row span { text-align: right; font-size: 0.9375rem; color: var(--muted); }
 
-  .label dl { margin-top: auto; padding-top: 1rem; }
-  .label dl > div { display: flex; align-items: baseline; gap: 0.6rem; border-bottom: 1px dotted var(--ink); }
-  .label dt { font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
-  .label dd { font-size: 0.875rem; line-height: 2.1; color: var(--violet); }
-
-  .oss {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 2rem clamp(2rem, 6vw, 6rem);
-    margin-top: clamp(5rem, 11vw, 10rem);
-  }
-  .oss h3 { font-size: clamp(2rem, 4vw, 3.25rem); }
-  .oss p { margin-top: 0.6rem; }
-  .oss p a { font-weight: 700; border-bottom: 2px solid var(--red); }
-  .oss li a { display: grid; gap: 0.2rem; padding-block: 1.1rem; border-top: 2px solid var(--ink); background: var(--paper); }
-  .oss li a:hover strong { color: var(--violet); }
-  .oss strong { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
-
-  @media (min-width: 1180px) {
-    .wave { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 3.5rem; padding-bottom: 5rem; }
-    .wave li:nth-child(4n + 1) { translate: 0 3.25rem; }
-    .wave li:nth-child(4n + 3) { translate: 0 2.5rem; }
-    .wave li:nth-child(4n) { translate: 0 5rem; }
-  }
   @media (max-width: 800px) {
-    .oss { grid-template-columns: minmax(0, 1fr); }
+    .grid li:nth-child(n) { grid-column: 1 / -1; }
+    .frame { height: auto; aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 900px) {
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .row span { text-align: left; }
   }
 </style>

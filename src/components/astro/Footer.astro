@@ -7,26 +7,16 @@ const { lang = 'en' } = Astro.props;
 ---
 
 <footer>
-  <p>&copy; {new Date().getFullYear()} Hoàng Đức Long. {t('page_footer', lang)}</p>
-  <p>
-    {t('footer_built_with', lang)} <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
-    {t('footer_deployed_on', lang)} <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.
-  </p>
+  <div class="wrap">
+    <p>&copy; {new Date().getFullYear()} Hoàng Đức Long</p>
+    <p>
+      {t('footer_built_with', lang)} <a class="link" href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
+      {t('footer_deployed_on', lang)} <a class="link" href="https://pages.github.com" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+    </p>
+  </div>
 </footer>
 
 <style>
-  footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    padding: 1.5rem var(--gutter);
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 0.9375rem;
-  }
-  a { text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 640px) {
-    footer { padding-bottom: calc(64px + 1.5rem + env(safe-area-inset-bottom)); }
-  }
+  footer { padding-block: 1.75rem; border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 0.9375rem; }
+  .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
 </style>

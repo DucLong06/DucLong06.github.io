@@ -1,12 +1,12 @@
 /**
  * featured-projects-order.ts
- * Explicit slug ordering for the bento grid — deterministic, not date-sorted.
- * First entry (face-detection-ml-system) spans 2 cols as the hero card.
+ * Explicit project order, not date-sorted. The home page shows the entries with
+ * a screenshot as tiles, in this order, and the rest as a list.
  */
 export const FEATURED_ORDER = [
-  'face-detection-ml-system',
   'techleague',
   'booking-duongcam-art',
+  'face-detection-ml-system',
   'legal-prompts',
   'alqac-2023',
   'text2sql-vietnamese',

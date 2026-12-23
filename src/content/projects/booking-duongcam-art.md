@@ -4,6 +4,7 @@ summary:
   en: "Live production ticket booking platform for a theatre company, with 9Pay payment integration and real revenue."
   vi: "Nền tảng đặt vé trực tuyến cho đoàn nghệ thuật, tích hợp thanh toán 9Pay, đang hoạt động thực tế với doanh thu thật."
 cover: /covers/booking-duongcam-art.webp
+screenshot: /shots/booking-duongcam-art.webp
 demo: "https://booking.duongcam.art"
 private: true
 stack:

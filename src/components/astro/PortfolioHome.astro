@@ -1,17 +1,15 @@
 ---
 /**
  * PortfolioHome.astro — shared home body for EN (/) and VI (/vi/).
- * One name, six tones, six sections. See src/data/tones.ts for the idea.
- * Everything is static HTML; one small script adds the hero, the voice and the
- * current-section mark in the bar.
+ * Static HTML; three small scripts add the hero traffic, the nav marker and
+ * the two copy/lookup interactions.
  */
 import Nav from './Nav.astro';
 import Hero from './Hero.astro';
-import ToneBar from './ToneBar.astro';
 import About from './About.astro';
 import Experience from './Experience.astro';
 import Skills from './Skills.astro';
-import Papers from './Papers.astro';
+import Research from './Research.astro';
 import ProjectsGrid from './ProjectsGrid.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
@@ -24,33 +22,11 @@ const { lang } = Astro.props;
 <Nav lang={lang} />
 <main id="main-content" tabindex="-1">
   <Hero lang={lang} />
-  <ToneBar lang={lang} home />
   <About lang={lang} />
   <Experience lang={lang} />
   <Skills lang={lang} />
-  <Papers lang={lang} />
+  <Research lang={lang} />
   <ProjectsGrid lang={lang} />
   <Contact lang={lang} />
 </main>
 <Footer lang={lang} />
-
-<script>
-  import '../../scripts/tones-home';
-</script>
-
-<style is:global>
-  /* Giant marks travel the way their tone does */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .xp-mark, .skills-mark, .hook, .tilde { animation: linear both; animation-timeline: view(); }
-      .xp-mark { animation-name: mark-fall; }
-      .skills-mark { animation-name: mark-rise; }
-      .hook { animation-name: mark-nod; transform-origin: 40% 100%; }
-      .tilde { animation-name: mark-sway; }
-      @keyframes mark-fall { from { translate: -14vw -9vw; } to { translate: 10vw 7vw; } }
-      @keyframes mark-rise { from { translate: -10vw 8vw; } to { translate: 14vw -9vw; } }
-      @keyframes mark-nod { from { rotate: -14deg; } to { rotate: 12deg; } }
-      @keyframes mark-sway { from { translate: -7vw 0; } 50% { translate: 0 4vw; } to { translate: 7vw 0; } }
-    }
-  }
-</style>

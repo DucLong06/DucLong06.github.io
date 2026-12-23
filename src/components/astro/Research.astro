@@ -1,0 +1,60 @@
+---
+/** Research.astro — the first-author paper, then awards, education and certificates. */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { AWARDS, CERTIFICATES, EDUCATION } from '../../data/cv-extras';
+import { t, type Lang } from '../../lib/i18n-helpers';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const papers = (await getCollection('papers')).filter((p: CollectionEntry<'papers'>) => p.data.pdf);
+---
+
+<section id="research" class="section light" aria-labelledby="research-title">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="research-title">{t('nav_research', lang)}</h2>
+      <div>
+        {papers.map(({ data }: CollectionEntry<'papers'>) => (
+          <article class="paper reveal">
+            <p class="muted">{t('research_paper_label', lang)}</p>
+            <h3 lang="en">{data.title}</h3>
+            <p class="muted">{data.authors.join(', ')}. {data.venue}</p>
+            <a class="btn btn--primary" href={data.pdf} target="_blank" rel="noopener noreferrer">{t('research_read', lang)}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>{t('research_awards', lang)}</h3>
+        <dl class="awards">{AWARDS.map((a) => <div><dt>{a.title[lang]}</dt><dd>{a.body[lang]}</dd></div>)}</dl>
+      </div>
+      <div>
+        <h3>{t('research_education', lang)}</h3>
+        <dl>{EDUCATION.map((e) => <div><dt>{e.title[lang]}</dt><dd>{e.body[lang]}</dd></div>)}</dl>
+        <h3 class="certs">{t('research_certs', lang)}</h3>
+        <ul role="list">{CERTIFICATES.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .muted { max-width: 60ch; color: var(--muted); }
+  .paper h3 { margin: 0.75rem 0 1.25rem; font-size: clamp(2rem, 4.4vw, 4rem); }
+  .paper + .paper { margin-top: 3rem; }
+  .paper .btn { margin-top: 2rem; }
+
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem var(--col-gap); margin-top: clamp(4rem, 8vw, 7rem); }
+  .cols h3 { padding-bottom: 0.9rem; border-bottom: 1px solid var(--line-strong); }
+  dl > div, li { padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 600; font-size: 1.125rem; line-height: 1.4; }
+  dd { margin-top: 0.2rem; color: var(--muted); }
+  .awards > div:first-child dt { font-stretch: 112%; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.25; letter-spacing: -0.02em; }
+  .certs { margin-top: 3rem; }
+
+  @media (max-width: 800px) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

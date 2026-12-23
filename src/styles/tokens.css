@@ -1,70 +1,87 @@
 /*
- * tokens.css — "Six tones" design system.
- * Single source of truth for CSS custom properties; Tailwind reads these.
- * The palette is a Vietnamese pupil's desk: purple ink, the teacher's red pen,
- * the blue rules of a practice notebook, pink blotting paper. Light only.
+ * tokens.css — single source of truth for design values; Tailwind reads these.
+ * Graphite neutrals and one cobalt accent. Dark by default; `.light` flips the
+ * role colours for one section, `.cobalt` for the contact block. Components use
+ * the role names only, never raw colours.
  */
 
 :root {
-  --paper:     #F6F7FC;
-  --sheet:     #FFFFFF;
-  --rule:      #D5DFF7;   /* fine notebook rules */
-  --rule-bold: #B4C6F0;
-  --sky:       #BCD2FF;
-  --pink:      #FFC4D8;
-  --red:       #FF4030;   /* marks and grounds; too light for small text on paper */
-  --violet:    #4A1FB8;
-  --ink:       #24105C;
-  --ink-deep:  #1B0A45;   /* text on red and pink */
-  --ink-soft:  #574A85;   /* secondary text on paper, 7:1 */
+  --cobalt: #3D5CFF;
+  --stop:   #FF7A66;   /* a blocked request in the hero diagram, nothing else */
 
-  /* Role names used by Tailwind and shared components */
-  --bg-base:        var(--paper);
-  --bg-elevated:    var(--sheet);
-  --bg-subtle:      #E8EDFB;
-  --text-primary:   var(--ink);
-  --text-secondary: var(--ink-soft);
-  --text-tertiary:  #6E639A;
-  --text-soft:      var(--ink);
-  --border:         var(--rule-bold);
-  --border-strong:  var(--ink);
-  --accent:         var(--violet);
-  --accent-hover:   var(--ink);
-  --success:        var(--violet);
-  --warning:        var(--red);
+  --bg:          #0F1012;
+  --bg-raised:   #17181B;
+  --line:        #282A2F;
+  --line-strong: #43464E;
+  --text:        #F3F3F0;
+  --muted:       #A6A9B0;
+  --accent:      #9DB0FF;   /* cobalt, lightened until it reads as text: 9:1 */
 
-  /* Names still read by the retired canvas and 3D components */
-  --cyan:          var(--violet);
-  --cyan-soft:     var(--sky);
-  --cyan-hover:    var(--ink);
-  --yellow:        var(--red);
-  --yellow-soft:   var(--pink);
-  --yellow-ink:    var(--ink-deep);
-  --green:         var(--violet);
-  --aurora-1:      var(--violet);
-  --aurora-2:      var(--red);
-  --aurora-3:      var(--violet);
-  --aurora-4:      var(--red);
-  --aurora-gradient: var(--violet);
+  /* Names still read by Tailwind and by the dormant canvas and 3D components */
+  --bg-base:        var(--bg);
+  --bg-elevated:    var(--bg-raised);
+  --bg-subtle:      var(--bg-raised);
+  --text-primary:   var(--text);
+  --text-secondary: var(--muted);
+  --text-tertiary:  var(--muted);
+  --text-soft:      var(--text);
+  --border:         var(--line);
+  --border-strong:  var(--line-strong);
+  --accent-hover:   var(--text);
+  --success:        var(--accent);
+  --warning:        var(--stop);
+  --cyan:           var(--accent);
+  --cyan-soft:      var(--line);
+  --cyan-hover:     var(--text);
+  --yellow:         var(--stop);
+  --yellow-soft:    var(--line);
+  --yellow-ink:     var(--bg);
+  --green:          var(--accent);
+  --aurora-1:       var(--cobalt);
+  --aurora-2:       var(--accent);
+  --aurora-3:       var(--cobalt);
+  --aurora-4:       var(--accent);
+  --aurora-gradient: var(--cobalt);
 
-  --r-sm:   3px;
-  --r-md:   6px;
-  --r-lg:   10px;
-  --r-xl:   14px;
+  --r-sm:   4px;
+  --r-md:   8px;
+  --r-lg:   12px;
+  --r-xl:   16px;
   --r-pill: 999px;
 
   --shadow-sm:     none;
   --shadow-md:     none;
   --shadow-aurora: none;
 
-  --ease-soft:   cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.3, 1.7, 0.5, 1);
+  --ease-soft:     cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 150ms;
   --duration-base: 250ms;
-  --duration-slow: 400ms;
+  --duration-slow: 500ms;
 
-  /* Layout */
-  --gutter: clamp(1.25rem, 5vw, 5rem);
-  --edge:   clamp(48px, 10vw, 160px);   /* height of a section's contour edge */
-  --bar:    76px;                       /* tone bar */
+  --gutter:  clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(4.5rem, 9vw, 8rem);   /* vertical padding of a home section */
+  --col-gap: clamp(1.5rem, 3vw, 3rem);
+  --nav-h:   64px;
 }
+
+.light {
+  --bg:          #ECEDEF;
+  --bg-raised:   #FFFFFF;
+  --line:        #CDCFD5;
+  --line-strong: #8A8E98;
+  --text:        #121316;
+  --muted:       #4B4E57;
+  --accent:      #2B45DE;
+}
+
+.cobalt {
+  --bg:          var(--cobalt);
+  --bg-raised:   #2F4BEB;
+  --line:        rgb(255 255 255 / 0.32);
+  --line-strong: rgb(255 255 255 / 0.65);
+  --text:        #FFFFFF;
+  --muted:       #FFFFFF;
+  --accent:      #FFFFFF;
+}
+
+.light, .cobalt { background: var(--bg); color: var(--text); }

@@ -1,37 +1,58 @@
 ---
-/** About.astro — ngang, the level tone: Long's own text, set level and plain. */
+/** About.astro — facts in the left column; the one-line pitch and the bio beside them. */
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
-import type { Lang } from '../../lib/i18n-helpers';
-import ToneSection from './ToneSection.astro';
+import { EDUCATION } from '../../data/cv-extras';
+import { t, type Lang } from '../../lib/i18n-helpers';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const profile = (await getEntry('profile', 'main'))!.data;
 const bio = (await getCollection('about')).find((e: CollectionEntry<'about'>) => e.id.startsWith(`bio.${lang}`))!;
 const { Content } = await render(bio);
+const facts = [
+  ['about_based', [profile.location]],
+  ['about_now', ['FPT Telecom, CSOC']],
+  ['about_studied', EDUCATION.map((e) => e.title[lang])],
+  ['about_status', [t('contact_open_badge', lang)]],
+] as const;
 ---
 
-<ToneSection tone="ngang" lang={lang}>
-  <p class="lead">{profile.tagline[lang]}</p>
-  <div class="bio"><Content /></div>
-</ToneSection>
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="about-title">{t('nav_about', lang)}</h2>
+      <dl>
+        {facts.map(([key, values]) => <div><dt>{t(key, lang)}</dt>{values.map((value) => <dd>{value}</dd>)}</div>)}
+      </dl>
+    </div>
+    <div class="reveal">
+      <p class="display lead">{profile.tagline[lang]}</p>
+      <div class="bio"><Content /></div>
+    </div>
+  </div>
+</section>
 
 <style>
-  .lead {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.75rem, 4.2vw, 3.5rem);
-    line-height: 1.2;
-    max-width: 24ch;
-    text-wrap: balance;
+  dl { max-width: 26rem; margin-top: 2.5rem; }
+  dl > div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--line);
+    font-size: 1rem;
   }
-  :lang(vi) .lead { line-height: 1.32; }
+  dt { color: var(--muted); }
+  dd { grid-column: 2; }
+  dd + dd { margin-top: -0.6rem; }
+
+  .lead { max-width: 23ch; font-size: clamp(1.75rem, 3.4vw, 3rem); }
   .bio {
     margin-top: clamp(2rem, 4vw, 3.5rem);
-    padding-top: 2rem;
-    border-top: clamp(8px, 1.1vw, 16px) solid var(--red);
-    columns: 2 24rem;
-    column-gap: clamp(2rem, 6vw, 6rem);
+    columns: 2 20rem;
+    column-gap: var(--col-gap);
+    color: var(--muted);
   }
-  .bio :global(p) { break-inside: avoid; margin-bottom: 1.1rem; }
+  .bio :global(p) { max-width: 65ch; margin-bottom: 1.1rem; break-inside: avoid; }
+  .bio :global(strong) { font-weight: 600; color: var(--text); }
 </style>

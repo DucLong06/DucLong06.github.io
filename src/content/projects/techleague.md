@@ -4,6 +4,7 @@ summary:
   en: "Full-stack platform running competitive tech tournaments — team management, live match scoring, and a public standings site at techleague.net."
   vi: "Nền tảng full-stack tổ chức giải đấu công nghệ — quản lý đội, chấm điểm trận đấu trực tiếp và trang xếp hạng công khai tại techleague.net."
 cover: /covers/techleague.webp
+screenshot: /shots/techleague.webp
 demo: "https://techleague.net"
 stack:
   - TypeScript

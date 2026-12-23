@@ -4,6 +4,7 @@ summary:
   en: "Production-grade YOLOv11 face detection deployed on GKE with full MLOps observability — CI/CD, auto-scaling, and Prometheus/Grafana monitoring."
   vi: "Pipeline MLOps triển khai YOLOv11 phát hiện khuôn mặt trên GKE với CI/CD, tự động scale và monitoring đầy đủ."
 cover: /covers/face-detection-ml-system.webp
+screenshot: /shots/face-detection-ml-system.webp
 repo: "https://github.com/DucLong06/face-detection-ml-system"
 repoSlug: "DucLong06/face-detection-ml-system"
 stack:
