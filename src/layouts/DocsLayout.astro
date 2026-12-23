@@ -62,6 +62,13 @@ const desc =
       <slot />
     </main>
   </div>
+
+  <script>
+    // The sidebar is a scrolling row on small screens: bring the open page into view.
+    const row = document.querySelector<HTMLElement>('aside nav')!;
+    const open = row.querySelector<HTMLElement>('[aria-current]');
+    if (open) row.scrollLeft = open.offsetLeft - (row.clientWidth - open.offsetWidth) / 2;
+  </script>
 </BaseLayout>
 
 <style>
@@ -73,17 +80,20 @@ const desc =
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    height: 64px;
+    height: var(--nav-h);
     padding-inline: var(--gutter);
-    background: var(--ink);
-    color: var(--paper);
-    --focus: var(--pink);
+    background: rgb(15 16 18 / 0.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+    font-weight: 500;
   }
-  .brand { font-family: var(--font-display); font-weight: 900; font-size: 1.75rem; line-height: 1; }
-  .brand span { color: var(--red); }
-  .bar nav { display: flex; gap: 1.4rem; font-weight: 500; font-size: 0.9375rem; white-space: nowrap; }
-  .bar nav a { border-bottom: 2px solid transparent; }
-  .bar nav a:hover { border-color: var(--red); }
+  .brand { font-weight: 650; white-space: nowrap; }
+  .bar a { padding-block: 0.6rem; }
+  .bar nav { display: flex; gap: clamp(1rem, 2.2vw, 2rem); white-space: nowrap; }
+  .bar nav a { color: var(--muted); transition: color var(--duration-fast); }
+  .bar nav a:hover { color: var(--text); }
 
   .frame {
     display: grid;
@@ -95,25 +105,26 @@ const desc =
   }
   aside {
     position: sticky;
-    top: 64px;
+    top: var(--nav-h);
     align-self: start;
-    max-height: calc(100vh - 64px);
+    max-height: calc(100vh - var(--nav-h));
     overflow-y: auto;
     padding-block: 2.75rem;
   }
-  aside a { display: block; padding: 0.6rem 0.9rem; border-top: 1px solid var(--border); font-weight: 500; }
-  aside a:hover { background: var(--bg-subtle); }
-  aside a[aria-current] { background: var(--sky); font-weight: 700; box-shadow: inset 6px 0 0 var(--red); padding-left: 1.3rem; }
-  aside p { margin-top: 1.5rem; font-size: 0.875rem; color: var(--ink-soft); }
+  /* position: the script reads offsetLeft against this row */
+  aside nav { position: relative; }
+  aside a { display: block; padding: 0.55rem 0.75rem; border-radius: var(--r-md); color: var(--muted); transition: color var(--duration-fast); }
+  aside a:hover { color: var(--text); }
+  aside a[aria-current] { background: var(--bg-raised); color: var(--text); font-weight: 550; }
+  aside p { margin-top: 1.5rem; padding-inline: 0.75rem; font-size: 0.875rem; color: var(--muted); }
 
   main { padding-block: 2.75rem 6rem; }
 
   @media (max-width: 860px) {
     .frame { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    aside { position: static; max-height: none; padding-block: 1rem 0; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
-    aside nav { display: flex; overflow-x: auto; }
-    aside a { white-space: nowrap; border-top: 0; border-bottom: 2px solid var(--border); }
-    aside a[aria-current] { box-shadow: inset 0 -5px 0 var(--red); padding-left: 0.9rem; }
+    aside { position: static; max-height: none; padding-block: 0; margin-inline: calc(-1 * var(--gutter)); border-bottom: 1px solid var(--line); }
+    aside nav { display: flex; gap: 0.25rem; overflow-x: auto; padding: 0.6rem var(--gutter); }
+    aside a { flex: none; white-space: nowrap; }
     aside p { display: none; }
     main { padding-block: 2rem 4rem; }
   }

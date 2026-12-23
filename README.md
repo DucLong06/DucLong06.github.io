@@ -1,17 +1,18 @@
 # Hoàng Đức Long — Portfolio
 
-Personal portfolio for Hoàng Đức Long (full-stack AI engineer). Built with **Astro 5**. The design is called **Six tones**: "Long" is a real word in all six Vietnamese tones, the page has six sections, and each section takes one. Draw a line across the name in the hero and the page tells you which tone you drew. Fully static, EN/VI i18n, auto-deploys to GitHub Pages on every push to `master`. Design rules: `docs/design-guidelines.md`.
+Personal portfolio for Hoàng Đức Long (full-stack AI engineer). Built with **Astro 5**. Dark graphite with one cobalt accent, Mona Sans, and a hero diagram of an AI gateway with a guardrail. Fully static, EN/VI i18n, auto-deploys to GitHub Pages on every push to `master`. Design rules: `docs/design-guidelines.md`.
 
 ## Stack
 
 | Layer | Technology |
 |---|---|
 | Framework | Astro 5 (static output) |
-| Home page | Static HTML + one framework-free script (`src/scripts/tones-home.ts`, `tone-voice.ts`); tone data in `src/data/tones.ts` |
+| Home page | Static HTML; hero traffic from `src/scripts/gateway-packets.ts` over `src/lib/gateway-flow.ts` |
 | Dormant | Guardrail Story canvas, Metamorphosis canvas, Vue/R3F 3D islands (not on any page) |
-| Styling | Tailwind CSS v3 over CSS tokens (`src/styles/tokens.css`), light only |
-| Animation | CSS scroll-driven animations + SVG |
-| Fonts | Phudu, Be Vietnam Pro, Playwrite VN, JetBrains Mono via @fontsource (self-hosted) |
+| Styling | Tailwind CSS v3 over CSS tokens (`src/styles/tokens.css`), dark with light and cobalt sections |
+| Animation | CSS entry and scroll reveal, one canvas in the hero |
+| Fonts | Mona Sans, JetBrains Mono (code) via @fontsource (self-hosted) |
+| Checks | `npm run typecheck`, `npm run build` |
 | OG image | `scripts/og-image.svg` rendered by resvg at build time |
 | i18n | Astro native i18n (EN default, `/vi/` prefix) |
 | Deployment | GitHub Actions → GitHub Pages native |
@@ -91,7 +92,7 @@ DucLong06.github.io/
 
 - [ ] Smoke test: `/`, `/vi/`, `/projects/*`, `/cv.pdf`, `/sitemap-index.xml`, `/robots.txt`
 - [ ] 404 page renders for unknown routes
-- [ ] Story plays on `/` and `/vi/`; prev / pause / next work; readable at 390px
+- [ ] `/` and `/vi/` read well at 390px; hero diagram draws
 - [ ] Lang toggle preserves current path
 - [ ] OG preview valid (LinkedIn Post Inspector)
 - [ ] Lighthouse ≥ 95 on live URL
