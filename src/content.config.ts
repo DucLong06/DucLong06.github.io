@@ -38,6 +38,8 @@ const experience = defineCollection({
     highlights: z.array(z.object({
       title: z.object({ en: z.string(), vi: z.string() }),
       body: z.object({ en: z.string(), vi: z.string() }),
+      // One figure pulled from the body, set large next to it.
+      metric: z.object({ value: z.object({ en: z.string(), vi: z.string() }), label: z.object({ en: z.string(), vi: z.string() }) }).optional(),
     })),
   }),
 });
@@ -48,6 +50,7 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.object({ en: z.string(), vi: z.string() }),
     cover: z.string(),
+    screenshot: z.string().optional(), // real 16:10 capture in public/shots
     repo: z.string().url().optional(),
     demo: z.string().url().optional(),
     stack: z.array(z.string()),

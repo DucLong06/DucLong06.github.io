@@ -1,9 +1,7 @@
 ---
-/** Experience.astro — huyền, the falling tone: each earlier job steps down and to the right. */
+/** Experience.astro — one row per job: who and when stays in view while the work scrolls by. */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { t, type Lang } from '../../lib/i18n-helpers';
-import ToneSection from './ToneSection.astro';
-import ToneMark from './ToneMark.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -16,96 +14,80 @@ const jobs = await Promise.all(
 const year = (date: string) => date.slice(0, 4);
 ---
 
-<ToneSection tone="huyen" lang={lang}>
-  <ToneMark slot="mark" tone="huyen" class="xp-mark" />
-  <ol role="list" class="jobs">
-    {jobs.map((job, step) => (
-      <li class="job" style={`--step:${step}`}>
-        <p class="job__years">
-          <span>{year(job.period.start)}</span>
-          <span class="job__to">{job.period.end ? year(job.period.end) : t('experience_now', lang)}</span>
-        </p>
-        <div>
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="wrap">
+    <h2 id="experience-title">{t('nav_experience', lang)}</h2>
+    {jobs.map((job, index) => (
+      <article class:list={['split', 'job', { 'job--current': index === 0 }]}>
+        <header>
           <h3>{job.company}</h3>
           <p class="job__role">{job.role[lang]}{job.unit && `, ${job.unit[lang]}`}</p>
-          <dl class:list={{ 'is-long': job.highlights.length > 2 }}>
+          <p class="job__years">{year(job.period.start)} – {job.period.end ? year(job.period.end) : t('experience_now', lang)}</p>
+        </header>
+        {/* reveal sits here, not on the row: the row holds the sticky header */}
+        <div class="reveal">
+          <ul role="list">
             {job.highlights.map((item: Job['data']['highlights'][number]) => (
-              <div>
-                <dt>{item.title[lang]}</dt>
-                <dd>{item.body[lang]}</dd>
-              </div>
+              <li>
+                <div>
+                  <h4>{item.title[lang]}</h4>
+                  <p>{item.body[lang]}</p>
+                </div>
+                {item.metric && (
+                  <p class="metric">
+                    <span class="display">{item.metric.value[lang]}</span>
+                    <span>{item.metric.label[lang]}</span>
+                  </p>
+                )}
+              </li>
             ))}
-          </dl>
+          </ul>
           <p class="job__stack">{job.stack.join(', ')}</p>
           <details>
-            <summary>{t('experience_more', lang)}</summary>
+            <summary class="link">{t('experience_more', lang)}</summary>
             <div class="notes" lang="en"><job.Notes /></div>
           </details>
         </div>
-      </li>
+      </article>
     ))}
-  </ol>
-</ToneSection>
-
-<style is:global>
-  .xp-mark {
-    position: absolute;
-    top: 24rem;
-    left: -16vw;
-    width: 132vw;
-    max-width: none;
-    color: var(--violet);
-  }
-</style>
+  </div>
+</section>
 
 <style>
-  .job {
-    display: grid;
-    grid-template-columns: clamp(7rem, 13vw, 12rem) minmax(0, 1fr);
-    gap: 1rem clamp(1.5rem, 4vw, 4rem);
-    margin-left: calc(var(--step) * 11%);
-    padding-top: 1.75rem;
-    border-top: 2px solid var(--fg);
-  }
-  .job + .job { margin-top: clamp(3rem, 7vw, 6rem); }
-
-  .job__years {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
-    line-height: 0.95;
-  }
-  .job__years span { display: block; }
-  .job__to { color: var(--pink); text-transform: uppercase; }
-
-  h3 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
-  .job__role { margin-top: 0.3rem; font-weight: 500; color: var(--soft); }
-
-  dl { display: grid; gap: 1.75rem clamp(1.5rem, 3vw, 3rem); margin-top: 2rem; }
-  dt { font-weight: 700; font-size: 1.125rem; }
-  dd { margin-top: 0.3rem; max-width: 62ch; color: var(--soft); }
-  @media (min-width: 900px) {
-    dl { grid-template-columns: 1fr 1fr; }
-    /* the current main job leads at full width; the last item closes the grid */
-    .is-long > div:first-child { grid-column: 1 / -1; }
-    .is-long > div:first-child dt { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; }
-    .is-long > div:first-child dd { font-size: 1.1875rem; max-width: 58ch; color: var(--fg); }
+  h2 { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .job { padding-block: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid var(--line-strong); }
+  .job:last-child { padding-bottom: 0; }
+  h3 { font-size: clamp(1.75rem, 2.6vw, 2.5rem); }
+  .job__role { margin-top: 0.6rem; color: var(--muted); }
+  .job__years { margin-top: 0.3rem; }
+  @media (min-width: 901px) {
+    header { position: sticky; top: calc(var(--nav-h) + 1.5rem); align-self: start; }
   }
 
-  .job__stack { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--soft); }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 1rem var(--col-gap); padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
+  li:first-child { padding-top: 0; }
+  h4 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+  li p:not(.metric) { max-width: 60ch; margin-top: 0.5rem; color: var(--muted); }
+  .job--current li:first-child h4 { font-size: 1.75rem; }
+  .job--current li:first-child p { font-size: 1.125rem; color: var(--text); }
 
+  .metric { text-align: right; font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
+  .metric span { display: block; }
+  .metric .display { margin-bottom: 0.4rem; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; color: var(--text); }
+
+  .job__stack { max-width: 65ch; margin-top: 1.5rem; font-size: 1rem; color: var(--muted); }
   details { margin-top: 1rem; }
-  summary { display: inline-block; cursor: pointer; font-weight: 700; font-size: 0.9375rem; padding-block: 0.4rem; border-bottom: 2px solid var(--red); list-style: none; }
+  summary { display: inline-block; cursor: pointer; padding-block: 0.4rem; font-weight: 550; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   summary::before { content: '+ '; }
   [open] > summary::before { content: '− '; }
-  .notes { margin-top: 1.25rem; max-width: 68ch; color: var(--soft); font-size: 1rem; }
-  .notes :global(h2) { font-size: 1.375rem; line-height: 1.2; color: var(--fg); margin: 1.75rem 0 0.5rem; }
-  .notes :global(ul) { padding-left: 1.2rem; margin-top: 0.5rem; list-style: square; }
+  .notes { max-width: 65ch; margin-top: 1.25rem; font-size: 1rem; color: var(--muted); }
+  .notes :global(h2) { margin: 1.75rem 0 0.5rem; font-size: 1.25rem; line-height: 1.25; color: var(--text); }
+  .notes :global(ul) { margin-top: 0.5rem; padding-left: 1.2rem; }
   .notes :global(a) { text-decoration: underline; }
 
-  @media (max-width: 700px) {
-    .job { grid-template-columns: minmax(0, 1fr); margin-left: calc(var(--step) * 1.25rem); }
-    .job__years span { display: inline-block; margin-right: 0.6rem; }
+  @media (max-width: 640px) {
+    li { grid-template-columns: minmax(0, 1fr); }
+    .metric { text-align: left; }
   }
 </style>

@@ -22,6 +22,7 @@ highlights:
     body:
       en: "Vietnamese OCR engine, winner of the Sao Khuê Award 2022 (VINASA). I led text segmentation and post-processing: 98% on digits, 96% on handwritten characters. Inference runs offline in C++ on CPU, for scanners and printers. PDF to DOCX keeps about 80% of the formatting."
       vi: "Engine OCR tiếng Việt, đạt Giải thưởng Sao Khuê 2022 (VINASA). Tôi phụ trách phân đoạn văn bản và hậu xử lý: 98% với chữ số, 96% với chữ viết tay. Suy luận chạy offline bằng C++ trên CPU, dùng cho máy quét và máy in. Chuyển PDF sang DOCX giữ khoảng 80% định dạng."
+    metric: { value: { en: "98%", vi: "98%" }, label: { en: "accuracy on digits", vi: "độ chính xác với chữ số" } }
   - title: { en: "API Marketplace", vi: "API Marketplace" }
     body:
       en: "A RapidAPI-style platform that packages AX-OCR as a consumable service with trial and billing, plus data pipelines for bidding statistics."
