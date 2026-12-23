@@ -1,0 +1,77 @@
+---
+/**
+ * ToneBar.astro — site navigation: one word in six tones, one per section.
+ * Sits under the hero, sticks to the top on scroll; fixed to the bottom on phones.
+ * The current section is marked by src/scripts/tones.ts.
+ */
+import { TONES } from '../../data/tones';
+import { t, type Lang } from '../../lib/i18n-helpers';
+import ToneWord from './ToneWord.astro';
+
+interface Props { lang: Lang; home?: boolean }
+const { lang, home = false } = Astro.props;
+const root = home ? '' : lang === 'vi' ? '/vi/' : '/';
+---
+
+<nav class="tonebar" aria-label={t('tone_nav_label', lang)}>
+  <ul role="list">
+    {TONES.map((tone) => (
+      <li>
+        <a href={`${root}#${tone.section}`} data-tone={tone.id} data-tone-link>
+          <span class="tonebar__word" aria-hidden="true"><ToneWord word={tone.word} /></span>
+          <span class="tonebar__label">{tone.label[lang]}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .tonebar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--bar);
+    background: var(--sheet);
+    border-block: 2px solid var(--ink);
+  }
+  ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: 100%; }
+  li + li { border-left: 2px solid var(--ink); }
+
+  a {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-content: center;
+    column-gap: 0.7rem;
+    height: 100%;
+    padding-inline: 0.25rem;
+  }
+  /* idle cells are plain sheets; the active one takes its section's colours */
+  a:not([aria-current='true'], :hover, .is-lit) { --fg: var(--ink); --mark: var(--red); }
+  a:hover, a.is-lit, a[aria-current='true'] { background: var(--ground); }
+  a[aria-current='true'] { box-shadow: inset 0 -6px 0 var(--mark); }
+  a:focus-visible { outline-offset: -5px; }
+
+  .tonebar__word { font-size: 2rem; line-height: 1.25; font-weight: 900; text-transform: uppercase; }
+  .tonebar__label { font-size: 0.875rem; font-weight: 500; color: var(--fg); }
+
+  @media (max-width: 1100px) {
+    a { flex-direction: column; align-items: center; justify-content: center; flex-wrap: nowrap; }
+    .tonebar__word { font-size: 1.6rem; line-height: 1.15; }
+    .tonebar__label { font-size: 0.8125rem; line-height: 1.3; }
+  }
+  @media (max-width: 640px) {
+    .tonebar {
+      position: fixed;
+      inset: auto 0 0;
+      height: calc(64px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      border-bottom: 0;
+    }
+    li + li { border-left-width: 1px; }
+    .tonebar__word { font-size: 1.3rem; }
+    .tonebar__label { font-size: 0.6875rem; letter-spacing: -0.01em; white-space: nowrap; }
+  }
+</style>

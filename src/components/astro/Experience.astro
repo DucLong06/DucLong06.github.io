@@ -1,100 +1,111 @@
 ---
-/**
- * Experience.astro — Vertical timeline of work experience.
- * Reads from 'experience' content collection, sorted by order asc.
- * Cards revealed via TimelineAnimated framer-motion island (client:visible).
- * render() called in frontmatter to avoid JSX scope issues with Content component.
- */
-import { getCollection, type CollectionEntry } from 'astro:content';
-import SectionTitle from './SectionTitle.astro';
-import TimelineCard from './TimelineCard.astro';
-import TimelineAnimated from '../react/TimelineAnimated';
+/** Experience.astro — huyền, the falling tone: each earlier job steps down and to the right. */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { t, type Lang } from '../../lib/i18n-helpers';
+import ToneSection from './ToneSection.astro';
+import ToneMark from './ToneMark.astro';
 
-interface Props {
-  lang?: Lang;
-}
-const { lang = 'en' } = Astro.props;
-
-const raw = (await getCollection('experience'))
-  .sort((a: CollectionEntry<'experience'>, b: CollectionEntry<'experience'>) => a.data.order - b.data.order);
-
-// Pre-render markdown in frontmatter — required because Content component
-// cannot be destructured inside JSX expressions in Astro templates.
-const items = await Promise.all(
-  raw.map(async (entry: CollectionEntry<'experience'>) => {
-    const { Content } = await entry.render();
-    return { entry, Content };
-  })
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+type Job = CollectionEntry<'experience'>;
+const jobs = await Promise.all(
+  (await getCollection('experience'))
+    .sort((a: Job, b: Job) => a.data.order - b.data.order)
+    .map(async (entry: Job) => ({ ...entry.data, Notes: (await render(entry)).Content })),
 );
+const year = (date: string) => date.slice(0, 4);
 ---
 
-<section class="experience section-gap" id="experience" aria-labelledby="experience-heading">
-  <div class="container">
-    <SectionTitle eyebrow={t('experience_eyebrow', lang)} title={t('experience_title', lang)} />
+<ToneSection tone="huyen" lang={lang}>
+  <ToneMark slot="mark" tone="huyen" class="xp-mark" />
+  <ol role="list" class="jobs">
+    {jobs.map((job, step) => (
+      <li class="job" style={`--step:${step}`}>
+        <p class="job__years">
+          <span>{year(job.period.start)}</span>
+          <span class="job__to">{job.period.end ? year(job.period.end) : t('experience_now', lang)}</span>
+        </p>
+        <div>
+          <h3>{job.company}</h3>
+          <p class="job__role">{job.role[lang]}{job.unit && `, ${job.unit[lang]}`}</p>
+          <dl class:list={{ 'is-long': job.highlights.length > 2 }}>
+            {job.highlights.map((item: Job['data']['highlights'][number]) => (
+              <div>
+                <dt>{item.title[lang]}</dt>
+                <dd>{item.body[lang]}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="job__stack">{job.stack.join(', ')}</p>
+          <details>
+            <summary>{t('experience_more', lang)}</summary>
+            <div class="notes" lang="en"><job.Notes /></div>
+          </details>
+        </div>
+      </li>
+    ))}
+  </ol>
+</ToneSection>
 
-    <div class="timeline">
-      {/* Vertical connector line */}
-      <div class="timeline__line" aria-hidden="true"></div>
-
-      <TimelineAnimated client:visible>
-        {items.map(({ entry, Content }) => (
-          <div class="timeline__entry">
-            <TimelineCard
-              company={entry.data.company}
-              role={(entry.data.role as Record<string, string>)[lang] ?? entry.data.role.en}
-              periodStart={entry.data.period.start}
-              periodEnd={entry.data.period.end}
-              stack={entry.data.stack}
-              lang={lang}
-            >
-              <Content />
-            </TimelineCard>
-          </div>
-        ))}
-      </TimelineAnimated>
-    </div>
-  </div>
-</section>
+<style is:global>
+  .xp-mark {
+    position: absolute;
+    top: 24rem;
+    left: -16vw;
+    width: 132vw;
+    max-width: none;
+    color: var(--violet);
+  }
+</style>
 
 <style>
-  .section-gap {
-    padding: 6rem 0;
+  .job {
+    display: grid;
+    grid-template-columns: clamp(7rem, 13vw, 12rem) minmax(0, 1fr);
+    gap: 1rem clamp(1.5rem, 4vw, 4rem);
+    margin-left: calc(var(--step) * 11%);
+    padding-top: 1.75rem;
+    border-top: 2px solid var(--fg);
+  }
+  .job + .job { margin-top: clamp(3rem, 7vw, 6rem); }
+
+  .job__years {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+    line-height: 0.95;
+  }
+  .job__years span { display: block; }
+  .job__to { color: var(--pink); text-transform: uppercase; }
+
+  h3 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
+  .job__role { margin-top: 0.3rem; font-weight: 500; color: var(--soft); }
+
+  dl { display: grid; gap: 1.75rem clamp(1.5rem, 3vw, 3rem); margin-top: 2rem; }
+  dt { font-weight: 700; font-size: 1.125rem; }
+  dd { margin-top: 0.3rem; max-width: 62ch; color: var(--soft); }
+  @media (min-width: 900px) {
+    dl { grid-template-columns: 1fr 1fr; }
+    /* the current main job leads at full width; the last item closes the grid */
+    .is-long > div:first-child { grid-column: 1 / -1; }
+    .is-long > div:first-child dt { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; }
+    .is-long > div:first-child dd { font-size: 1.1875rem; max-width: 58ch; color: var(--fg); }
   }
 
-  .container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
+  .job__stack { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--soft); }
 
-  /* Timeline wrapper — provides left border line */
-  .timeline {
-    position: relative;
-  }
+  details { margin-top: 1rem; }
+  summary { display: inline-block; cursor: pointer; font-weight: 700; font-size: 0.9375rem; padding-block: 0.4rem; border-bottom: 2px solid var(--red); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '+ '; }
+  [open] > summary::before { content: '− '; }
+  .notes { margin-top: 1.25rem; max-width: 68ch; color: var(--soft); font-size: 1rem; }
+  .notes :global(h2) { font-size: 1.375rem; line-height: 1.2; color: var(--fg); margin: 1.75rem 0 0.5rem; }
+  .notes :global(ul) { padding-left: 1.2rem; margin-top: 0.5rem; list-style: square; }
+  .notes :global(a) { text-decoration: underline; }
 
-  /* Continuous vertical line */
-  .timeline__line {
-    position: absolute;
-    left: 0.25rem;
-    top: 0.4rem;
-    bottom: 0;
-    width: 1px;
-    background: var(--border-strong);
-  }
-
-  /* Each entry spaced apart */
-  .timeline__entry {
-    margin-bottom: 2rem;
-  }
-
-  .timeline__entry:last-child {
-    margin-bottom: 0;
-  }
-
-  /* The animated wrapper div layout */
-  :global(.timeline-animated) {
-    display: flex;
-    flex-direction: column;
+  @media (max-width: 700px) {
+    .job { grid-template-columns: minmax(0, 1fr); margin-left: calc(var(--step) * 1.25rem); }
+    .job__years span { display: inline-block; margin-right: 0.6rem; }
   }
 </style>

@@ -1,0 +1,10 @@
+---
+/** ToneWord.astro — a word whose tone marks show in a second ink. See .two-ink. */
+interface Props { word: string; class?: string }
+const { word, class: className } = Astro.props;
+
+// Drop the five tone marks only; the hooks of Ơ/Ư and the hats of Â/Ê/Ô stay.
+const base = word.normalize('NFD').replace(/[\u0300\u0301\u0303\u0309\u0323]/g, '').normalize('NFC');
+---
+
+<span class:list={['two-ink', className]} data-base={base}>{word}</span>

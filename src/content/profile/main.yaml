@@ -7,6 +7,9 @@ name:                       # displayed name (hero + chrome)
 tagline:                    # one-line pitch under the name
   en: "Full-stack AI engineer shipping production ML at telecom scale."
   vi: "Kỹ sư AI full-stack, ship hệ thống ML production ở quy mô viễn thông."
+summary:                    # from the CV; hero + about
+  en: "I build, break and automate AI infrastructure, LLM security and distributed systems. Right now I run the AI gateway and LLM guardrail stack for FPT Telecom's Cyber Security Operations Center."
+  vi: "Tôi xây, phá và tự động hóa hạ tầng AI, bảo mật LLM và hệ thống phân tán. Hiện tôi vận hành AI gateway và lớp guardrail cho LLM tại Trung tâm Điều hành An ninh mạng của FPT Telecom."
 location: "Hà Nội, Việt Nam"
 email: "hoangduclongg@gmail.com"   # must be a valid email (mailto + contact card)
 socials:                    # must be full URLs (https://…)

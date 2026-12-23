@@ -1,18 +1,18 @@
 # Hoàng Đức Long — Portfolio
 
-Personal portfolio for Hoàng Đức Long (full-stack AI engineer). Built with **Astro 5**. The home page opens with the **Guardrail Story** — a framework-free canvas that tells the career in four scenes (name inspected as an API request → work history as `x · W = ŷ` → expertise as a neural network → repos as modules around a chip), followed by the classic sections (Experience, Skills, Projects, Papers, Contact) in the same flat dark language. Fully static, EN/VI i18n, auto-deploys to GitHub Pages on every push to `master`. Design rules: `docs/design-guidelines.md`.
+Personal portfolio for Hoàng Đức Long (full-stack AI engineer). Built with **Astro 5**. The design is called **Six tones**: "Long" is a real word in all six Vietnamese tones, the page has six sections, and each section takes one. Draw a line across the name in the hero and the page tells you which tone you drew. Fully static, EN/VI i18n, auto-deploys to GitHub Pages on every push to `master`. Design rules: `docs/design-guidelines.md`.
 
 ## Stack
 
 | Layer | Technology |
 |---|---|
 | Framework | Astro 5 (static output) |
-| Home story | Canvas 2D, framework-free (`src/scripts/guardrail-story/`), text in `src/data/guardrail-story.ts` |
-| UI islands | React 18 (LangToggle, TimelineAnimated, MagneticTilt); Vue/R3F 3D islands kept dormant |
-| Styling | Tailwind CSS v3 over CSS tokens (`src/styles/tokens.css`), dark only |
-| Animation | framer-motion (timeline reveal) |
-| Fonts | @fontsource/stix-two-text + @fontsource-variable/jetbrains-mono (self-hosted, no Google CDN) |
-| OG images | satori (edge-rendered at build time) |
+| Home page | Static HTML + one framework-free script (`src/scripts/tones-home.ts`, `tone-voice.ts`); tone data in `src/data/tones.ts` |
+| Dormant | Guardrail Story canvas, Metamorphosis canvas, Vue/R3F 3D islands (not on any page) |
+| Styling | Tailwind CSS v3 over CSS tokens (`src/styles/tokens.css`), light only |
+| Animation | CSS scroll-driven animations + SVG |
+| Fonts | Phudu, Be Vietnam Pro, Playwrite VN, JetBrains Mono via @fontsource (self-hosted) |
+| OG image | `scripts/og-image.svg` rendered by resvg at build time |
 | i18n | Astro native i18n (EN default, `/vi/` prefix) |
 | Deployment | GitHub Actions → GitHub Pages native |
 
@@ -42,7 +42,7 @@ All content lives in `src/content/` as Markdown/YAML with Zod-validated frontmat
 ```
 src/content/
 ├── profile/main.yaml       ← name, headline, social links
-├── experience/*.md         ← work history
+├── experience/*.md         ← work history (`highlights` = EN/VI list on the home page, body = long notes)
 ├── projects/*.md           ← project detail pages
 ├── papers/*.md             ← publications / research
 ├── skills/main.yaml        ← skill groups
@@ -51,9 +51,11 @@ src/content/
     └── bio.vi.md
 ```
 
+CV facts without a collection (awards, education, open source) are in `src/data/cv-extras.ts`.
+
 Edit any `.md` or `.yaml` file → `git push master` → GitHub Action builds and deploys in ~3–5 min → live at `https://duclong06.github.io`.
 
-To update CV: export Google Docs → PDF → replace `public/cv.pdf`.
+To update CV: export Google Docs → PDF → replace `public/cv.pdf`. The download button only appears when that file exists.
 
 ## Project Structure
 

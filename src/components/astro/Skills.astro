@@ -1,94 +1,60 @@
 ---
-/**
- * Skills.astro — Skills section with 6 groups in 2-col grid.
- * Data from skills/main.yaml via getEntry('skills', 'main').
- * Each group renders SkillBar pills (name + optional years).
- */
-import { getEntry } from 'astro:content';
-import SectionTitle from './SectionTitle.astro';
-import SkillBar from './SkillBar.astro';
-import { t, type Lang } from '../../lib/i18n-helpers';
+/** Skills.astro — sắc, the sharp tone: words weighted by level, indented into a rising slash. */
+import { getEntry, type CollectionEntry } from 'astro:content';
+import type { Lang } from '../../lib/i18n-helpers';
+import ToneSection from './ToneSection.astro';
+import ToneMark from './ToneMark.astro';
 
-interface Props {
-  lang?: Lang;
-}
-const { lang = 'en' } = Astro.props;
-
-const skillsData = await getEntry('skills', 'main');
-const groups = skillsData!.data.groups as Array<{
-  category: string;
-  items: Array<{ name: string; level: number; years?: number }>;
-}>;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { groups } = (await getEntry('skills', 'main'))!.data;
+const VI: Record<string, string> = { Languages: 'Ngôn ngữ', Security: 'Bảo mật', 'DevOps / Cloud': 'DevOps / Cloud' };
+type Group = CollectionEntry<'skills'>['data']['groups'][number];
+type Skill = Group['items'][number];
+const byLevel = (items: Skill[]) => [...items].sort((a, b) => b.level - a.level);
 ---
 
-<section class="skills section-gap" id="skills" aria-labelledby="skills-heading">
-  <div class="container">
-    <SectionTitle eyebrow={t('skills_eyebrow', lang)} title={t('skills_title', lang)} />
-
-    <div class="skills-grid">
-      {groups.map((group) => (
-        <div class="skill-group">
-          <h3 class="skill-group__title">{group.category}</h3>
-          <ul class="skill-group__list" role="list">
-            {group.items.map((item) => (
-              <li role="listitem">
-                <SkillBar name={item.name} level={item.level} years={item.years} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
+<ToneSection tone="sac" lang={lang}>
+  <ToneMark slot="mark" tone="sac" class="skills-mark" />
+  <div class="slash">
+    {groups.map((group: Group, row: number) => (
+      <section class="row" style={`--up:${groups.length - 1 - row}`}>
+        <h3>{lang === 'vi' ? VI[group.category] ?? group.category : group.category}</h3>
+        <ul role="list">
+          {byLevel(group.items).map((item) => (
+            <li class={`l${item.level}`}>{item.name}<span class="sr-only"> ({item.level}/5)</span></li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
-</section>
+</ToneSection>
+
+<style is:global>
+  .skills-mark {
+    position: absolute;
+    bottom: 14%;
+    left: -8vw;
+    width: 74vw;
+    max-width: none;
+    color: var(--pink);
+    opacity: 0.55;
+  }
+</style>
 
 <style>
-  .section-gap {
-    padding: 6rem 0;
+  .row {
+    margin-left: calc(var(--up) * 6%);
+    padding-block: 1rem 1.4rem;
+    border-top: 2px solid var(--fg);
   }
-
-  .container {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  /* 2-col grid at md+ */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  @media (min-width: 768px) {
-    .skills-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .skill-group {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    padding: 1.5rem;
-  }
-
-  .skill-group__title {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    margin: 0 0 1rem;
-  }
-
-  .skill-group__list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+  h3 { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 700; margin-bottom: 0.5rem; }
+  ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem clamp(1rem, 2.4vw, 2.25rem); }
+  li { font-family: var(--font-display); line-height: 1.15; }
+  .l5 { font-size: clamp(2rem, 4.6vw, 4rem); font-weight: 900; }
+  .l4 { font-size: clamp(1.4rem, 2.7vw, 2.3rem); font-weight: 600; }
+  .l3 { font-size: clamp(1.15rem, 1.9vw, 1.6rem); font-weight: 400; }
+  @media (max-width: 700px) {
+    .row { margin-left: calc(var(--up) * 0.6rem); }
   }
 </style>

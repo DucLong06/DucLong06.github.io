@@ -1,6 +1,6 @@
 /*
  * a11y.css — Accessibility helpers
- * Skip-to-content link + reinforced focus ring tokens.
+ * Skip-to-content link and visually hidden text.
  * Imported by BaseLayout.astro before all other styles resolve.
  */
 
@@ -13,9 +13,9 @@
   left: 0;
   z-index: 9999;
   padding: 0.75rem 1.5rem;
-  background: var(--yellow, #FFD24A);
-  color: var(--yellow-ink, #14120A);
-  font-family: var(--font-mono, monospace);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   font-weight: 600;
   text-decoration: none;
@@ -25,17 +25,8 @@
 
 .skip-link:focus {
   top: 0;
-  outline: 3px solid var(--text-primary, #F2F2F2);
+  outline: 3px solid var(--red);
   outline-offset: -3px;
-}
-
-/* ─── GLOBAL FOCUS RING ──────────────────────────────────────────────────────── */
-/* Reinforces global.css :focus-visible — kept in sync here as canonical source */
-
-:focus-visible {
-  outline: 2px solid var(--yellow, #FFD24A);
-  outline-offset: 2px;
-  border-radius: var(--r-sm, 4px);
 }
 
 /* ─── VISUALLY HIDDEN ────────────────────────────────────────────────────────── */
@@ -51,9 +42,13 @@
   border: 0;
 }
 
-/* ─── REDUCED-MOTION: disable smooth scroll ─────────────────────────────────── */
+/* ─── REDUCED MOTION ─────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
-  // Dark only — no theme toggle, no light palette.
+  // Light only. tokens.css is the source of truth.
   theme: {
     extend: {
       // ── Font families ────────────────────────────────────────────────────────
@@ -9,6 +9,7 @@ export default {
         display: 'var(--font-display)',
         serif:   'var(--font-serif)',
         body:    'var(--font-body)',
+        hand:    'var(--font-hand)',
         mono:    'var(--font-mono)',
       },
 
@@ -28,6 +29,11 @@ export default {
           DEFAULT: 'var(--border)',
           strong:  'var(--border-strong)',
         },
+        ink:    'var(--ink)',
+        violet: 'var(--violet)',
+        red:    'var(--red)',
+        pink:   'var(--pink)',
+        sky:    'var(--sky)',
         cyan:   'var(--cyan)',
         yellow: 'var(--yellow)',
         green:  'var(--green)',
