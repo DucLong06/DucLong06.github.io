@@ -7,7 +7,7 @@
 
 :root {
   --cobalt: #3D5CFF;
-  --stop:   #FF7A66;   /* a blocked request in the hero diagram, nothing else */
+  --stop:   #FF7A66;   /* threats and defects in the diagrams and scenes, nothing else */
 
   --bg:          #0F1012;
   --bg-raised:   #17181B;

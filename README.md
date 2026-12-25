@@ -8,9 +8,10 @@ Personal portfolio for Hoàng Đức Long (full-stack AI engineer). Built with *
 |---|---|
 | Framework | Astro 5 (static output) |
 | Home page | Static HTML; hero is a three.js stage in `src/scripts/hero-stage/` (loaded when idle by `hero-stage.ts`), with a flat fallback in `gateway-packets.ts`; both share `src/lib/gateway-flow.ts`. The operator's badge shows `public/avatar.webp` |
+| Story scenes | Seven pictures of the work with the same operator: `StoryScene.astro` (figure, caption, buttons), `src/scripts/story/engine.ts` (one WebGL context for all, runs only what is on screen), `src/scripts/story/scenes/`. The operator, lights and frame watch are shared with the hero in `src/scripts/stage/`. Fallback images: `public/story/` |
 | Dormant | Guardrail Story canvas, Metamorphosis canvas, Vue/R3F 3D islands (not on any page) |
 | Styling | Tailwind CSS v3 over CSS tokens (`src/styles/tokens.css`), dark with light and cobalt sections |
-| Animation | CSS entry and scroll reveal, one canvas in the hero (3D where WebGL runs) |
+| Animation | CSS entry and scroll reveal, three.js in the hero and the story scenes (images where 3D cannot run) |
 | Fonts | Mona Sans, JetBrains Mono (code) via @fontsource (self-hosted) |
 | Checks | `npm run typecheck`, `npm run build` |
 | OG image | `scripts/og-image.svg` rendered by resvg at build time |
@@ -82,6 +83,18 @@ DucLong06.github.io/
     └── styles/
 ```
 
+## Story Scenes
+
+Each scene is one module that exports `create(kit)` and returns a three.js scene, its two framings, `still` (the second shown when nothing may move), `update(dt)` and `poke()` (its button). Scenes use only `dt` and the seeded `kit.random`, so a still is always the same picture.
+
+```bash
+npm run dev
+URL=http://127.0.0.1:4321/ node scripts/story-stills.mjs                  # rewrites public/story/*.webp after a scene changed
+URL=http://127.0.0.1:4321/ node scripts/story-stills.mjs research 7.35,24 # PNGs of single moments; add --phone for the narrow layout
+```
+
+The script needs Google Chrome and Node 22 or newer. In development, `/?still=12.5` freezes every scene at that second.
+
 ## Deploy Setup (one-time manual step)
 
 1. Go to repository **Settings → Pages → Source** → select **"GitHub Actions"**
@@ -92,7 +105,7 @@ DucLong06.github.io/
 
 - [ ] Smoke test: `/`, `/vi/`, `/projects/*`, `/cv.pdf`, `/sitemap-index.xml`, `/robots.txt`
 - [ ] 404 page renders for unknown routes
-- [ ] `/` and `/vi/` read well at 390px; hero diagram draws
+- [ ] `/` and `/vi/` read well at 390px; hero diagram draws, story scenes play
 - [ ] Lang toggle preserves current path
 - [ ] OG preview valid (LinkedIn Post Inspector)
 - [ ] Lighthouse ≥ 95 on live URL

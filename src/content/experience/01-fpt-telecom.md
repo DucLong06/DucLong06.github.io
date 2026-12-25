@@ -30,16 +30,19 @@ highlights:
       en: "I own the internal gateway end to end: a self-hosted LLM proxy routing traffic to a vLLM inference cluster on 2× NVIDIA DGX Spark, deployed on Kubernetes with GitLab CI/CD. The guardrails on top filter prompts and responses and detect abuse, aligned with the OWASP LLM Top 10. I wrote the integration design, run day-2 operations, and guide a small team building the test harness."
       vi: "Tôi phụ trách toàn bộ gateway nội bộ: LLM proxy tự vận hành, định tuyến traffic đến cụm suy luận vLLM trên 2× NVIDIA DGX Spark, triển khai trên Kubernetes với GitLab CI/CD. Lớp guardrail phía trên lọc prompt và phản hồi, phát hiện lạm dụng, bám theo OWASP LLM Top 10. Tôi viết thiết kế tích hợp, lo vận hành day-2 và hướng dẫn một nhóm nhỏ xây bộ kiểm thử."
   - title: { en: "GitLab Bot: AI code review", vi: "GitLab Bot: review code bằng AI" }
+    scene: review
     body:
       en: "Automated review across 5,000+ repos, up to 3,000 merge requests a day, with 90%+ accuracy on security issues. Summaries, SAST scanning, and fix suggestions with full codebase impact analysis."
       vi: "Review tự động trên hơn 5.000 repo, tối đa 3.000 merge request mỗi ngày, độ chính xác trên 90% với lỗi bảo mật. Có tóm tắt, quét SAST và gợi ý sửa kèm phân tích ảnh hưởng toàn codebase."
     metric: { value: { en: "3,000", vi: "3.000" }, label: { en: "merge requests a day at peak", vi: "merge request mỗi ngày lúc cao điểm" } }
   - title: { en: "Customer service RAG chatbot", vi: "Chatbot RAG chăm sóc khách hàng" }
+    scene: rag
     body:
       en: "dvkh247.fpt.net, on Vertex AI, ChromaDB and GCS. 75.5% response accuracy on telecom package consultation."
       vi: "dvkh247.fpt.net, chạy trên Vertex AI, ChromaDB và GCS. Độ chính xác câu trả lời 75,5% khi tư vấn gói cước."
     metric: { value: { en: "75.5%", vi: "75,5%" }, label: { en: "response accuracy", vi: "độ chính xác câu trả lời" } }
   - title: { en: "Blacklist Bot", vi: "Blacklist Bot" }
+    scene: blacklist
     body:
       en: "Near-real-time crawler of government SOC threat feeds that blocks malicious domains across the network for FPT Telecom users."
       vi: "Crawler gần thời gian thực lấy dữ liệu đe dọa từ các SOC của chính phủ, chặn tên miền độc hại trên toàn mạng cho người dùng FPT Telecom."
