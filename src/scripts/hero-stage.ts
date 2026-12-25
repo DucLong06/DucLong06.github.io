@@ -5,6 +5,7 @@
  * diagram, with a still of the operator.
  */
 import { startPackets } from './gateway-packets';
+import { canRender3d, prefersReducedMotion } from './stage/capability';
 
 const hero = document.querySelector<HTMLElement>('.hero');
 const box = hero?.querySelector<HTMLElement>('.flow__box');
@@ -14,12 +15,11 @@ const attackButton = hero?.querySelector<HTMLButtonElement>('.flow__attack');
 const gateLabel = hero?.querySelector<HTMLElement>('.flow__at-gate');
 
 if (hero && box && flat && person && attackButton && gateLabel) {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const { connection, deviceMemory } = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+  const reduced = prefersReducedMotion();
   let stopPackets = reduced ? () => {} : startPackets(box, flat);
   const stayFlat = () => { hero.dataset.stage = 'flat'; };
 
-  if (reduced || connection?.saveData || (deviceMemory ?? 8) < 3) stayFlat();
+  if (reduced || !canRender3d()) stayFlat();
   else {
     const load = async () => {
       try {

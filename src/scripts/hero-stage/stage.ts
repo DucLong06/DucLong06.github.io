@@ -6,8 +6,9 @@
  */
 import { Color, Fog, MathUtils, PCFSoftShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
 import { GATE, laneY } from '../../lib/gateway-flow';
+import { createFigure } from '../stage/figure';
+import { createFrameWatch } from '../stage/frame-watch';
 import { createAct } from './act';
-import { createFigure } from './figure';
 import { createGate } from './gate';
 import { createSet } from './set';
 import { createStream, type Packet } from './stream';
@@ -15,7 +16,6 @@ import { createStream, type Packet } from './stream';
 const FIGURE_HEIGHT = 1.8;
 const HALF_FOV = MathUtils.degToRad(14);
 const IDLE_AFTER = 5;            // seconds without a pointer before the operator watches the traffic
-const SLOW_FRAME = 1 / 32;
 const { damp, clamp } = MathUtils;
 
 interface Options {
@@ -158,8 +158,7 @@ export function mountStage({ hero, box, person, attackButton, gateLabel, onReady
   // ─── Loop ───────────────────────────────────────────────────────────────────
   let frame = 0;
   let last = 0;
-  let slow = 0;
-  let measured = 0;
+  const watch = createFrameWatch(ratio === 1);
   let alive = true;
 
   const tick = (now: number) => {
@@ -191,12 +190,11 @@ export function mountStage({ hero, box, person, attackButton, gateLabel, onReady
     renderer.render(scene, camera);
 
     // Two chances: first fewer pixels and no shadows, then the flat diagram.
-    if (++measured > 30 && raw < 0.5) slow = slow * 0.97 + (raw > SLOW_FRAME ? 0.03 : 0);
-    if (slow > 0.75) {
-      if (ratio === 1) { fail(); return; }
+    const verdict = watch.measure(raw);
+    if (verdict === 'stop') { fail(); return; }
+    if (verdict === 'reduce') {
       ratio = 1;
       key.castShadow = false;
-      slow = measured = 0;
       layout();
     }
     if (alive) frame = requestAnimationFrame(tick);

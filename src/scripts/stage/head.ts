@@ -49,13 +49,13 @@ function hairGeometry(): SphereGeometry {
   return geometry;
 }
 
-export function createHead(skin: Material): Head {
+export function createHead(skin: Material, hairColor = '#1E1F25'): Head {
   const group = new Group();
   const face = new Group();
   face.position.y = CENTER_Y;
   group.add(face);
   const dark = new MeshStandardMaterial({ color: '#17181C', roughness: 0.45 });
-  const hair = new MeshStandardMaterial({ color: '#1E1F25', roughness: 0.58 });
+  const hair = new MeshStandardMaterial({ color: hairColor, roughness: 0.58 });
   const white = new MeshStandardMaterial({ color: '#F7F7F5', roughness: 0.35 });
   const lips = new MeshStandardMaterial({ color: '#8E4B3C', roughness: 0.7 });
 
