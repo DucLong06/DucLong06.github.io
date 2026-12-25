@@ -8,7 +8,8 @@ import { ANKLE_HEIGHT, HIP_HEIGHT, type Figure } from './figure';
 import { handRotation } from './poses';
 
 const { clamp, damp, lerp } = MathUtils;
-const STRIDE = 0.25;
+/** half a step, in metres */
+export const STRIDE = 0.25;
 const SEAT_HEIGHT = 0.47;
 const SEAT_TO_HIP = 0.08;  // the hip joint rides a thigh's radius above the seat
 const SEAT_FEET = 0.38;    // ahead of the hips
@@ -33,7 +34,6 @@ export interface Cue {
   walk?: number;
   step?: number;
   seat?: number;
-  seatHeight?: number;
   /** forward bend of the upper body in radians, negative to sit back */
   lean?: number;
   mood?: 'calm' | 'glad' | 'alert';
@@ -96,7 +96,7 @@ export function createActor(figure: Figure, random: () => number = Math.random):
     wave(seconds = 2.2) { waveLeft = seconds; swingSpeed += 1.5; },
     nod(strength = 1) { nod = strength; },
     jolt(speed) { swingSpeed += speed; },
-    update(dt, { look, hands: goals, heading, walk = 0, step = 0, seat = 0, seatHeight = SEAT_HEIGHT, lean = 0, mood = 'calm' }) {
+    update(dt, { look, hands: goals, heading, walk = 0, step = 0, seat = 0, lean = 0, mood = 'calm' }) {
       time += dt;
       const alert = mood === 'alert';
       const glad = mood === 'glad';
@@ -111,7 +111,7 @@ export function createActor(figure: Figure, random: () => number = Math.random):
       const breath = Math.sin(time * 1.7);
       if (heading !== undefined) root.rotation.y = damp(root.rotation.y, heading, 5, dt);
       const standing = HIP_HEIGHT - 0.012 - walk * (0.034 - Math.abs(Math.cos(step)) * 0.022) - guard * 0.03;
-      hips.position.set(sway * 0.014, lerp(standing, seatHeight + SEAT_TO_HIP, seat), 0);
+      hips.position.set(sway * 0.014, lerp(standing, SEAT_HEIGHT + SEAT_TO_HIP, seat), 0);
       hips.rotation.set(0, Math.sin(step) * 0.12 * walk, sway * -0.022);
       bend = damp(bend, lean, 4, dt);
       chest.rotation.set(0.03 + bend + breath * 0.006 + walk * 0.05 + guard * 0.05, Math.sin(step) * -0.2 * walk + yaw * 0.22 * settled - guard * 0.16, sway * 0.03);

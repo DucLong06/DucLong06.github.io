@@ -164,8 +164,7 @@ export const create: CreateScene = ({ colors, compact, random }) => {
 
   return {
     scene, still: 4.5,
-    wide: WIDE.view,
-    tall: TALL.view,
+    view: at.view,
     update(dt, { ray, pointer }) {
       const before = t;
       t += dt * rate;
@@ -189,8 +188,8 @@ export const create: CreateScene = ({ colors, compact, random }) => {
       actor.update(dt, { look, hands: [null, holding ? hand : null], mood: proud ? 'glad' : 'calm' });
     },
     poke() {
-      rate = 2;
-      if (t < EXIT) t = EXIT;
+      rate = 2;       // a sheet still being read finishes first, just faster
+      if (t >= DONE && t < EXIT) t = EXIT;
     },
   };
 };

@@ -166,8 +166,9 @@ export const create: CreateScene = (kit) => {
   return {
     scene,
     still: 8.1,
-    wide: { center: [0.12, 1.22, 0], width: 4.96, height: 3.1, yaw: -0.12, pitch: 0.1, fog: [0.4, 3.6] },
-    tall: { center: [0.14, 1.35, 0], width: 3.04, height: 3.8, yaw: -0.1, pitch: 0.1, fog: [0.4, 3.6] },
+    view: compact
+      ? { center: [0.14, 1.35, 0], width: 3.04, height: 3.8, yaw: -0.1, pitch: 0.1, fog: [0.4, 3.6] }
+      : { center: [0.12, 1.22, 0], width: 4.96, height: 3.1, yaw: -0.12, pitch: 0.1, fog: [0.4, 3.6] },
     poke() { if (!leaving) leaving = 0.001; },
     update(dt, input) {
       const before = t;

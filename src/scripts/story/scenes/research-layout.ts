@@ -25,9 +25,6 @@ const multiply = (a: number[][], b: number[][]) => a.map((row) => b[0].map((_, j
 /** Left, right and their product; the poked run multiplies the other way round. */
 export const PRODUCTS = [[A, B, multiply(A, B)], [B, A, multiply(B, A)]];
 
-/** Cell n of matrix m (0 left, 1 right, 2 result): columns first, so flights never cross. */
-export const cellIndex = (m: number, row: number, col: number): number => 16 * m + 4 * col + row;
-
 const WIDE = {
   matrix: { cx: 1, cy: 1.82, p: 0.26, g: 0.24, size: 0.22 },
   loss: { W: 3.4, y0: 0.88, h: 1.55, size: 0.066 },
@@ -57,6 +54,7 @@ export function createLayout(compact: boolean, random: () => number) {
   const noise = Array.from({ length: CELLS }, (_, n) => (n ? random() * 2 - 1 : 0));
   const step = 4 * matrix.p + matrix.g;   // from one matrix to the next
 
+  // Cell n = 16 m + 4 col + row (m: 0 left, 1 right, 2 result). Columns first, so flights never cross.
   const matrixAt = (m: number, row: number, col: number, out: Vector3) =>
     out.set(matrix.cx + (m - 1) * step + (col - 1.5) * matrix.p, matrix.cy + (1.5 - row) * matrix.p, 0);
 

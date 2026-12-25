@@ -157,4 +157,3 @@ export function createOperator(layout: Layout, colors: Colors, random: () => num
     },
   };
 }
-export type Operator = ReturnType<typeof createOperator>;

@@ -18,6 +18,7 @@ const SCENES: Record<SceneId, () => Promise<{ create: CreateScene }>> = {
   contact: () => import('./scenes/contact'),
 };
 const STILL_STEP = 1 / 30;
+const NARROW = '(max-width: 700px)';   // where StoryScene.astro makes the box upright
 // While developing, ?still=12.5 freezes every scene at that second (scripts/story-stills.mjs uses it).
 const FROZEN_AT = import.meta.env.DEV ? Number(new URLSearchParams(location.search).get('still')) : 0;
 
@@ -68,7 +69,10 @@ export function startStories(figures: HTMLElement[], still: boolean): void {
   const layout = ({ canvas, story, eye, figure }: Slot) => {
     canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
     canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
-    if (story) eye.fit(story, readColors(figure).bg);
+    if (!story) return;
+    eye.fit(story, readColors(figure).bg);
+    // Turning the shadow map off only freezes it; without casters the materials drop it.
+    if (!renderer.shadowMap.enabled) story.scene.traverse((part) => { part.castShadow = false; });
   };
 
   const draw = ({ canvas: { width, height }, context, story, eye }: Slot) => {
@@ -126,7 +130,7 @@ export function startStories(figures: HTMLElement[], still: boolean): void {
     try {
       // Scenes draw letters into textures, so the site's fonts have to be there first.
       const [{ create }] = await Promise.all([SCENES[id](), ...['Mona Sans', 'JetBrains Mono'].map((name) => document.fonts.load(`600 64px "${name} Variable"`))]);
-      const story = create({ colors: readColors(slot.figure), compact: matchMedia('(max-width: 700px), (pointer: coarse)').matches, random: seeded(7919) });
+      const story = create({ colors: readColors(slot.figure), compact: matchMedia(NARROW).matches, random: seeded(7919) });
       slot.eye.fit(story, readColors(slot.figure).bg);
       await renderer.compileAsync(story.scene, slot.eye.camera);
       if (stopped) return;
@@ -137,6 +141,7 @@ export function startStories(figures: HTMLElement[], still: boolean): void {
       slot.figure.dataset.stage = '3d';
       wake();
     } catch (error) {
+      slot.story = undefined;
       slot.figure.dataset.stage = 'flat';
       console.warn(`Story scene "${id}" stays a picture:`, error);
     }
@@ -170,16 +175,19 @@ export function startStories(figures: HTMLElement[], still: boolean): void {
     const poke = (input: Input | null) => { setPaused(false); slot.story?.poke?.(input); };
     setPaused(slot.paused);
     toggle.addEventListener('click', () => setPaused(!slot.paused));
-    action.addEventListener('click', () => poke(null));
+    // A link should not restart what the visitor has paused.
+    action.addEventListener('click', () => { if (!(slot.paused && action instanceof HTMLAnchorElement)) poke(null); });
     canvas.addEventListener('pointermove', (event) => {
       slot.eye.track(event);
       canvas.classList.toggle('is-target', slot.eye.isOver(slot.story?.target));
     }, { passive: true });
     canvas.addEventListener('pointerleave', () => slot.eye.track(null));
     canvas.addEventListener('click', (event) => {
+      const touched = !slot.eye.input().ray;   // a finger is gone before its click arrives
       slot.eye.track(event);
       if (slot.eye.isOver(slot.story?.target)) action.click();
       else poke(slot.eye.input());
+      if (touched) slot.eye.track(null);
     });
     near.observe(figure);
     onScreen.observe(figure);

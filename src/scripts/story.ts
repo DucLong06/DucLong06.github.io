@@ -3,7 +3,7 @@
  * picture; three.js loads when the first one comes near, and the pictures stay
  * where 3D is not possible or data is being saved.
  */
-import { canRender3d } from './stage/capability';
+import { canRender3d, prefersReducedMotion } from './stage/capability';
 
 const figures = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
 
@@ -13,7 +13,7 @@ if (figures.length && canRender3d()) {
     near.disconnect();
     try {
       const { startStories } = await import('./story/engine');
-      startStories(figures, matchMedia('(prefers-reduced-motion: reduce)').matches);
+      startStories(figures, prefersReducedMotion());
     } catch {
       figures.forEach((figure) => { figure.dataset.stage = 'flat'; });
     }

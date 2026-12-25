@@ -3,7 +3,7 @@ import { Color, Vector3 } from 'three';
 import { pop, ramp } from '../kit';
 import type { Colors } from '../types';
 import { newTile, type Tile, type Tiles } from './research-cells';
-import { PRODUCTS, SLOW, SLOW_LENGTH, STEP, WAVE, AT, bump, cellIndex, clamp01, type Layout } from './research-layout';
+import { PRODUCTS, SLOW, SLOW_LENGTH, STEP, WAVE, AT, bump, clamp01, type Layout } from './research-layout';
 
 export interface MatrixFrame {
   t: number;

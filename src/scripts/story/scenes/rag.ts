@@ -113,8 +113,9 @@ export const create: CreateScene = (kit) => {
   return {
     scene,
     still: 7.9,
-    wide: { center: [0, 1.22, 0], width: 4.96, height: 3.1, pitch: 0.08 },
-    tall: { center: [0, 1.38, 0], width: 3.08, height: 3.85, pitch: 0.08 },
+    view: compact
+      ? { center: [0, 1.38, 0], width: 3.08, height: 3.85, pitch: 0.08 }
+      : { center: [0, 1.22, 0], width: 4.96, height: 3.1, pitch: 0.08 },
     poke() {
       t = 0;
       poked = true;

@@ -1,5 +1,5 @@
 /** frame-watch.ts — notices when frames stay slow. */
-const SLOW_FRAME = 1 / 32;
+const SLOW_FRAME = 1 / 28;  // below 30 fps, which power saving modes cap browsers to
 
 export type FrameVerdict = 'ok' | 'reduce' | 'stop';
 

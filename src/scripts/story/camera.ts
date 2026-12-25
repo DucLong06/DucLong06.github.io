@@ -4,7 +4,6 @@ import type { Input, StoryScene, View } from './types';
 
 const FOV = 26;
 const SLOPE = Math.tan(MathUtils.degToRad(FOV / 2));
-const TALL = 1.1;   // aspect below which the tall view is used
 const { damp } = MathUtils;
 
 export function createStoryCamera(canvas: HTMLCanvasElement) {
@@ -34,7 +33,7 @@ export function createStoryCamera(canvas: HTMLCanvasElement) {
     camera,
     fit(story: StoryScene, background: string) {
       camera.aspect = canvas.width / canvas.height;
-      view = camera.aspect < TALL ? story.tall : story.wide;
+      view = story.view;
       distance = Math.max(view.height, view.width / camera.aspect) / 2 / SLOPE;
       const [near, far] = view.fog ?? [2.5, 9];
       story.scene.fog = new Fog(background, distance + near, distance + far);

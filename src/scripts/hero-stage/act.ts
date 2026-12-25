@@ -3,7 +3,7 @@
  * the gate, and throws a palm out when an attack comes.
  */
 import { MathUtils, Vector3 } from 'three';
-import { createActor, type Cue, type HandGoal } from '../stage/actor';
+import { createActor, STRIDE, type Cue, type HandGoal } from '../stage/actor';
 import type { Figure } from '../stage/figure';
 import { handRotation } from '../stage/poses';
 import { GATE_HEIGHT } from './gate';
@@ -12,7 +12,6 @@ const { clamp, damp } = MathUtils;
 export const SPOT = new Vector3(0.37, 0, -0.32);   // where the operator stands; the gate is at the origin
 const START_Z = -4.6;
 const PACE = 1.5;                                  // metres per second
-const STRIDE = 0.25;
 const TURN = -0.3;                                 // a quarter towards the incoming stream
 
 const REST: HandGoal = { at: new Vector3(-0.055, GATE_HEIGHT + 0.027, -0.13), turn: handRotation(-1, new Vector3(0, -1, 0), new Vector3(-0.35, 0, 1)), speed: 5 };

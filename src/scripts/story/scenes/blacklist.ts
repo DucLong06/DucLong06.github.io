@@ -99,7 +99,7 @@ export const create: CreateScene = ({ colors, compact, random }) => {
   };
 
   return {
-    scene, still: 6.2, wide: layout.view, tall: layout.view,
+    scene, still: 6.2, view: layout.view,
     update,
     poke(input) {
       const hit = input?.ray ? net.nearest(input.ray) : -1;

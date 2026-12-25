@@ -32,7 +32,7 @@ const hand = (x: number, y: number, z: number, lean: number, speed?: number): Ha
   speed,
 });
 
-export const create: CreateScene = ({ colors, random }) => {
+export const create: CreateScene = ({ colors, compact, random }) => {
   const scene = new Scene();
   const { glow: lamp, pool } = addLighting(scene, colors, 1.8);
   lamp.position.set(0.3, 1.4, 0.7);
@@ -82,8 +82,9 @@ export const create: CreateScene = ({ colors, random }) => {
 
   return {
     scene, still: 2.8, target: envelope,
-    wide: { center: [0.3, 1, 0], width: 3.5, height: 2.3, pitch: 0.06 },
-    tall: { center: [0.36, 0.98, 0], width: 2.55, height: 2.5, pitch: 0.06 },
+    view: compact
+      ? { center: [0.36, 0.98, 0], width: 2.55, height: 2.5, pitch: 0.06 }
+      : { center: [0.3, 1, 0], width: 3.5, height: 2.3, pitch: 0.06 },
     update(dt, { ray, pointer }) {
       const before = t;
       t = (t + dt) % LOOP;

@@ -10,6 +10,7 @@ import { createMatrix, type MatrixFrame } from './research-matrix';
 import { createNet } from './research-net';
 import { createOperator } from './research-operator';
 
+const READING = 4;  // seconds the clock waits while the pointer rests on a result
 const HOME = 1.2;   // a poke flies everything back this long before the loop restarts
 
 export const create: CreateScene = ({ colors, compact, random }) => {
@@ -38,9 +39,10 @@ export const create: CreateScene = ({ colors, compact, random }) => {
   let clock = 0;          // negative while a poke flies the cells home
   let poked = false;      // this loop multiplies B x A
   let hoverNeuron = -1;
+  let read = 0;           // how long the pointer has been on a result
   let caught = 0;         // the second a poke interrupted
 
-  const inMatrices = () => clock >= 0 && (clock < AT.toLoss || clock >= AT.toMatrix + 1.9);
+  const inMatrices = () => clock >= 0 && clock < AT.toLoss;
 
   /** What the pointer is on: a result cell (matrices) or a neuron (network). */
   const point = (ray: Ray | null) => {
@@ -73,11 +75,14 @@ export const create: CreateScene = ({ colors, compact, random }) => {
   draw();
   return {
     scene, still: 7.35,
-    wide: { center: [0.25, 1.16, 0], width: 6.4, height: 3.15, yaw: 0.14, pitch: 0.08 },
-    tall: { center: [0, 1.27, 0], width: 2.66, height: 3.45, yaw: 0.08, pitch: 0.08 },
+    view: compact
+      ? { center: [0, 1.27, 0], width: 2.66, height: 3.45, yaw: 0.08, pitch: 0.08 }
+      : { center: [0.25, 1.16, 0], width: 6.4, height: 3.15, yaw: 0.14, pitch: 0.08 },
     update(dt, { ray, pointer }: Input) {
       point(ray);
-      if (frame.hover < 0) clock += dt;   // the clock waits while a result is being read
+      read = frame.hover < 0 ? 0 : read + dt;
+      if (read > READING) frame.hover = -1;
+      if (frame.hover < 0) clock += dt;
       if (clock >= LOOP) { clock -= LOOP; poked = false; }
       draw();
       heartAt(clock, heart);

@@ -131,4 +131,3 @@ export function createFlight(layout: Layout, colors: Colors, matrix: Matrix) {
     },
   };
 }
-export type Flight = ReturnType<typeof createFlight>;

@@ -97,8 +97,7 @@ export const create: CreateScene = ({ colors, compact, random }) => {
 
   return {
     scene, still: 4.05,
-    wide: compact ? COMPACT_VIEW : WIDE_VIEW,
-    tall: compact ? COMPACT_VIEW : WIDE_VIEW,
+    view: compact ? COMPACT_VIEW : WIDE_VIEW,
     update,
     poke() {
       poked = 0;

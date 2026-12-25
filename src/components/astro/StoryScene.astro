@@ -27,10 +27,10 @@ const Action = href ? 'a' : 'button';
     <canvas aria-hidden="true"></canvas>
   </div>
   <figcaption class:list={{ wrap: wide }}>
-    <span>{t(`scene_${id}`, lang)}</span>
+    <span id={`story-${id}`}>{t(`scene_${id}`, lang)}</span>
     <span class="story__do">
       <Action class="link" data-action {...(href ? { href } : { type: 'button' })}>{t(`scene_${id}_do`, lang)}</Action>
-      <button class="link" type="button" data-toggle data-pause={t('scene_pause', lang)} data-play={t('scene_play', lang)}>{t('scene_pause', lang)}</button>
+      <button class="link" type="button" aria-describedby={`story-${id}`} data-toggle data-pause={t('scene_pause', lang)} data-play={t('scene_play', lang)}>{t('scene_pause', lang)}</button>
     </span>
   </figcaption>
 </figure>
@@ -42,7 +42,7 @@ const Action = href ? 'a' : 'button';
 <style>
   .story { min-width: 0; }
   .story__box { position: relative; aspect-ratio: 16 / 10; }
-  .story--wide .story__box { aspect-ratio: auto; height: clamp(28rem, min(48vw, 82svh), 50rem); }
+  .story--wide .story__box { aspect-ratio: auto; height: clamp(min(28rem, 90svh), min(48vw, 82svh), 50rem); }
   .story__box :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   /* The picture has no frame; it dissolves into the page. */
   .story__box { mask: linear-gradient(#000 88%, transparent); }

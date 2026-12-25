@@ -25,9 +25,7 @@ export interface Input {
 
 export interface StoryScene {
   scene: Scene;
-  wide: View;
-  /** used when the picture is taller than it is wide, or close to it */
-  tall: View;
+  view: View;
   /** seconds to play before taking the still */
   still: number;
   update(dt: number, input: Input): void;
@@ -39,7 +37,7 @@ export interface StoryScene {
 
 export interface SceneKit {
   colors: Colors;
-  /** narrow or touch screens: fewer instances, same story */
+  /** the narrow page's upright box: another arrangement with fewer instances, same story */
   compact: boolean;
   /** seeded, so the still is the same picture every time */
   random: () => number;
