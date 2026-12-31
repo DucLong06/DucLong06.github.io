@@ -87,7 +87,7 @@ function hoodedTorso(): BufferGeometry {
     const at = (out: number, height: number) => new Vector3((radius + out) * sin, height, (radius + out) * cos - 0.012);
     const round = (out: number, up: number) => at(out * thick, y + up * thick);
     const shoulder = onTorso(TORSO[8]).lerp(at(thick, foot), 0.5);
-    shoulder.add(new Vector3(sin, 0.4, cos).multiplyScalar(MathUtils.lerp(0.003, 0.016, side * (1 + Math.min(0, cos)))));
+    shoulder.add(new Vector3(sin, 0.4, cos).multiplyScalar(MathUtils.lerp(0.003, -0.002, side * (1 + Math.min(0, cos)))));
     const curve = new CatmullRomCurve3([
       ...TORSO.slice(LOWER, 9).map(onTorso), shoulder,
       at(thick * 0.95, foot - 0.003), at(thick * 0.4, foot), at(thick * 0.85, foot + 0.005),   // the crease
@@ -104,7 +104,7 @@ function hoodedTorso(): BufferGeometry {
       // The folded hood is the back itself, swollen in the shape of a U below the collar.
       if (point.z < 0 && j <= LOWER + 20) {
         const out = Math.hypot(point.x / 0.138, Math.max(0, 0.46 - point.y) / 0.11);
-        point.z -= 0.034 * (1 - MathUtils.smoothstep(out, 0.66, 1)) ** 0.75 * (1 - MathUtils.smoothstep(point.y, 0.485, 0.515));
+        point.z -= 0.03 * (1 - MathUtils.smoothstep(out, 0.6, 1)) * (1 - MathUtils.smoothstep(point.y, 0.485, 0.515));
       }
       return point.toArray();
     });
