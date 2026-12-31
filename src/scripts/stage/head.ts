@@ -7,6 +7,7 @@ import { Color, Float32BufferAttribute, Group, MathUtils, MeshStandardMaterial, 
 import { addMesh } from './add-mesh';
 import { addFeatures, type Palette } from './head-features';
 import { addHair, fade } from './head-hair';
+import { addMouth } from './head-mouth';
 import { around, bell, CHIN_Y, CROWN_Y, STILL, type Face, type Point } from './head-shape';
 import { createBuilder, type Paint } from './mesh-builder';
 import { BLACK_RIM, EDGE, limitRim, SKIN_RIM, SKIN_SHARE } from './rim';
@@ -28,19 +29,25 @@ const CENTER_Y = -0.023 - CHIN_Y * SCALE;
 const TARGETS: Partial<Face>[] = [{ smile: 1 }, { grin: 1 }, { blink: 1 }, { up: 1 }, { down: 1 }, { gazeX: 1 }, { gazeY: 1 }, { gazeX: -1 }, { gazeY: -1 }];
 
 /**
- * The skin under the nose faces down, away from the key light, and reads as a
- * moustache. Its normals are bent most of the way to face forward.
+ * What faces down on the front of the face, under the nose and the lower lip, is
+ * away from the key light and reads as a moustache or a bruise, as does the lower
+ * edge of each brow. Those normals are bent part of the way to face forward.
  */
-function liftUnderNose(geometry: BufferGeometry, count: number): void {
+function liftUndersides(geometry: BufferGeometry): void {
   const position = geometry.getAttribute('position');
   const normal = geometry.getAttribute('normal');
   const lit = new Vector3(0, 0.15, 1).normalize();
   const bent = new Vector3();
-  for (let i = 0; i < count; i++) {
+  const band = (y: number, low: number, high: number) => smoothstep(y, low - 0.005, low + 0.005) * (1 - smoothstep(y, high - 0.004, high + 0.004));
+  for (let i = 0; i < position.count; i++) {
+    // Eased in by how far down it faces, or the change shows as a jagged line.
+    const down = smoothstep(-normal.getY(i), 0, 0.4);
+    if (position.getZ(i) < 0.05 || !down) continue;
     const y = position.getY(i);
-    if (position.getZ(i) < 0.05) continue;
-    const share = 0.45 * (1 - smoothstep(Math.abs(position.getX(i)), 0.026, 0.042))
-      * smoothstep(y, -0.068, -0.058) * (1 - smoothstep(y, -0.052, -0.046));
+    const side = Math.abs(position.getX(i));
+    const share = down * (0.25 * (1 - smoothstep(side, 0.03, 0.046)) * band(y, -0.056, -0.039) + 0.5 * (1 - smoothstep(side, 0.038, 0.055)) * band(y, -0.101, -0.082))
+      // The brows too, or their lower edge goes black and they look like bent tubes.
+      + down * 0.85 * (1 - smoothstep(side, 0.088, 0.096)) * band(y, 0.04, 0.062);
     if (!share) continue;
     bent.fromBufferAttribute(normal, i).lerp(lit, share).normalize();
     normal.setXYZ(i, bent.x, bent.y, bent.z);
@@ -55,42 +62,47 @@ function skinGeometry(skin: Color, hair: Color, face: Face, skull = true): Buffe
     return [(c.r / skin.r) * boost, (c.g / skin.g) * boost, (c.b / skin.b) * boost];
   };
   const black: Paint = [hair.r / skin.r, hair.g / skin.g, hair.b / skin.b];
+  const tinted = (shade = 1, warm = 0): Paint => [shade * (1 + warm * 0.02), shade * (1 - warm * 0.07), shade * (1 - warm * 0.08)];
+  // The bare face at a point, so lips and brows can end in exactly the colour round them.
+  const at = (x: number, y: number, z = 0.1): Paint => {
+    const side = Math.abs(x);
+    const ahead = z > 0.05 ? 1 : 0;
+    const warm = ahead * (1.35 * bell(side - 0.062, 0.026, y + 0.026, 0.022) + 1.1 * bell(x, 0.017, y + 0.025, 0.014));
+    // Two small shades tucked under, between the tip and the wings.
+    const nostril = ahead * bell(side - 0.0115, 0.0042, y + 0.0432, 0.0024);
+    const underLip = ahead * bell(x, 0.022, y + 0.101, 0.0042);
+    return tinted(1 - 0.28 * nostril - 0.08 * underLip, warm + 3 * nostril + 0.6 * underLip);
+  };
   const palette: Palette = {
-    skin: (shade = 1, warm = 0) => [shade * (1 + warm * 0.02), shade * (1 - warm * 0.07), shade * (1 - warm * 0.08)],
-    lash: paint('#1B1210'), brow: paint('#2A201C'), white: paint('#C8C1BD'), iris: paint('#3A1D12'), pupil: paint('#0A0605'),
-    glint: paint('#FFFFFF', 2), lip: paint('#CF9484'), lipLow: paint('#D9A293'), inside: paint('#4E1F1C'), tooth: paint('#EFE6D6'),
+    skin: tinted, at,
+    lash: paint('#1B1210'), brow: paint('#453934'), white: paint('#D4CFCD'), iris: paint('#43200F'), irisLow: paint('#63331A'), pupil: paint('#0A0605'),
+    glint: paint('#FFFFFF', 2), lip: paint('#BC7E6E'), lipLow: paint('#DFA08C'), lipLine: paint('#AA6A62'), inside: paint('#3A1A18'), tooth: paint('#F4F0E6', 1.15),
   };
 
   const builder = createBuilder(face === STILL);
   const stubble = paint('#6E5C55');
   const mix = (a: Paint, b: Paint, t: number): Paint => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-  // Columns are packed towards the face, rows around the nose.
+  // Columns are packed towards the face, most of all at the nose.
   const angle = (u: number) => {
     const t = u * 2 - 1;
-    return Math.PI * (0.45 * t + 0.55 * t ** 3);
+    return Math.PI * (0.35 * t + 0.65 * t ** 3);
   };
-  const [from, to, dense] = [-0.06, 0, 2.4];
+  // Rows are shared out by weight: from each height up, how close they stand. Most go to the nose.
+  const BANDS = [[CHIN_Y, 1], [-0.106, 1.6], [-0.055, 4], [-0.02, 1.3], [0.035, 0.75], [CROWN_Y, 0]];
+  const sizes = BANDS.slice(1).map(([top], i) => (top - BANDS[i][0]) * BANDS[i][1]);
+  const whole = sizes.reduce((sum, size) => sum + size, 0);
   const height = (v: number) => {
-    const s = v * (CROWN_Y - CHIN_Y + (to - from) * (dense - 1));
-    const before = from - CHIN_Y;
-    const within = (to - from) * dense;
-    if (s < before) return CHIN_Y + s;
-    return s < before + within ? from + (s - before) / dense : to + s - before - within;
+    let left = v * whole;
+    let i = 0;
+    while (i < sizes.length - 1 && left > sizes[i]) left -= sizes[i++];
+    return BANDS[i][0] + left / BANDS[i][1];
   };
   // The grid asks for a point and then its colour, so the colour reuses the point.
   let last: Point = [0, 0, 0];
   const point = (u: number, v: number): Point => (last = around(angle(u), height(v), face));
-  if (skull) builder.grid(108, 104, point, (u) => {
+  if (skull) builder.grid(128, 100, point, (u) => {
     const [x, y, z] = last;
-    const side = Math.abs(x);
-    const ahead = z > 0.05 ? 1 : 0;
-    const warm = ahead * (bell(side - 0.063, 0.027, y + 0.028, 0.024) + 1.1 * bell(x, 0.02, y + 0.028, 0.016));
-    const nostril = ahead * bell(side - 0.012, 0.0048, y + 0.0405, 0.0024);
-    // A faint line round the outside of each wing and under the tip draws the nose from the front.
-    const reach = Math.hypot(side - 0.022, (y + 0.036) * 1.1);
-    const contour = ahead * (0.11 * bell(reach - 0.0122, 0.0032) * smoothstep(side, 0.023, 0.029) + 0.08 * bell(x, 0.008, y + 0.0445, 0.0022));
-    const bounce = ahead * 0.42 * bell(x, 0.027, y + 0.046, 0.009);
-    const base = palette.skin(1 + bounce - 0.42 * nostril - contour, warm + contour * 5);
+    const base = at(x, y, z);
     let dark = fade(angle(u), y);
     // A grain of stubble in the middle of the fade.
     const grain = Math.sin(x * 12989.8 + y * 78233 + z * 37719) * 43758.5453;
@@ -98,8 +110,9 @@ function skinGeometry(skin: Color, hair: Color, face: Face, skull = true): Buffe
     return dark < 0.55 ? mix(base, stubble, dark / 0.55) : mix(stubble, black, (dark - 0.55) / 0.45);
   }, true);
   addFeatures(builder, face, palette);
+  addMouth(builder, face, palette);
   const geometry = builder.geometry();
-  if (skull) liftUnderNose(geometry, 108 * 105);
+  liftUndersides(geometry);
   return geometry;
 }
 

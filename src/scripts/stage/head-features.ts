@@ -1,5 +1,5 @@
 /**
- * head-features.ts — ears, eyes, lids, brows and mouth, each laid on the face
+ * head-features.ts — ears, eyes, lids and brows, each laid on the face
  * for a given expression. The topology never changes, only the points, so two
  * builds subtract into a morph target.
  */
@@ -9,23 +9,28 @@ import type { Builder, Paint } from './mesh-builder';
 
 const { clamp, lerp, smoothstep } = MathUtils;
 
-const blend = (a: Paint, b: Paint, t: number): Paint => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+export const dim = (color: Paint, by: number): Paint => [color[0] * by, color[1] * by, color[2] * by];
+export const blend = (a: Paint, b: Paint, t: number): Paint => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
 export interface Palette {
   skin(shade?: number, warm?: number): Paint;
-  lash: Paint; brow: Paint; white: Paint; iris: Paint; pupil: Paint; glint: Paint;
-  lip: Paint; lipLow: Paint; inside: Paint; tooth: Paint;
+  at(x: number, y: number): Paint;
+  lash: Paint; brow: Paint; white: Paint; iris: Paint; irisLow: Paint; pupil: Paint; glint: Paint;
+  lip: Paint; lipLow: Paint; lipLine: Paint; inside: Paint; tooth: Paint;
 }
 
-const EYE_X = 0.052;
-const EYE_Y = 0.018;
-const EYE_HALF = 0.0232;
+const EYE_X = 0.054;
+const EYE_Y = 0.017;
+const EYE_HALF = 0.025;
+/** How far the calm lids open below and above the middle. */
+const LOW = 0.0108;
+const HIGH = 0.0108;
 
 /** The eyeball's surface: just proud of the skin, domed in the middle. */
 function ball(x: number, y: number, face: Face, skin = front(x, y, face)): number {
-  const u = (Math.abs(x) - EYE_X) / 0.029;
-  const v = (y - EYE_Y) / 0.022;
-  return skin + 0.0008 + 0.0014 * Math.max(0, 1 - u * u - v * v);
+  const u = (Math.abs(x) - EYE_X) / 0.032;
+  const v = (y - EYE_Y) / 0.026;
+  return skin + 0.0005 + 0.0009 * Math.max(0, 1 - u * u - v * v);
 }
 
 /** The almond's two edges at u, from -1 (inner corner) to 1 (outer corner). */
@@ -33,10 +38,11 @@ function lids(u: number, face: Face): [number, number] {
   const round = Math.max(0, 1 - u * u);
   const middle = EYE_Y + 0.0017 * u;
   // A grin pushes the lower lid up past the middle and leaves a thin crescent.
-  const lower = middle + lerp(-0.0061, -0.0003, face.grin) * round ** 0.9;
-  const upper = middle + lerp(0.0086, 0.0059, face.grin) * round ** 0.75;
-  const shut = middle - 0.0061 * round ** 0.9 - 0.0008;
-  return [lower, upper + face.blink * (shut - (middle + 0.0086 * round ** 0.75))];
+  // Both lids move in a blink: the lower one comes up to meet the upper.
+  const lower = middle + (lerp(-LOW, -0.0028, face.grin) + face.blink * LOW * 0.3) * round ** 0.85;
+  const upper = middle + lerp(HIGH, 0.0083, face.grin) * round ** 0.7;
+  const shut = middle - LOW * 0.7 * round ** 0.85 - 0.0008;
+  return [lower, upper + face.blink * (shut - (middle + HIGH * round ** 0.7))];
 }
 
 function addEye(builder: Builder, side: number, face: Face, paint: Palette): void {
@@ -45,8 +51,9 @@ function addEye(builder: Builder, side: number, face: Face, paint: Palette): voi
     const x = side * EYE_X + (t * 2 - 1) * EYE_HALF * reach;
     return { x, u: (side * x - EYE_X) / EYE_HALF };
   };
+  // No further than the corners, or a sliver of white gets past where the lids cross.
   builder.grid(20, 8, (t, v) => {
-    const { x, u } = along(t, 1.06);
+    const { x, u } = along(t, 1);
     const [low, high] = lids(u, { ...face, grin: 0, blink: 0 });
     const y = lerp(low - 0.0008, high + 0.0004, v);
     return [x, y, ball(x, y, face)];
@@ -57,21 +64,21 @@ function addEye(builder: Builder, side: number, face: Face, paint: Palette): voi
     const [low, high] = lids((side * x - EYE_X) / EYE_HALF, { ...face, grin: 0, blink: 0 });
     return clamp(y, low + 0.0004, high - 0.0004);
   };
-  const disc = (radius: number, dx: number, dy: number, lift: number, color: Paint) => {
+  const disc = (radius: number, dx: number, dy: number, lift: number, color: Paint, low = color) => {
     builder.grid(20, 3, (t, v) => {
       // Turned backwards, or the disc would face into the head.
       const turn = -t * Math.PI * 2;
       const x = side * EYE_X + dx + Math.cos(turn) * radius * v;
-      const y = EYE_Y + 0.0008 + 0.0018 * face.grin + dy + Math.sin(turn) * radius * v;
+      const y = EYE_Y + 0.0004 + 0.0022 * face.grin + dy + Math.sin(turn) * radius * v;
       const inside = held(x, y);
       return [x, inside, ball(x, inside, face) + lift];
-    }, () => color, true);
+    }, (t) => (Math.sin(-t * Math.PI * 2) < -0.35 ? low : color), true);
   };
   const lookX = face.gazeX * 0.0068;
   const lookY = face.gazeY * 0.0035;
-  disc(0.0095 + 0.0017 * face.grin, lookX, lookY, 0.0006, paint.iris);
-  disc(0.0046 + 0.001 * face.grin, lookX, lookY, 0.001, paint.pupil);
-  disc(0.0019, 0.0032, 0.0028, 0.0012, paint.glint);
+  disc(0.0115 + 0.0006 * face.grin, lookX, lookY, 0.0006, paint.iris, paint.irisLow);
+  disc(0.0055, lookX, lookY, 0.001, paint.pupil);
+  disc(0.0023, 0.0038, 0.0036, 0.0012, paint.glint);
 
   // Lids: from the almond's edge out to the skin.
   const cover = (top: boolean) => {
@@ -82,18 +89,21 @@ function addEye(builder: Builder, side: number, face: Face, paint: Palette): voi
       const out = top ? v : 1 - v;
       // The far side of the lid stays put, or a blink would uncover the top of the eye.
       const open = lids(u, { ...face, grin: 0, blink: 0 })[which];
-      const far = open + (top ? 0.0105 : -0.0085);
+      const far = open + (top ? 0.0105 : -0.0145);
       const y = lerp(edge, far, out);
       const skin = front(x, y, face) + 0.0002;
-      const over = Math.max(skin, ball(x, y, face, skin - 0.0002) + (top ? 0.0017 : 0.0013));
+      const over = Math.max(skin, ball(x, y, face, skin - 0.0002) + (top ? 0.0017 : 0.0014));
       // Past the open eye the lid settles onto the skin; over the eye it must clear the ball.
       const past = clamp((y - open) / (far - open), 0, 1);
-      return [x, y, lerp(over, skin, Math.max(smoothstep(past, 0.15, 1), smoothstep(Math.abs(u), 1.06, 1.3)))];
+      return [x, y, lerp(over, skin, Math.max(smoothstep(past, top ? 0.15 : 0, 1), smoothstep(Math.abs(u), 0.85, 1.3)))];
     }, (t, v) => {
       const out = top ? v : 1 - v;
       const inner = 1 - smoothstep(Math.abs(t * 2 - 1), 0.6, 0.95);
-      if (top) return paint.skin(1 - 0.2 * bell(out - 0.43, 0.09) * inner);   // the crease
-      return paint.skin(1 - 0.08 * bell(out, 0.1) * inner);
+      const { x, u } = along(t, 1.3);
+      const [low, high] = lids(u, { ...face, grin: 0, blink: 0 });
+      const edge = top ? high : low;
+      const base = paint.at(side > 0 ? x : -x, lerp(edge, edge + (top ? 0.0105 : -0.0145), out));
+      return dim(base, 1 - (top ? 0.14 * bell(out - 0.43, 0.11) : 0.04 * bell(out, 0.08)) * inner);
     });
   };
   cover(false);
@@ -108,59 +118,28 @@ function addEye(builder: Builder, side: number, face: Face, paint: Palette): voi
 }
 
 function addBrow(builder: Builder, side: number, face: Face, paint: Palette): void {
-  builder.grid(22, 6, (t, v) => {
-    const u = side > 0 ? t : 1 - t;   // 0 at the nose
-    const cap = Math.sqrt(1 - (1 - clamp(u / 0.13, 0, 1)) ** 2);
-    const thick = 0.0163 * (0.2 + 0.8 * cap) * (1 - 0.6 * smoothstep(u, 0.58, 1));
-    // Up gently to a low arch two thirds along, then down into the tail.
-    const line = 0.0462 + 0.0036 * Math.sin(Math.min(1, u / 0.66) * Math.PI / 2) - 0.005 * smoothstep(u, 0.66, 1)
+  const spot = (t: number, v: number) => {
+    const s = side > 0 ? t : 1 - t;
+    const u = s ** 1.3;               // 0 at the nose, columns packed into its round end
+    const cap = Math.sqrt(1 - (1 - clamp(u / 0.14, 0, 1)) ** 2);
+    // Round at the nose, running out to a point that sinks into the skin.
+    const tail = clamp((1 - u) / 0.22, 0, 1);
+    const thick = 0.0182 * Math.max(0.04, cap) * (1 - 0.6 * smoothstep(u, 0.45, 1)) * tail;
+    // A gentle arch with its top past the middle, then a tail that drops a little.
+    const line = 0.0492 + 0.005 * Math.sin(Math.min(1, u / 0.55) * Math.PI / 2) - 0.0075 * smoothstep(u, 0.55, 1) ** 1.3
       + face.up * (0.0125 - 0.0095 * u) - face.down * (0.005 * (1 - u) - 0.0005);
-    const x = side * (0.019 + 0.068 * u);
+    const x = side * (0.021 + 0.067 * u);
     const y = line + (v - 0.5) * thick;
-    return [x, y, front(x, y, face) + 0.0004 + 0.0024 * Math.sin(Math.PI * v) ** 0.6];
-  }, (t, v) => {
-    const u = side > 0 ? t : 1 - t;
-    // The outer rows and the tail melt into the skin.
-    const soft = Math.max(0.55 * smoothstep(Math.abs(v * 2 - 1), 0.5, 1), 0.45 * smoothstep(u, 0.8, 1));
-    return blend(paint.brow, paint.skin(), soft);
-  });
-}
-
-function addMouth(builder: Builder, face: Face, paint: Palette): void {
-  const open = face.grin;
-  const half = lerp(0.041 + face.smile * 0.002, 0.057, open);
-  // Nearly straight when calm; in a grin the corners are only a little higher.
-  const bend = (s: number) => -0.0732 + lerp(face.smile * 0.0068, 0.0064, open) * s * s;
-  const full = (s: number, power: number) => Math.max(0, 1 - Math.abs(s) ** 2) ** power;
-  // Wide, flat and round: deepest over the whole middle.
-  const wide = (s: number) => Math.max(0, 1 - Math.abs(s) ** 2.8) ** 0.85;
-  const gapTop = (s: number) => bend(s) + 0.0004 * full(s, 0.3) + 0.0022 * open * wide(s);
-  const gapBottom = (s: number) => bend(s) - 0.0005 * full(s, 0.3) - 0.0176 * open * wide(s);
-  const sheet = (reach: number, rows: number, y: (s: number, v: number) => number, lift: (s: number, v: number) => number, color: (s: number, v: number) => Paint, cols = 30) => {
-    const s = (t: number) => (t * 2 - 1) * reach;
-    builder.grid(cols, rows, (t, v): Point => {
-      const x = s(t) * half;
-      const high = y(s(t), v);
-      return [x, high, front(x, high, face) + lift(s(t), v)];
-    }, (t, v) => color(s(t), v));
+    return { u, full: cap * tail, x, y };
   };
-  const dim = (color: Paint, by: number): Paint => [color[0] * by, color[1] * by, color[2] * by];
-  // Lips fade into the skin at their outer edge and corners, so they have no rim.
-  const lip = (color: Paint, s: number, outer: number) => blend(color, paint.skin(), Math.max(0.7 * smoothstep(outer, 0.6, 1), smoothstep(Math.abs(s), 0.72, 1)));
-
-  // Mouth line when closed, the inside of the mouth when open.
-  sheet(0.98, 4, (s, v) => lerp(gapBottom(s), gapTop(s), v), () => 0.002, () => paint.inside);
-  // Teeth: columns fall on every fifth of the half width, where each gap is painted and notched.
-  const gap = (s: number) => (Math.abs(Math.sin(s * Math.PI * 5)) < 0.01 ? 1 - 0.6 * Math.abs(s) : 0);
-  sheet(0.9, 2, (s, v) => gapTop(s) - (1 - v) * (0.65 * (gapTop(s) - gapBottom(s)) - 0.0011 * gap(s)) * open, (s, v) => lerp(0.0028, 0.0036, v),
-    (s, v) => dim(paint.tooth, (1 - 0.27 * gap(s)) * (1 - 0.18 * smoothstep(Math.abs(s), 0.5, 0.9)) * (v > 0.9 ? 0.9 : 1)), 36);
-  sheet(1, 5, (s, v) => {
-    const bow = 0.0014 * bell(Math.abs(s) - 0.24, 0.17) - 0.0003 * bell(s, 0.1);
-    return gapTop(s) + v * (0.0092 * full(s, 0.75) + bow) * (1 - 0.42 * open);
-  }, (s, v) => 0.0006 + 0.0032 * Math.sin(Math.PI * (0.14 + v * 0.86)) * full(s, 0.35), (s, v) => lip(paint.lip, s, v));
-  sheet(1, 6, (s, v) => gapBottom(s) - (1 - v) * 0.0136 * full(s, 0.7) * (1 - 0.1 * open),
-    (s, v) => 0.0006 + 0.0027 * Math.sin(Math.PI * (0.86 * v)) * full(s, 0.35),
-    (s, v) => lip(paint.lipLow, s, 1 - v));
+  builder.grid(26, 8, (t, v) => {
+    const { full, x, y } = spot(t, v);
+    // Round across, with both edges just under the skin.
+    return [x, y, front(x, y, face) - 0.0005 + 0.0017 * Math.sqrt(Math.sin(Math.PI * v)) * full];
+  }, (t, v) => {
+    const { x, y } = spot(t, v);
+    return blend(paint.brow, paint.at(x, y), 0.2 * smoothstep(Math.abs(v * 2 - 1), 0.75, 1));
+  });
 }
 
 function addEar(builder: Builder, side: number, face: Face, paint: Palette): void {
@@ -182,5 +161,4 @@ export function addFeatures(builder: Builder, face: Face, paint: Palette): void 
     addEye(builder, side, face, paint);
     addBrow(builder, side, face, paint);
   }
-  addMouth(builder, face, paint);
 }

@@ -13,12 +13,13 @@ export const STILL: Face = { smile: 0, grin: 0, blink: 0, up: 0, down: 0, gazeX:
 /** height, half width, front, back */
 const SECTIONS = [
   [-0.148, 0.000, 0.072, 0.064],
-  [-0.145, 0.025, 0.091, 0.044],
-  [-0.138, 0.052, 0.103, 0.022],
-  [-0.127, 0.077, 0.110, -0.006],
-  [-0.110, 0.096, 0.114, -0.036],
+  [-0.143, 0.040, 0.094, 0.040],
+  [-0.134, 0.063, 0.106, 0.015],
+  [-0.120, 0.084, 0.112, -0.018],
+  [-0.106, 0.099, 0.1145, -0.044],
   [-0.092, 0.107, 0.115, -0.062],
-  [-0.072, 0.114, 0.115, -0.088],
+  [-0.078, 0.112, 0.115, -0.080],
+  [-0.065, 0.116, 0.1155, -0.096],
   [-0.045, 0.120, 0.116, -0.117],
   [-0.012, 0.122, 0.114, -0.131],
   [0.030, 0.120, 0.114, -0.140],
@@ -77,11 +78,43 @@ function section(y: number, face: Face): { w: number; front: number; back: numbe
 }
 
 export const bell = (x: number, sx: number, y = 0, sy = 1): number => Math.exp(-((x / sx) ** 2) - (y / sy) ** 2);
-/** Flatter on top and quicker to fall than a bell: a soft ball. */
-const ball = (x: number, y: number, power: number): number => Math.exp(-((x * x + y * y) ** power));
+/** A maximum that leaves a round fillet of width k where two forms meet. */
+const join = (a: number, b: number, k: number): number => Math.max(a, b) + Math.max(k - Math.abs(a - b), 0) ** 2 / (4 * k);
+/** The fillet between the tip and a wing: wide, so the crease is shallow. */
+const FILLET = 0.008;
+/**
+ * A ball of radius r seen from the front, its centre `sunk` in front of the
+ * plain skin, at (dx, dy) from its middle. Past its rim it runs down into the
+ * skin: fast underneath, gently at the sides, where the grid is coarser.
+ */
+function dome(dx: number, dy: number, r: number, sunk: number): number {
+  const d = Math.hypot(dx, dy);
+  const below = d > 0 ? clamp(-dy / d, 0, 1) : 0;
+  const from = lerp(0.72, 0.9, below);
+  if (d <= from * r) return sunk + Math.sqrt(r * r - d * d);
+  const run = (lerp(2.3, 1.3, below) - from) * r;
+  const t = Math.min(1, (d - from * r) / run);
+  const rim = sunk + r * Math.sqrt(1 - from * from);
+  const slope = (-from / Math.sqrt(1 - from * from)) * run;
+  // Leaves the ball at the ball's own slope, so no ring shows.
+  return (2 * t ** 3 - 3 * t ** 2 + 1) * rim + (t ** 3 - 2 * t ** 2 + t) * slope + (-2 * t ** 3 + 3 * t ** 2) * -FILLET;
+}
+
+/** A round tip, two smaller wings, and a soft bridge that widens down into the tip. */
+function nose(side: number, y: number): number {
+  const down = clamp((0.028 - y) / 0.058, 0, 1);
+  const bridge = lerp(0.0025, 0.017, down ** 1.3) * bell(side, lerp(0.009, 0.014, down))
+    * smoothstep(y, -0.042, -0.028) * (1 - smoothstep(y, 0.016, 0.04));
+  const tip = dome(side, y + 0.0305, 0.018, 0.0095);
+  const wing = dome(side - 0.0205, y + 0.035, 0.012, 0.0016);
+  // Both are zero well clear of the nose, so the rest of the face stays where it is.
+  const balls = Math.max(0, join(join(tip, wing, FILLET), 0, 0.006));
+  // A high power mean: a smooth maximum that does not pile the bridge onto the tip.
+  return (balls ** 4 + bridge ** 4) ** 0.25;
+}
 
 /** The fold from a nose wing down past the mouth corner. */
-const FOLD = [[0.03, -0.033], [0.053, -0.053], [0.065, -0.082]];
+const FOLD = [[0.036, -0.034], [0.06, -0.052], [0.069, -0.072], [0.07, -0.092]];
 function fromFold(x: number, y: number): number {
   let nearest = 1;
   for (let i = 1; i < FOLD.length; i++) {
@@ -97,21 +130,21 @@ function fromFold(x: number, y: number): number {
 function relief(x: number, y: number, face: Face): number {
   const side = Math.abs(x);
   let z = 0;
-  z += 0.0045 * bell(side - 0.047, 0.033, y - 0.056, 0.012);                       // brow ridge
-  z -= 0.0055 * bell(side - 0.052, 0.024, y - 0.02, 0.017);                       // eye sockets
-  // Nose: a low bridge that widens into a round tip, with two smaller soft wings.
-  const down = clamp((0.028 - y) / 0.055, 0, 1);
-  z += lerp(0.0025, 0.0085, down) * bell(x, lerp(0.0085, 0.013, down)) * smoothstep(y, -0.042, -0.022) * (1 - smoothstep(y, 0.016, 0.042));
-  z += 0.0178 * ball(x / 0.019, (y + 0.029) / (y > -0.029 ? 0.0175 : 0.0155), 1.15);
-  z += 0.0108 * ball((side - 0.022) / 0.0115, (y + 0.036) / 0.0108, 1.4);
-  z += 0.005 * bell(x, 0.042, y + 0.073, 0.022);                                  // mouth mound
-  z += 0.007 * bell(x, 0.044, y + 0.123, 0.019);                                  // chin
+  z += 0.0042 * bell(side - 0.05, 0.033, y - 0.052, 0.012);                        // brow ridge
+  z -= 0.0022 * bell(side - 0.054, 0.028, y - 0.02, y > 0.02 ? 0.017 : 0.013);                      // eye sockets
+  z += nose(side, y);
+  z += 0.0045 * bell(x, 0.044, y + 0.077, 0.022);                                  // mouth mound
+  z -= 0.0022 * bell(x, 0.03, y + 0.105 + 0.004 * face.grin, 0.0075);             // dip under the lower lip
+  z += 0.005 * bell(x, 0.032, y + 0.123, 0.017) + 0.003 * bell(x, 0.055, y + 0.12, 0.024);   // chin ball
   z += 0.0068 * bell(side - 0.066, 0.033, y + 0.035, 0.038);                      // full cheeks
-  z -= 0.0025 * bell(x, 0.026, y + 0.099, 0.008);
-  const cheer = face.smile * 0.35 + face.grin;
-  if (cheer) z += 0.0085 * cheer * bell(side - 0.061, 0.024, y + 0.02, 0.022);
+  // A small soft dimple where the lips meet.
+  const corner = lerp(0.043 + 0.001 * face.smile, 0.0585, face.grin);
+  z -= 0.0007 * bell(side - corner, 0.0055, y - lerp(-0.0775 + 0.0055 * face.smile, -0.0613, face.grin), 0.0048);
+  // Cheek balls, up under the eyes in a grin.
+  const cheer = face.smile * 0.3 + face.grin;
+  if (cheer) z += 0.012 * cheer * bell(side - 0.059, 0.022, y + 0.019, y > -0.019 ? 0.017 : 0.028);
   // Only near the fold, the one part of this that is not cheap.
-  if (side < 0.09 && y < -0.01 && y > -0.11) z -= (0.0005 + 0.0024 * face.grin) * bell(fromFold(side, y), 0.0075);
+  if (side < 0.1 && y < -0.01 && y > -0.115) z -= (0.0003 + 0.0019 * face.grin) * bell(fromFold(side, y), 0.01);
   return z;
 }
 
