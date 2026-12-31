@@ -1,6 +1,6 @@
 /**
  * stations/contact — Long smooths a letter on a standing table, folds it into a
- * paper plane, throws it to a far light, and waves.
+ * paper plane, throws it towards a far light, and waves.
  */
 import { BoxGeometry, CylinderGeometry, Group, Matrix4, Mesh, MeshBasicMaterial, Quaternion, SphereGeometry, Vector3 } from 'three';
 import { addMesh } from '../../../stage/add-mesh';
@@ -8,8 +8,8 @@ import { follow, phase, reach, spring, type Follow } from '../../motion';
 import { bake, block, glow, Instances, plate, solid } from '../../shapes';
 import type { CreateStation, Shot, View } from '../../types';
 import { ARRIVE, createFlight, RELEASE } from './flight';
-import { createLetter } from './letter';
-import { createLong, FACING, from, THROWING, TOP, UP } from './long';
+import { createLetter, lay } from './letter';
+import { createLong, FACING, from, HELD, HOLD, PICK, PINCH, THROWING, TOP, UP } from './long';
 import { createMailbox } from './mailbox';
 
 const PIECES = 40;
@@ -52,9 +52,6 @@ export const create: CreateStation = (kit) => {
   const release = from(THROWING, 0.4, -0.27, 1.66);
   const aim = new Vector3(Math.sin(THROWING), 0.22, Math.cos(THROWING)).normalize();
   const flight = createFlight(release, aim);
-  const long = createLong({ letter, flight, flat, centre, forward, across, aim, release });
-  const { foldAt } = long;
-
   // ─── The plane ──────────────────────────────────────────────────────────────
   const nose = new Vector3();
   const side = new Vector3();
@@ -76,6 +73,12 @@ export const create: CreateStation = (kit) => {
     return out.premultiply(bank.setFromAxisAngle(nose, roll));
   };
   facingAlong(aim, 0, inHand);
+  // held up to the visitor: nose to the right, the top tipped towards the camera
+  const shown = facingAlong(new Vector3(1, 0.3, -0.15), 0.15, new Quaternion());
+  const long = createLong({ letter, flight, flat, centre, forward, across, aim, release, shownTurn: shown, aimedTurn: inHand });
+  const { foldAt } = long;
+  const handTurn = new Quaternion();
+  const off = new Vector3();
   const planeSpot = new Vector3();
   const step = new Vector3();
 
@@ -92,22 +95,29 @@ export const create: CreateStation = (kit) => {
 
   const view = (center: [number, number, number], width: number, height: number, yaw: number, pitch: number): View => ({ center, width, height, yaw, pitch });
   const close: [number, number, number] = [centre.x - 0.1, 1.2, centre.z - 0.06];
+  const sheet: [number, number, number] = [centre.x, 1.08, centre.z];
+  const wider: [number, number, number] = [centre.x - 0.07, 1.16, centre.z];
+  const held: [number, number, number] = [-0.45, 1.36, 0.7];
   const shots: Shot[] = kit.compact ? [
-    { at: 0, view: view(close, 1.4, 1.35, 0.35, 0.5) },
-    { at: 0.13, view: view(close, 1.3, 1.25, 0.25, 0.62) },
-    { at: 0.43, view: view(close, 1.3, 1.25, 0.1, 0.55) },
+    { at: 0, view: view(close, 1.4, 1.35, 0.3, 0.6) },
+    { at: 0.13, view: view(sheet, 0.85, 0.85, 0.15, 0.85) },
+    { at: 0.32, view: view(sheet, 0.85, 0.85, 0.1, 0.85) },
+    { at: 0.42, view: view([held[0] - 0.15, held[1], held[2]], 1.15, 1.1, 0.1, 0.32) },
+    { at: 0.49, view: view([held[0] - 0.15, held[1], held[2]], 1.15, 1.1, 0.1, 0.32) },
     { at: 0.56, view: view([-0.7, 1.4, 0.4], 1.7, 1.8, 0.05, 0.08) },
-    { at: 0.72, view: view([0.9, 1.65, -1.4], 3.6, 3.2, -0.3, 0.05) },
-    { at: 0.95, view: view([0.05, 1.55, -0.6], 2.6, 2.5, -0.34, 0.05) },
-    { at: 1, view: view([0.05, 1.55, -0.6], 2.6, 2.5, -0.34, 0.05) },
+    { at: 0.72, view: view([0.2, 1.8, -1.0], 2.8, 2.6, -0.3, 0.05) },
+    { at: 0.85, view: view([-0.1, 1.65, -0.4], 2.2, 2.3, -0.3, 0.05) },
+    { at: 1, view: view([-0.1, 1.65, -0.4], 2.2, 2.3, -0.3, 0.05) },
   ] : [
-    { at: 0, view: view(close, 1.8, 1.6, 0.35, 0.42) },
-    { at: 0.13, view: view(close, 1.55, 1.35, 0.25, 0.6) },
-    { at: 0.43, view: view(close, 1.55, 1.35, 0.1, 0.52) },
+    { at: 0, view: view(close, 1.8, 1.6, 0.3, 0.55) },
+    { at: 0.13, view: view(wider, 1.2, 1.09, 0.15, 0.85) },
+    { at: 0.32, view: view(wider, 1.2, 1.09, 0.1, 0.85) },
+    { at: 0.42, view: view(held, 1.3, 1.15, 0.1, 0.32) },
+    { at: 0.49, view: view(held, 1.3, 1.15, 0.1, 0.32) },
     { at: 0.56, view: view([-0.55, 1.4, 0.35], 2.3, 2.1, 0.05, 0.08) },
-    { at: 0.72, view: view([1.0, 1.75, -1.6], 4.4, 3.6, -0.28, 0.04) },
-    { at: 0.95, view: view([0.3, 1.6, -0.7], 3.6, 2.9, -0.34, 0.05) },
-    { at: 1, view: view([0.3, 1.6, -0.7], 3.6, 2.9, -0.34, 0.05) },
+    { at: 0.72, view: view([0.4, 1.85, -1.1], 3.6, 3.0, -0.28, 0.04) },
+    { at: 0.95, view: view([0.3, 1.7, -0.7], 3.4, 2.8, -0.34, 0.05) },
+    { at: 1, view: view([0.3, 1.7, -0.7], 3.4, 2.8, -0.34, 0.05) },
   ];
 
   const lamp = { at: from(FACING, 0.3, 0.5, 1.7), color: glow(colors.warm).color, intensity: 0.6, distance: 3 };
@@ -124,36 +134,37 @@ export const create: CreateStation = (kit) => {
     update({ p, time, dt, hover }) {
       const lifting = follow(hoverState, hover === 'email' ? 1 : 0, 10, dt);
       letter.fold(foldAt(p, lifting));
-      letter.shine(0.1 + 0.6 * phase(p, RELEASE, 0.66));
+      // white in his shadowed hand too, and more so in the air
+      letter.shine(0.1 + 0.45 * phase(p, PICK, 0.37));
       const plane = letter.group;
-      if (p < 0.445) {
+      if (p < PICK) {
         plane.position.copy(centre);
-        plane.quaternion.copy(flat);
+        plane.quaternion.copy(flat).multiply(lay(foldAt(p, 0).half, along));
       } else if (p < RELEASE) {
-        // picked up: it rides on the fingers and tips towards the light
-        const taken = reach(phase(p, 0.445, 0.485));
-        planeAt.copy(kit.long.palm(0, planeSpot));
-        planeAt.y += 0.035;
-        plane.position.lerpVectors(centre, planeAt, taken);
-        plane.quaternion.slerpQuaternions(flat, inHand, taken);
+        // it goes where the hand that pinches it goes
+        long.planeTurn(p, plane.quaternion);
+        handTurn.copy(plane.quaternion).multiply(HELD);
+        kit.long.palm(0, planeSpot).sub(off.copy(PINCH).applyQuaternion(handTurn)).sub(off.copy(HOLD).applyQuaternion(plane.quaternion));
+        plane.position.lerpVectors(centre, planeSpot, reach(phase(p, PICK, 0.37)));
       } else {
         const u = flight.flown(p);
         flight.point(u, plane.position);
         flight.tangent(u, ahead);
         // it banks into the turn: the sharper the curve ahead, the more
         const turn = ahead.z * flight.tangent(u + 0.08, after).x - ahead.x * after.z;
-        facingAlong(ahead, Math.max(-0.7, Math.min(0.7, -2.2 * turn)) + 0.3 * Math.sin(Math.PI * u), flying);
+        const settled = reach(phase(u, 0.55, 0.95));
+        const roll = Math.max(-0.7, Math.min(0.7, -2.2 * turn)) + 0.3 * Math.sin(Math.PI * u);
+        facingAlong(ahead, roll + (1.15 - roll) * settled, flying);
         plane.quaternion.slerpQuaternions(inHand, flying, reach(phase(p, RELEASE, 0.625)));
-        plane.position.y += Math.sin(time * 1.3) * 0.01;
+        plane.position.y += Math.sin(time * 1.3) * (0.01 + 0.03 * settled);
       }
-      // a touch larger once it is far, so that it never gets lost; then the light takes it
-      const size = (1 + 0.5 * reach(phase(p, 0.64, 0.82))) * (1 - reach(phase(p, ARRIVE - 0.005, ARRIVE + 0.025)));
-      plane.visible = size > 0.01;
-      plane.scale.setScalar(Math.max(0.01, size));
+      // larger in the air, so that it reads as a plane to the end
+      const size = 1 + 0.45 * reach(phase(p, 0.62, 0.8));
+      plane.scale.setScalar(size);
       proxy.position.copy(plane.position);
 
       const head = flight.flown(p) - 0.012;
-      const length = TAIL * (1 - reach(phase(p, ARRIVE, 0.93)));
+      const length = TAIL * (1 - reach(phase(p, ARRIVE - 0.06, ARRIVE + 0.02)));
       for (let i = 0; i < PIECES; i++) {
         const from = Math.max(0, head - (length * (i + 1)) / PIECES);
         const to = Math.max(0, head - (length * i) / PIECES);

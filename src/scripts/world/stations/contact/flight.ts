@@ -1,21 +1,21 @@
 /**
- * flight.ts — the plane's glide from the hand to the light, as a curve of story
- * progress: out and up, one wide bank, away, and into the light from the front.
- * One cubic, so the curvature never jumps.
+ * flight.ts — the plane's glide from the hand, as a curve of story progress: out
+ * and up, one wide bank behind, and back round to glide in front, on course for
+ * the light but near enough to stay readable. One cubic, so the curvature never jumps.
  */
 import { CubicBezierCurve3, Vector3 } from 'three';
 import { clamp01, phase } from '../../motion';
-import { LIGHT } from './mailbox';
 
 export const RELEASE = 0.6;
-export const ARRIVE = 0.86;
+export const ARRIVE = 0.82;
+const END = new Vector3(-0.2, 2.3, -0.8);
 
 export function createFlight(from: Vector3, aim: Vector3) {
   const curve = new CubicBezierCurve3(
     from,
-    from.clone().addScaledVector(aim, 1.5).add(new Vector3(0, 0.9, 0)),
-    new Vector3(LIGHT.x + 1, LIGHT.y + 1.3, LIGHT.z + 3.8),
-    new Vector3(LIGHT.x, LIGHT.y, LIGHT.z + 0.2),
+    from.clone().addScaledVector(aim, 1.8).add(new Vector3(0, 1.0, -1.2)),
+    new Vector3(-1.2, 2.1, -1.5),
+    END,
   );
   /** Share of the path flown: quick out of the hand, slowing all the way. */
   const flown = (p: number) => 1 - (1 - phase(p, RELEASE, ARRIVE)) ** 1.7;

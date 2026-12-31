@@ -12,6 +12,7 @@ const H = LONG / 2;
 const HALF = WIDE / 2;
 const WING = 0.055;                 // the wing fold at the tail, from the centre line
 const UPRIGHT = 1.5;                // radians each half stands up in the keel
+const SPREAD = 1.22;                // the wings open less than that, into a shallow V
 
 type P = [number, number];
 interface Panel { side: number; outline: P[]; corner: boolean; wing: boolean }
@@ -33,6 +34,10 @@ function panels(): Panel[] {
     ];
   });
 }
+
+/** The roll that keeps the right half flat on the table while the left one is folded over it. */
+export const lay = (half: number, out: Quaternion): Quaternion => out.setFromAxisAngle(ROLL, UPRIGHT * half);
+const ROLL = new Vector3(0, 1, 0);
 
 export interface Folds { corner: [number, number]; half: number; wing: [number, number]; curl: number; ripple: number }
 
@@ -91,9 +96,11 @@ export function createLetter(colors: Colors) {
       about(out, NOSE, [side * HALF, EDGE_Y], side * Math.PI * k);
       out.z += 0.0025 * k;
     }
-    if (panel.wing) about(out, NOSE, [side * WING, -H], side * UPRIGHT * folds.wing[i]);
+    if (panel.wing) about(out, NOSE, [side * WING, -H], side * SPREAD * folds.wing[i]);
     about(out, [0, -H], [0, H], -side * UPRIGHT * folds.half);
     out.x += side * 0.0015 * folds.half;
+    // as the wings open they are creased to a point: a straight edge from the nose to each tail corner
+    out.x *= 1 - Math.min(1, folds.wing[i]) * Math.max(0, out.y + H) / LONG * (Math.abs(x) > WING ? 1 : 0);
     return out;
   }
 

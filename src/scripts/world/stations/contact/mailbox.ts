@@ -40,13 +40,13 @@ export function createMailbox(colors: Colors) {
   return {
     group,
     update(p: number, time: number) {
-      const answer = spring((p - 0.845) * 12, 2.2, 0.35);
-      const flash = Math.exp(-Math.max(0, p - 0.855) * 30) * phase(p, 0.835, 0.855);
+      const answer = spring((p - 0.805) * 12, 2.2, 0.35);
+      const flash = Math.exp(-Math.max(0, p - 0.815) * 30) * phase(p, 0.795, 0.815);
       const breath = 1 + 0.06 * Math.sin(time * 2);
       core.scale.setScalar(breath * (0.6 + 0.35 * answer + 0.5 * flash));
       halos.forEach((halo, i) => halo.scale.setScalar(breath * (0.45 + 0.3 * answer + flash * (0.3 + i * 0.15))));
       rings.forEach((ring, i) => {
-        const k = (p - 0.855 - i * 0.025) / 0.11;
+        const k = (p - 0.815 - i * 0.025) / 0.11;
         // after the story, one slow ring now and then
         const idle = p >= 0.99 && i === 0 ? (time * 0.4) % 1 : 0;
         const u = idle || k;
