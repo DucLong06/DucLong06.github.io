@@ -2,7 +2,7 @@
  * post.ts — the socket post and the row of path lamps it wakes, one after the
  * other, towards the next station.
  */
-import { Color, CylinderGeometry, Group, Mesh, SphereGeometry, TorusGeometry, Vector3 } from 'three';
+import { BufferAttribute, Color, CylinderGeometry, Group, Mesh, type MeshBasicMaterial, SphereGeometry, TorusGeometry, Vector3 } from 'three';
 import { addMesh } from '../../../stage/add-mesh';
 import { phase, spring } from '../../motion';
 import { bake, block, glow, Instances, solid } from '../../shapes';
@@ -10,6 +10,19 @@ import type { StationKit } from '../../types';
 
 export const SOCKET = new Vector3(0.78, 1.04, 0.38);
 export const LAMPS = [1.4, 1.95, 2.5, 3.05, 3.6].map((x, i) => new Vector3(x, 0, 0.08 - i * 0.09));
+
+/** Paints a lamp ball so that it reads as round: darker at the rim, a bright spot up front. */
+function shaded(ball: SphereGeometry): SphereGeometry {
+  const normal = ball.getAttribute('normal');
+  const tint = new Float32Array(normal.count * 3);
+  const light = new Vector3(-0.2, 0.55, 0.8).normalize();
+  const way = new Vector3();
+  for (let i = 0; i < normal.count; i++) {
+    const facing = Math.max(0, way.fromBufferAttribute(normal, i).dot(light));
+    tint.fill(0.4 + 0.6 * facing + 0.9 * facing ** 10, i * 3, i * 3 + 3);
+  }
+  return ball.setAttribute('color', new BufferAttribute(tint, 3));
+}
 
 export function createPost(kit: StationKit) {
   const { colors } = kit;
@@ -33,13 +46,16 @@ export function createPost(kit: StationKit) {
   const ring = new Mesh(new TorusGeometry(0.098, 0.012, 8, 40), lampLook);
   ring.rotation.y = Math.PI / 2;
   ring.position.set(SOCKET.x - 0.006, SOCKET.y, SOCKET.z);
-  const globe = new Mesh(new SphereGeometry(0.085, 24, 16), lampLook);
+  const globeLook = lampLook.clone();
+  globeLook.vertexColors = true;
+  const globe = new Mesh(shaded(new SphereGeometry(0.085, 24, 16)), globeLook);
   globe.position.set(x, 1.33, SOCKET.z);
   group.add(ring, globe);
 
   const stems = new Instances(new CylinderGeometry(0.022, 0.035, 0.42, 14), shell, LAMPS.length);
   const feet = new Instances(new CylinderGeometry(0.09, 0.11, 0.04, 24), metal, LAMPS.length);
-  const bulbs = new Instances(new SphereGeometry(1, 20, 14), glow('#FFFFFF', 1.5), LAMPS.length);
+  const bulbs = new Instances(shaded(new SphereGeometry(1, 20, 14)), glow('#FFFFFF', 1.5), LAMPS.length);
+  (bulbs.material as MeshBasicMaterial).vertexColors = true;
   const pools = new Instances(new TorusGeometry(1, 0.035, 6, 40).rotateX(Math.PI / 2).scale(1, 0.05, 1), glow(colors.warm, 1), LAMPS.length);
   const at = new Vector3();
   LAMPS.forEach((lamp, i) => {
@@ -62,6 +78,7 @@ export function createPost(kit: StationKit) {
     update(p: number, time: number, near: (lamp: Vector3) => number) {
       const main = spring((p - 0.705) * 7, 3, 0.45);
       lampLook.color.copy(cool).lerp(bright, main * (0.9 + 0.1 * Math.sin(time * 2)));
+      globeLook.color.copy(lampLook.color);
       globe.scale.setScalar(1 + 0.12 * Math.sin(Math.min(1, phase(p, 0.705, 0.76)) * Math.PI));
       LAMPS.forEach((lamp, i) => {
         const k = spring((p - 0.74 - i * 0.032) * 7, 5, 0.4);

@@ -13,6 +13,7 @@ import { createHand, palmTo } from './hand';
 const Z = -0.34;
 const HEIGHT = [0.62, 0.93, 1.24, 1.55];
 const START = 0.065;   // first round
+const GRAB = 0.026;    // his hand is on the token
 const ROUND = 0.042;
 /** who is at each node, level by level */
 const TEAMS = [[0, 1, 2, 3, 4, 5, 6, 7], [1, 2, 4, 7], [2, 4], [2]];
@@ -127,6 +128,7 @@ export function createTechleague(kit: StationKit, mats: Materials): Diorama {
   const hold = palmTo(0, [0, -1, 0], [1, 0, -0.1]);
   const fist = palmTo(0, [0, 0, -1], [0, 1, 0]);
   const palmAt = new Vector3();
+  const held = new Vector3();
   const low = mouth.clone().setY(0.96);
   const flip = new Quaternion();
 
@@ -136,10 +138,12 @@ export function createTechleague(kit: StationKit, mats: Materials): Diorama {
       const cheer = reach(phase(p, 0.185, 0.2)) - reach(phase(p, 0.215, 0.228));
       if (cheer > 0) out.hands[0] = hand(out.at, out.heading, palmAt.set(-0.73, 1.78 + Math.sin(p * 900) * 0.025, 1.06), fist, cheer, 1);
       else {
-        const set = reach(phase(p, 0.026, 0.048));
+        // over the cup, takes the token waiting in it, lifts it and lets it fall back in
+        const set = reach(phase(p, 0.006, GRAB));
+        const lift = reach(phase(p, 0.028, 0.038)) - reach(phase(p, 0.04, 0.05));
         const k = 0.55 + 0.45 * set - reach(phase(p, 0.062, 0.09));
-        palmAt.set(mouth.x - 0.1 * (1 - set), mouth.y + 0.075 + 0.05 * (1 - set), mouth.z);
-        out.hands[0] = hand(out.at, out.heading, palmAt, hold, k, p < 0.05 ? 0.7 : 0);
+        palmAt.set(mouth.x - 0.1 * (1 - set), mouth.y + 0.05 + 0.08 * lift + 0.05 * (1 - set), mouth.z);
+        out.hands[0] = hand(out.at, out.heading, palmAt, hold, k, p >= GRAB && p < 0.05 ? 0.7 : 0);
       }
       out.lean = 0.14 * (1 - reach(phase(p, 0.06, 0.1)));
       if (p < 0.062) out.look.copy(mouth);
@@ -147,9 +151,16 @@ export function createTechleague(kit: StationKit, mats: Materials): Diorama {
       out.mood = p > 0.18 ? 'glad' : 'calm';
       out.nod = p > 0.195;
     },
-    update({ p, time, hover }, palm) {
-      // the token: in his hand, into the mouth, down the chute
-      if (p < 0.05) token.position.copy(palm(0)).y -= 0.05;
+    update({ p, time, hover, active }, palm) {
+      // the token: in the cup, in his hand, back into the mouth, down the chute.
+      // A neighbour never reads his hand: he is somewhere else then.
+      if (p < 0.05) {
+        token.position.copy(mouth);
+        if (active && p > GRAB) {
+          held.copy(palm(0)).y -= 0.05;
+          token.position.lerp(held, reach(phase(p, GRAB, 0.032)));
+        }
+      }
       else if (p < 0.056) token.position.lerpVectors(mouth, low, reach(phase(p, 0.05, 0.056))).y += 0.01;
       else token.position.lerpVectors(low, chuteEnd, reach(phase(p, 0.056, START)));
       token.visible = p < START;

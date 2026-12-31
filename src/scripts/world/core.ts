@@ -16,6 +16,7 @@ import { createDirection, createLeg, createWalker, resetDirection } from './walk
 import type { Colors, Frame } from './types';
 
 const root = document.documentElement;
+const TOP_SPEED = 14;  // stations are two apart, so the whole page takes under two seconds
 const FLIGHT = 3;      // |dg/dt| above this is a menu jump: Long is out of sight
 
 function readColors(): Colors {
@@ -127,9 +128,9 @@ export async function startWorld(): Promise<void> {
     if (frozen) { state.x = target; state.v = 0; }
     else {
       follow(state, target, 9, dt);
-      if (Math.abs(state.x - before) > 9 * dt) {
-        state.x = before + Math.sign(state.x - before) * 9 * dt;
-        state.v = Math.sign(state.v) * 9;
+      if (Math.abs(state.x - before) > TOP_SPEED * dt) {
+        state.x = before + Math.sign(state.x - before) * TOP_SPEED * dt;
+        state.v = Math.sign(state.v) * TOP_SPEED;
       }
       if (Math.abs(target - state.x) < 0.0005) state.x = target;
     }
@@ -144,7 +145,9 @@ export async function startWorld(): Promise<void> {
     const walking = k > 1 && i < PLACES.length - 1;
     const station = stations[i];
     activeIndex = walking ? -1 : i;
-    const live = frozen || paused ? 0 : dt;
+    // Paused, the visitor still moves the story by scrolling: he takes each pose at once.
+    const posed = frozen || paused;
+    const live = posed ? 0 : dt;
     frame.dt = live;
     frame.p = walking ? 1 : Math.min(1, k);
     frame.t = frame.p * (station?.seconds ?? 0);
@@ -158,8 +161,8 @@ export async function startWorld(): Promise<void> {
     walker.object.visible = speed <= FLIGHT;
     resetDirection(direction);
     if (walking) {
-      leg.walk(direction, curves[i], i, k - 1, stations[i], stations[i + 1], frame, frozen);
-      walker.pose(null, direction, live, frozen);
+      leg.walk(direction, curves[i], i, k - 1, stations[i], stations[i + 1], frame, posed);
+      walker.pose(null, direction, live, posed);
     } else {
       leg.rest();
       if (station) {
@@ -168,7 +171,7 @@ export async function startWorld(): Promise<void> {
         const [x, z] = spots(PLACES[i], compact).enter;
         direction.at.set(x, 0, z);
       }
-      walker.pose(PLACES[i], direction, live, frozen);
+      walker.pose(PLACES[i], direction, live, posed);
     }
 
     // Stations: the active one first, then visible neighbours resting at an end.
@@ -199,9 +202,8 @@ export async function startWorld(): Promise<void> {
     const lamp = station?.lamp;
     if (lamp) worldPoint(PLACES[i], lamp.at.x, lamp.at.z, lampAt, lamp.at.y);
     set.lamp(lamp, lampAt);
-    const still3d = frozen || paused;
-    const swayX = follow(sway[0], still3d || !pointer.over ? 0 : pointer.ndc.x * 0.05, 4, dt);
-    const swayY = follow(sway[1], still3d || !pointer.over ? 0 : pointer.ndc.y * -0.03, 4, dt);
+    const swayX = follow(sway[0], posed || !pointer.over ? 0 : pointer.ndc.x * 0.05, 4, dt);
+    const swayY = follow(sway[1], posed || !pointer.over ? 0 : pointer.ndc.y * -0.03, 4, dt);
     director.aim(g, swayX, swayY, frozen ? 0 : dt);
     const { yaw, box, fogNear, fogFar } = director.frame;
     set.update(g, frame.time, director.camera.position, director.centre, yaw, box, fogNear, fogFar);

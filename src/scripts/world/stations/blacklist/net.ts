@@ -75,8 +75,8 @@ export function createNet({ colors }: StationKit, graph: Graph, plan: Plan, area
   ground.position.y = 0.006;
   group.add(ground, links, creep, pucks, caps, masts, tips, shells, shards, packets);
 
-  const idle = new Color('#5C6684');
-  const wire = new Color('#56607F');
+  const idle = new Color('#A3B0DC');
+  const wire = new Color('#8C9DD6');
   const [stop, accent, cobalt, white] = [colors.stop, colors.accent, colors.cobalt, '#EAF0FF'].map((c) => new Color(c));
   const tint = new Color();
   const at = new Vector3();

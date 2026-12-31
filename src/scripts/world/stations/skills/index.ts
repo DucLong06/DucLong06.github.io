@@ -21,14 +21,14 @@ import { createVault } from './vault';
 
 const view = (at: number, x: number, y: number, z: number, width: number, height: number, yaw = 0, pitch = 0.12): Shot => ({ at, view: { center: [x, y, z], width, height, yaw, pitch } });
 const WIDE: Shot[] = [
-  view(0, -0.05, 1.3, 0, 6.1, 3.2), view(0.1, -1.6, 1.05, 0.7, 2.6, 2.2, 0.12), view(0.19, -1.6, 1.05, 0.7, 2.6, 2.2, 0.12),
+  view(0, -0.34, 1.3, 0, 5.1, 3), view(0.1, -1.6, 1.05, 0.7, 2.6, 2.2, 0.12), view(0.19, -1.6, 1.05, 0.7, 2.6, 2.2, 0.12),
   view(0.31, -0.6, 1.15, 0.5, 2.9, 2.3, -0.18), view(0.47, 0.5, 1.35, 0.2, 3.6, 2.7, 0.2), view(0.68, 0, 1.6, -0.4, 4.6, 3, 0.06),
-  view(0.88, 0.1, 1.3, 0, 6, 3.2), view(1, 0.1, 1.3, 0, 6, 3.2),
+  view(0.88, 0.48, 1.3, 0, 5.6, 3), view(1, 0.48, 1.3, 0, 5.6, 3),
 ];
 const PHONE: Shot[] = [
-  view(0, -0.05, 1.65, 0, 3.6, 3.5), view(0.1, -0.85, 0.9, 0.6, 1.9, 2), view(0.19, -0.85, 0.9, 0.6, 1.9, 2),
-  view(0.31, -0.1, 0.95, 0.6, 2.2, 1.9), view(0.47, 0.1, 1.2, 0.4, 2.6, 2.4), view(0.64, 0, 2.1, -0.2, 2.7, 2.2),
-  view(0.74, 0, 2.7, -0.5, 2.7, 2), view(0.88, 0, 1.65, 0, 3.6, 3.5), view(1, 0, 1.65, 0, 3.6, 3.5),
+  view(0, -0.2, 1.65, 0, 3.85, 3.5), view(0.1, -0.85, 0.9, 0.6, 1.9, 2), view(0.19, -0.85, 0.9, 0.6, 1.9, 2),
+  view(0.31, -0.1, 0.95, 0.6, 2.2, 1.9), view(0.47, 0.1, 1.2, 0.4, 2.6, 2.4), view(0.64, 0, 1.85, -0.2, 3.1, 2.9),
+  view(0.76, 0, 1.65, 0, 3.6, 3.5), view(0.88, 0.32, 1.65, 0, 4.1, 3.5), view(1, 0.32, 1.65, 0, 4.1, 3.5),
 ];
 /** the story seconds a machine takes to come up to speed */
 const WARM = 0.5;
@@ -82,7 +82,7 @@ export const create: CreateStation = (kit) => {
   return {
     root,
     seconds: SECONDS,
-    still: 0.86,
+    still: 0.95,
     shots: compact ? PHONE : WIDE,
     hotspots,
     lamp,

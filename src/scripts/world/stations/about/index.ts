@@ -87,7 +87,7 @@ export const create: CreateStation = (kit) => {
   const c = kit.compact;
   const shots: Shot[] = [
     { at: 0, view: view([c ? -0.3 : 0, 0.95, 0.5], c ? 2.5 : 3.1, 2.3, 0.12, 0.16) },
-    { at: 0.3, view: view([-0.3, 0.68, 0.9], c ? 1.5 : 1.9, 1.55, 0.55, 0.3) },
+    { at: 0.3, view: view([-0.3, 0.66, 0.9], c ? 1.6 : 2, 1.5, 0.05, 0.04) },
     { at: 0.5, view: view([0.3, 0.9, 0.7], c ? 2.3 : 2.9, 2.2, 0.1, 0.14) },
     { at: 0.68, view: view([0.96, 1.05, 0.45], c ? 1.3 : 1.6, 1.4, -0.22, 0.14) },
     { at: 0.73, view: view([0.96, 1.05, 0.45], c ? 1.3 : 1.6, 1.4, -0.2, 0.14) },
@@ -121,18 +121,19 @@ export const create: CreateStation = (kit) => {
       walk(t, out);
       const down = reach(phase(p, 0.19, 0.28)) - reach(phase(p, 0.31, 0.4));
       out.crouch = down;
-      out.lean = 1.18 * down + 0.22 * (reach(phase(p, 0.6, 0.68)) - reach(phase(p, 0.74, 0.8)));
+      out.lean = 0.86 * down + 0.22 * (reach(phase(p, 0.6, 0.68)) - reach(phase(p, 0.74, 0.8)));
       feet.copy(out.at);
       if (p < 0.6) {
         // reach down, take it, and let the arm come back up with it
         const k = reach(phase(p, 0.2, 0.29)) - reach(phase(p, 0.33, 0.45));
-        out.hands[1] = hand(feet, out.heading, grab, DOWN, p < 0.31 ? k : 1 - reach(phase(p, 0.31, 0.42)), p > 0.285 ? 1 : 0);
+        out.hands[1] = hand(feet, out.heading, grab, DOWN, p < 0.3 ? k : 1 - reach(phase(p, 0.3, 0.385)), p > 0.285 ? 1 : 0);
       } else {
         const k = reach(phase(p, RAISE, 0.655)) - reach(phase(p, 0.725, 0.775));
         seat(p, palmAt).y += 0.062;
         out.hands[1] = hand(feet, out.heading, palmAt, HOLD, k, p < 0.715 ? 1 : 0.1);
       }
-      if (p < 0.33) out.look.copy(LIE);
+      // eyes on the plug but the chin up, so that his face reads
+      if (p < 0.33) out.look.set(LIE.x + 0.25, 0.75, LIE.z + 0.55);
       else if (p < 0.55) out.look.set(1.2, 1.2, 0.8);
       else if (p < 0.76) out.look.copy(SOCKET);
       else if (p < 0.93) out.look.set(3.2, 0.5, 0);

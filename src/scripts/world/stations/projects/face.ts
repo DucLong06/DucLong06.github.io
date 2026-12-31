@@ -3,11 +3,11 @@
  * with a corner frame that snaps on, and a rack that grows pods with the load.
  */
 import {
-  BoxGeometry, CapsuleGeometry, CylinderGeometry, Group, Quaternion, SphereGeometry, TorusGeometry, Vector3,
+  BoxGeometry, CapsuleGeometry, CylinderGeometry, Group, type Mesh, Quaternion, SphereGeometry, TorusGeometry, Vector3,
 } from 'three';
 import { addMesh } from '../../../stage/add-mesh';
 import { coast, phase, reach, spring } from '../../motion';
-import { bake, block, glow, Instances } from '../../shapes';
+import { bake, block, glow, Instances, solid } from '../../shapes';
 import type { StationKit } from '../../types';
 import { addBase, type Diorama, type Materials } from './common';
 import { createHand, palmTo } from './hand';
@@ -15,9 +15,11 @@ import { createHand, palmTo } from './hand';
 const HUB = new Vector3(-0.05, 0, -0.02);
 const RIM = 0.52;
 const TOP = 0.93;
-const HEADS = 5;
+const HEADS = 4;
 const STEP = (Math.PI * 2) / HEADS;
-const HEAD_AT = 0.36;
+const HEAD_AT = 0.35;
+const HEAD_Y = 0.33;              // centre of a head above the ring
+const BIG = 0.145;                // radius of a head
 const SPOT = 0.3;                 // where on the ring the camera looks
 const GRAB = 0.545;
 const RELEASE = 0.575;
@@ -45,25 +47,35 @@ export function createFace(kit: StationKit, mats: Materials): Diorama {
   }
   notches.commit();
   ring.add(notches);
-  // Heads: an egg, a neck and shoulders. No faces.
-  for (let i = 0; i < HEADS; i++) {
-    const x = Math.sin(i * STEP) * HEAD_AT;
-    const z = Math.cos(i * STEP) * HEAD_AT;
-    const skin = i % 2 ? mats.paper : mats.shell;
-    addMesh(ring, new CapsuleGeometry(0.048, 0.1, 6, 16), mats.metal, [x, 0.045, z]).rotation.set(0, i * STEP, Math.PI / 2);
-    addMesh(ring, new CylinderGeometry(0.03, 0.04, 0.09, 14), skin, [x, 0.11, z]);
-    addMesh(ring, new SphereGeometry(0.103, 28, 20), skin, [x, 0.245, z], [0.92, 1.2, 1]);
-  }
+  // Heads: shoulders, a neck, an egg and two ears. No faces. One material each, so
+  // the tracked one can be lit differently.
+  const plain = [mats.shell, mats.metal];
+  const lit = solid(colors.paper, 0.45);
+  lit.emissive.set(colors.warm);
+  lit.emissiveIntensity = 0.45;
+  const heads = Array.from({ length: HEADS }, (_, i) => {
+    const bust = new Group();
+    bust.position.set(Math.sin(i * STEP) * HEAD_AT, 0, Math.cos(i * STEP) * HEAD_AT);
+    bust.rotation.y = i * STEP;   // looks outwards, ears to the sides
+    const skin = plain[i % 2];
+    addMesh(bust, new CapsuleGeometry(0.058, 0.16, 6, 16), skin, [0, 0.05, 0]).rotation.z = Math.PI / 2;
+    addMesh(bust, new CylinderGeometry(0.048, 0.062, 0.13, 16), skin, [0, 0.14, 0]);
+    addMesh(bust, new SphereGeometry(BIG, 28, 20), skin, [0, HEAD_Y, 0], [0.9, 1.2, 1]);
+    for (const side of [-1, 1]) addMesh(bust, new SphereGeometry(0.038, 14, 10), skin, [side * BIG * 0.9, HEAD_Y - 0.01, 0], [0.6, 1.25, 0.9]);
+    ring.add(bake(bust, false));
+    return bust.children as Mesh[];
+  });
   group.add(bake(ring, false));
 
-  // The corner frame.
+  // The corner frame, turned to the camera of this shot and centred on the head.
   const frame = new Group();
   frame.userData.live = true;
+  frame.rotation.set(-0.22, 0.34, 0, 'YXZ');
   const look = glow(colors.warm, 2.2);
   look.depthTest = false;   // drawn over the heads, as a detector draws its box
   for (const x of [-1, 1]) for (const y of [-1, 1]) {
-    block(frame, look, [0.085, 0.024, 0.014], [x * 0.115, y * 0.15, 0], 0);
-    block(frame, look, [0.024, 0.085, 0.014], [x * 0.147, y * 0.12, 0], 0);
+    block(frame, look, [0.11, 0.03, 0.014], [x * 0.14, y * 0.2, 0], 0);
+    block(frame, look, [0.03, 0.11, 0.014], [x * 0.18, y * 0.16, 0], 0);
   }
   bake(frame);
   for (const part of frame.children) part.renderOrder = 5;
@@ -107,7 +119,7 @@ export function createFace(kit: StationKit, mats: Materials): Diorama {
   const turned = palmTo(0, [0.25, -1, 0], [0.8, 0, -0.6]);
   const target = new Vector3();
   const aimed = new Vector3();
-  const headAt = (a: number, out: Vector3) => out.set(HUB.x + Math.sin(a) * HEAD_AT, TOP + 0.245, HUB.z + Math.cos(a) * HEAD_AT);
+  const headAt = (a: number, out: Vector3) => out.set(HUB.x + Math.sin(a) * HEAD_AT, TOP + HEAD_Y, HUB.z + Math.cos(a) * HEAD_AT);
 
   return {
     group,
@@ -130,8 +142,10 @@ export function createFace(kit: StationKit, mats: Materials): Diorama {
       const d = off - Math.floor(off / STEP) * STEP - STEP / 2;
       const since = (d + STEP / 2) / STEP;
       headAt(SPOT + d, target);
-      frame.position.copy(target).z += 0.13;
-      frame.scale.setScalar(1 + 0.55 * (1 - spring(since * 1.4, 2.4, 0.55)));
+      frame.position.copy(target);
+      frame.scale.setScalar(1 + 0.4 * (1 - spring(since * 1.4, 2.4, 0.55)));
+      const tracked = ((Math.round((SPOT + d - angle) / STEP) % HEADS) + HEADS) % HEADS;
+      heads.forEach((parts, i) => { for (const part of parts) part.material = i === tracked ? lit : plain[i % 2]; });
       // the camera lags: it swings over from the head it just left
       headAt(SPOT + (since < 0.4 ? STEP / 2 + (d - STEP / 2) * reach(since / 0.4) : d), aimed);
       const dx = aimed.x - post.x;

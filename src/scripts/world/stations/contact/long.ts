@@ -111,7 +111,7 @@ export function createLong({ letter, flight, flat, centre, forward, across, aim,
 
   return {
     foldAt,
-    direct({ p, time }: Frame, out: Direction) {
+    direct({ p }: Frame, out: Direction) {
       out.at.copy(FEET);
       out.heading = heading(p);
       const grip = work(Math.min(p, 0.445));
@@ -133,7 +133,7 @@ export function createLong({ letter, flight, flat, centre, forward, across, aim,
         + 0.3 * (reach(phase(p, 0.585, 0.615)) - reach(phase(p, 0.65, 0.73)));
       if (p < 0.445) out.look.copy(centre).lerp(palm[p > 0.19 && p < 0.232 ? 1 : 0], 0.5);
       else if (p < RELEASE) out.look.copy(FEET).addScaledVector(aim, 4).setY(1.9);
-      else if (p < 0.83) flight.at(p, time, out.look);
+      else if (p < 0.83) flight.at(p, out.look);
       else out.look.set(-0.2, 1.5, 5);
       out.mood = p > 0.52 && p < 0.6 ? 'alert' : p > 0.84 ? 'glad' : 'calm';
       out.wave = p > 0.89;

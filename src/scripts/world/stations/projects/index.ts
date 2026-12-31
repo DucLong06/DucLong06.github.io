@@ -30,14 +30,22 @@ export const create: CreateStation = (kit) => {
   });
 
   // Two equal shots per diorama, so the camera rests.
-  const shots: Shot[] = AT.flatMap((x, i) => {
-    const view = {
-      center: [x - (kit.compact ? 0.3 : 0.15), 1.1, 0.1] as [number, number, number],
-      width: kit.compact ? 2.05 : 2.5, height: kit.compact ? 1.9 : 2.05,
-      yaw: [0.3, 0.26, 0.34, 0.24][i], pitch: i === 1 ? 0.36 : 0.22,
-    };
-    return [{ at: i ? i * 0.25 + 0.035 : 0, view }, { at: i < 3 ? i * 0.25 + 0.215 : 1, view }];
+  // `aside` moves the camera left, so that Long stands clear of the panel; `near` comes closer.
+  const view = (i: number, aside = 0, near = 1) => ({
+    center: [AT[i] - (kit.compact ? 0.3 : 0.15) - aside, 1.1, 0.1] as [number, number, number],
+    width: (kit.compact ? 2.05 : 2.5) * near, height: (kit.compact ? 1.9 : 2.05) * near,
+    yaw: [0.3, 0.26, 0.34, 0.24][i], pitch: i === 1 ? 0.36 : 0.22,
   });
+  const first = view(0, kit.compact ? 0.12 : 0.28, 1.04);
+  const heads = view(2, 0, kit.compact ? 0.86 : 0.92);
+  const last = view(3, kit.compact ? 0.2 : 0.36, 1.05);
+  const shots: Shot[] = [
+    { at: 0, view: first }, { at: 0.215, view: first },
+    { at: 0.285, view: view(1) }, { at: 0.465, view: view(1) },
+    { at: 0.535, view: heads }, { at: 0.715, view: heads },
+    { at: 0.785, view: view(3) }, { at: 0.9, view: view(3) },
+    { at: 0.94, view: last }, { at: 1, view: last },
+  ];
 
   const walk = route([
     { t: 0, x: -4.4, z: 1.25, heading: 2.1 },

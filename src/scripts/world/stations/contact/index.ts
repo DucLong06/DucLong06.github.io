@@ -7,10 +7,13 @@ import { addMesh } from '../../../stage/add-mesh';
 import { follow, phase, reach, spring, type Follow } from '../../motion';
 import { bake, block, glow, Instances, plate, solid } from '../../shapes';
 import type { CreateStation, Shot, View } from '../../types';
-import { createFlight, RELEASE } from './flight';
+import { ARRIVE, createFlight, RELEASE } from './flight';
 import { createLetter } from './letter';
 import { createLong, FACING, from, THROWING, TOP, UP } from './long';
 import { createMailbox } from './mailbox';
+
+const PIECES = 40;
+const TAIL = 0.42;   // share of the flight the trail covers
 
 export const create: CreateStation = (kit) => {
   const { colors } = kit;
@@ -40,7 +43,8 @@ export const create: CreateStation = (kit) => {
   const spare = createLetter(colors);
   spare.fold({ corner: [0, 0], half: 0, wing: [0, 0], curl: 0, ripple: 0 });
   const mailbox = createMailbox(colors);
-  const trail = new Instances(new SphereGeometry(1, 8, 6), glow(colors.warm, 1.7), 28);
+  // The trail: short pieces end to end, one unit long each, thinning towards the tail.
+  const trail = new Instances(new CylinderGeometry(1, 1, 1, 6, 1, true), glow(colors.warm, 1.7), PIECES);
   (trail.material as MeshBasicMaterial).fog = false;
   root.add(letter.group, spare.group, mailbox.group, trail);
 
@@ -60,6 +64,9 @@ export const create: CreateStation = (kit) => {
   const flying = new Quaternion();
   const ahead = new Vector3();
   const after = new Vector3();
+  const axis = new Vector3();
+  const thick = new Vector3();
+  const along = new Quaternion();
   const bank = new Quaternion();
   const facingAlong = (dir: Vector3, roll: number, out: Quaternion) => {
     nose.copy(dir).normalize();
@@ -109,7 +116,7 @@ export const create: CreateStation = (kit) => {
   return {
     root,
     seconds: 12,
-    still: 0.35,
+    still: 0.95,
     shots,
     lamp,
     hotspots: [{ id: 'email', object: proxy }],
@@ -130,24 +137,34 @@ export const create: CreateStation = (kit) => {
         plane.position.lerpVectors(centre, planeAt, taken);
         plane.quaternion.slerpQuaternions(flat, inHand, taken);
       } else {
-        flight.at(p, time, plane.position);
-        ahead.subVectors(flight.at(Math.min(1, p + 0.012), time, after), plane.position);
-        if (p > 0.84 || ahead.lengthSq() < 1e-6) ahead.set(1, 0.05, -0.25 + 0.2 * Math.sin(time * 0.9));
         const u = flight.flown(p);
-        facingAlong(ahead, Math.sin(u * Math.PI * 2) * 0.55 + 0.35 * reach(phase(u, 0, 0.3)), flying);
+        flight.point(u, plane.position);
+        flight.tangent(u, ahead);
+        // it banks into the turn: the sharper the curve ahead, the more
+        const turn = ahead.z * flight.tangent(u + 0.08, after).x - ahead.x * after.z;
+        facingAlong(ahead, Math.max(-0.7, Math.min(0.7, -2.2 * turn)) + 0.3 * Math.sin(Math.PI * u), flying);
         plane.quaternion.slerpQuaternions(inHand, flying, reach(phase(p, RELEASE, 0.625)));
         plane.position.y += Math.sin(time * 1.3) * 0.01;
       }
-      // a touch larger once it is far, so that it never gets lost
-      plane.scale.setScalar(1 + 0.6 * reach(phase(p, 0.64, 0.82)));
+      // a touch larger once it is far, so that it never gets lost; then the light takes it
+      const size = (1 + 0.5 * reach(phase(p, 0.64, 0.82))) * (1 - reach(phase(p, ARRIVE - 0.005, ARRIVE + 0.025)));
+      plane.visible = size > 0.01;
+      plane.scale.setScalar(Math.max(0.01, size));
       proxy.position.copy(plane.position);
 
-      // the trail: beads left where the plane has just been
-      for (let i = 0; i < 28; i++) {
-        const was = p - 0.006 - i * 0.0055;
-        const on = was > RELEASE + 0.004 && p < 0.93;
-        if (on) flight.at(was, time, step);
-        trail.put(i, on ? step : plane.position, null, on ? 0.022 * (1 - i / 28) * (1 - phase(p, 0.86, 0.93)) : 0);
+      const head = flight.flown(p) - 0.012;
+      const length = TAIL * (1 - reach(phase(p, ARRIVE, 0.93)));
+      for (let i = 0; i < PIECES; i++) {
+        const from = Math.max(0, head - (length * (i + 1)) / PIECES);
+        const to = Math.max(0, head - (length * i) / PIECES);
+        const on = p > RELEASE && to - from > 1e-4;
+        flight.point(from, step);
+        flight.point(to, after);
+        axis.subVectors(after, step);
+        const reachOf = axis.length();
+        const radius = on ? 0.011 * (1 - i / PIECES) + 0.0015 : 0;
+        along.setFromUnitVectors(UP, axis.normalize());
+        trail.put(i, step.add(after).multiplyScalar(0.5), along, thick.set(radius, on ? reachOf * 1.04 : 0, radius));
       }
       trail.commit();
       mailbox.update(p, time);

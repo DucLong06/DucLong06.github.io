@@ -128,7 +128,7 @@ export function createLeg() {
       const moved = leg === i && last >= 0 ? metres - last : 0;
       leg = i;
       last = metres;
-      if (moved > 0) { back = 0; turned = false; }
+      if (moved > 0 || frozen) { back = 0; turned = false; }
       else if ((back -= moved) > 0.2) turned = true;
 
       curve.getPointAt(s, out.at);

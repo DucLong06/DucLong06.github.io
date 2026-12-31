@@ -2,7 +2,7 @@
  * kit.ts — what the six machines share: the materials, a bevelled box and the
  * clock each one is given.
  */
-import { CylinderGeometry, Group, Mesh, type Material } from 'three';
+import { CylinderGeometry, Group, Mesh, type Material, Color } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { addMesh } from '../../../stage/add-mesh';
 import { glow, solid } from '../../shapes';
@@ -29,7 +29,8 @@ export function materials(colors: Colors) {
   return {
     shell: solid(colors.shell, 0.34, 0.3),
     metal: solid(colors.metal, 0.3, 0.6),
-    dark: solid(colors.dark, 0.6, 0.2),
+    // back plates and columns: lifted towards metal, or they sink into the background
+    dark: solid(`#${new Color(colors.dark).lerp(new Color(colors.metal), 0.5).getHexString()}`, 0.6, 0.2),
     cobalt: solid(colors.cobalt, 0.32, 0.25),
     accent: solid(colors.accent, 0.36, 0.2),
     warm: glow(colors.warm, 1.25),

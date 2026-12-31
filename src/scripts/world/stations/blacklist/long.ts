@@ -17,14 +17,18 @@ export function createLong(area: Layout, compact: boolean) {
   const enter = compact ? [-2, 1.2] : [-3.3, 1.2];
   const exit = compact ? [-1.6, 2.3] : [-2.6, 2.7];
   const run = rolled(RELEASE);
-  const corner = Math.atan2(1.2 - exit[0], -0.4 - exit[1]);
+  // Where he watches from: in front of the net, clear of the panel (and inside the phone's frame).
+  const watch = compact ? [-0.65, 2.45] : [-1.55, 2.55];
+  const corner = Math.atan2(1.2 - watch[0], -0.4 - watch[1]);
   const walk = route([
     { t: 0, x: enter[0], z: enter[1], heading: Math.PI / 2 },
     { t: at(0.095), x: stand, z: 1.2, heading: Math.PI / 2 },
     { t: PUSH, x: stand, z: 1.2, heading: Math.PI / 2 },
     { t: RELEASE, x: stand + run, z: 1.2, heading: Math.PI / 2 },
     { t: at(0.2), x: stand + run, z: 1.2, heading: Math.PI / 2 },
-    { t: at(0.3), x: exit[0], z: exit[1], heading: corner },
+    { t: at(0.25), x: watch[0], z: watch[1], heading: corner },
+    { t: at(0.885), x: watch[0], z: watch[1], heading: corner },
+    { t: at(0.93), x: exit[0], z: exit[1], heading: corner },
     { t: SECONDS, x: exit[0], z: exit[1], heading: corner },
   ]);
   const hands: HandGoal[] = [0, 1].map((i) => ({ at: new Vector3(), turn: handRotation(i ? 1 : -1, PALM, AHEAD), speed: Infinity, grip: 1 }));
