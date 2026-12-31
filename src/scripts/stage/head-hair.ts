@@ -53,10 +53,10 @@ export function fade(angle: number, y: number): number {
  * (-1 is the lower one).
  */
 const LOCKS: [number[], number, number, number][] = [
-  [[-0.85, 0.02, -0.73, 0.04, -0.38, 0.04], 0.0075, 0.005, 1],
-  [[-0.79, 0.31, -0.74, 0.66, 0, 0.78], 0.011, 0.003, 1],
-  [[-0.68, 0.23, -0.3, 0.08, 0.15, 0.07], 0.0125, 0.0075, -1],
-  [[0.24, 0.49, 0.64, 0.47, 0.87, 0.07], 0.013, 0.0075, -1],
+  [[-0.86, 0.03, -0.76, 0.12, -0.36, 0.1], 0.0085, 0.006, 1],
+  [[-0.79, 0.31, -0.74, 0.66, 0, 0.78], 0.013, 0.0045, 1],
+  [[-0.68, 0.25, -0.35, 0.2, 0.2, 0.22], 0.0165, 0.0095, -1],
+  [[0.22, 0.5, 0.62, 0.53, 0.9, 0.12], 0.0165, 0.0095, -1],
 ];
 
 /** `tone` paints hair of a shade over the skin at (angle, y), `over` from 0 (the skin's own paint) to 1. */
@@ -78,7 +78,7 @@ export function addHair(builder: Builder, tone: (angle: number, y: number, shade
     const grow: Point = [normal[0] * (1 - top), lerp(normal[1], 1, top), normal[2] * (1 - top)];
     const unit = Math.hypot(...grow);
     // Close at the sides and behind, or the head is a box; fuller at the upper left.
-    const full = 0.0115 - 0.006 * smoothstep(a, 0.6, 1.4) * (1 - smoothstep(v, 0.6, 1)) + 0.011 * smoothstep(v, 0.1, 0.95)
+    const full = 0.0115 - 0.006 * smoothstep(a, 0.6, 1.4) * (1 - smoothstep(v, 0.6, 1)) + 0.0095 * smoothstep(v, 0.1, 0.95)
       + 0.006 * bell(a, 0.9, v - 0.6, 0.28) + 0.0055 * bell(angle + 0.9, 0.55, v - 0.4, 0.35);
     // A quarter round over the forehead, a wedge that leaves the fade at its own slope elsewhere.
     const front = Math.sqrt(1 - (1 - Math.min(1, v / 0.13)) ** 2);
@@ -90,7 +90,7 @@ export function addHair(builder: Builder, tone: (angle: number, y: number, shade
 
   // The grid asks for a point and then its paint, which reuses what the point worked out.
   let paint: [number, number, number, number] = [0, 0, 1, 1];
-  builder.grid(168, 44, (u, row) => {
+  builder.grid(144, 40, (u, row) => {
     // Rows packed at the edge and at the crown, or the top is flat.
     const angle = (u * 2 - 1) * Math.PI;
     const a = Math.abs(angle);
@@ -101,6 +101,8 @@ export function addHair(builder: Builder, tone: (angle: number, y: number, shade
     return point;
   }, () => tone(...paint), true);
 
+  /** A lock runs out into the shell. */
+  const ends = (t: number) => 1 - smoothstep(t, 0.25, 0.92);
   for (const [[tip, tipV, bend, bendV, end, endV], half, height, proud] of LOCKS) {
     const curve = (t: number, from: number, by: number, to: number) => (1 - t) ** 2 * from + 2 * t * (1 - t) * by + t * t * to;
     builder.grid(30, 10, (t, row) => {
@@ -115,9 +117,12 @@ export function addHair(builder: Builder, tone: (angle: number, y: number, shade
       // Round and steep on the proud side, thinning into the shell on the other and at the end.
       const e = (1 + s * proud * -1) / 2;
       const rise = Math.sqrt(1 - (1 - Math.min(1, e / 0.22)) ** 2) * (1 - smoothstep(e, 0.22, 1));
-      const out = height * rise * smoothstep(t, 0, 0.12) ** 0.5 * (1 - smoothstep(t, 0.45, 1)) - 0.0006;
+      const out = height * rise * Math.sqrt(smoothstep(t, 0, 0.12)) * ends(t) - 0.0006;
       return [point[0] + grow[0] * out, point[1] + grow[1] * out, point[2] + grow[2] * out];
-    // The proud edge starts in its own shade.
-    }, (_, row) => tone(0, CROWN_Y, lerp(0.35, 1.15, smoothstep(proud < 0 ? row : 1 - row, 0, 0.3)), 1));
+    // The proud edge starts in its own shade and catches the light above it; the rest is the shell's own black.
+    }, (t, row) => {
+      const e = proud < 0 ? row : 1 - row;
+      return tone(0, CROWN_Y, 1 + ends(t) * (0.45 * bell(e - 0.4, 0.2) - 0.55 * (1 - smoothstep(e, 0, 0.25))), 1);
+    });
   }
 }

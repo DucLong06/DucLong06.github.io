@@ -66,7 +66,7 @@ function addEye(builder: Builder, side: number, face: Face, paint: Palette): voi
     return clamp(y, low + 0.0004, high - 0.0004);
   };
   const disc = (radius: number, dx: number, dy: number, lift: number, color: Paint, low = color) => {
-    builder.grid(20, 3, (t, v) => {
+    builder.grid(28, 3, (t, v) => {
       // Turned backwards, or the disc would face into the head.
       const turn = -t * Math.PI * 2;
       const x = side * EYE_X + dx + Math.cos(turn) * radius * v;

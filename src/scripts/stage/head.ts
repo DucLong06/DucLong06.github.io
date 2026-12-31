@@ -109,7 +109,7 @@ function skinGeometry(skin: Color, hair: Color, face: Face, first = 0): BufferGe
   const palette: Palette = {
     skin: tinted, at,
     lash: paint('#3A1E14'), brow: paint('#524744'), white: paint('#EDEAE6', 1.15), iris: paint('#46200C'), irisLow: paint('#6B3514'), pupil: paint('#0A0605'),
-    glint: paint('#F4F6FA', 1.5), lip: paint('#D28A7C'), lipLow: paint('#EDAA98'), lipLine: paint('#B8736A'), inside: paint('#4A1C17'), tooth: paint('#F1ECE4'),
+    glint: paint('#F4F6FA', 1.5), lip: paint('#D89284'), lipLow: paint('#EDAA98'), lipLine: paint('#B8736A'), inside: paint('#4A1C17'), tooth: paint('#F4F0EA', 1.1),
     ear: [1.02, 1.05, 1.08], earBowl: [1, 0.78, 0.7],
   };
 
@@ -143,7 +143,7 @@ function skinGeometry(skin: Color, hair: Color, face: Face, first = 0): BufferGe
   return geometry;
 }
 
-export function createHead(skin: MeshStandardMaterial, hairColor = '#434441'): Head {
+export function createHead(skin: MeshStandardMaterial, hairColor = '#424243'): Head {
   const group = new Group();
   const inner = new Group();
   inner.position.y = CENTER_Y;
@@ -167,7 +167,7 @@ export function createHead(skin: MeshStandardMaterial, hairColor = '#434441'): H
   // The glow goes right out on the black, or the skin under the hair is lighter than the hair.
   const glow = 'totalEmissiveRadiance *= vColor.rgb * smoothstep(0.03, 0.1, vColor.r);';
   // Only skin and lips are lifted out of shadow; dark features, whites and the fade stay.
-  limitRim(painted, cap, amount, `${glow}\n  roughnessFactor = mix(roughnessFactor, 0.6, ${black});`, `smoothstep(0.75, 1.02, vColor.r) * (1.0 - ${stubbly})`);
+  limitRim(painted, cap, amount, `${glow}\n  roughnessFactor = mix(roughnessFactor, 0.54, ${black});`, `smoothstep(0.75, 1.02, vColor.r) * (1.0 - ${stubbly})`);
 
   const geometry = skinGeometry(skin.color, hair, STILL);
   geometry.morphTargetsRelative = true;

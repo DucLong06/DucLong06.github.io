@@ -99,13 +99,13 @@ function nose(side: number, y: number): number {
   const [y0, h0, r0, y1, h1, r1] = BRIDGE;
   // Crisp under the tip and wings, long and soft up the sides of the bridge.
   const fillet = lerp(0.011, 0.02, smoothstep(y, -0.035, -0.012));
-  let h = 0.045;
+  let h = 0.036;
   for (let i = 0; i < 40; i++) {
     const t = clamp(((y - y0) * (y1 - y0) + (h - h0) * (h1 - h0)) / ((y1 - y0) ** 2 + (h1 - h0) ** 2), 0, 1);
     const bridge = Math.hypot(side * 0.72, y - lerp(y0, y1, t), h - lerp(h0, h1, t)) - lerp(r0, r1, t);
     const parts = union(union(ellipsoid(side, y, h, TIP), ellipsoid(side, y, h, WING), 0.008), bridge, 0.016);
     const d = union(parts, h, fillet);
-    if (d < 3e-5) break;
+    if (d < 5e-5) break;
     h -= d;
   }
   return h;
@@ -123,7 +123,7 @@ function relief(x: number, y: number, face: Face): number {
   z += 0.005 * bell(x, 0.046, y + 0.12, 0.022);                                    // chin
   // Cheek balls, up under the eyes in a grin.
   const cheer = face.smile * 0.3 + face.grin;
-  if (cheer) z += 0.0105 * cheer * bell(side - 0.064, 0.03, y + 0.02, y > -0.02 ? 0.019 : 0.03);
+  if (cheer) z += 0.0125 * cheer * bell(side - 0.064, 0.03, y + 0.02, y > -0.02 ? 0.019 : 0.03);
   // The fold a grin presses from each nose wing to past the mouth.
   if (face.grin) z -= 0.0042 * face.grin * bell(((side - 0.061) - (y + 0.042)) * 0.71, 0.017, ((side - 0.061) + (y + 0.042)) * 0.71, 0.0066);
   return z;
