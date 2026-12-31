@@ -45,15 +45,19 @@ export function createScroll(ids: string[]) {
       const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
       sections.forEach(({ panel, pin }, i) => {
         const rect = rects[i];
-        // An open panel keeps the picture where it was, once there has been one.
-        if (rect.width > 1 && panel?.querySelector('details[open]')) return;
         if (bare) { Object.assign(rect, { x: 12, y: 12, width: width - 24, height: height - 24 }); return; }
         const gap = compact ? 12 : 24;
         const full = { x: gap, y: nav + gap, width: width - 2 * gap, height: innerHeight - nav - 2 * gap };
         Object.assign(rect, full);
+        // Measured closed, so opening a panel never moves the picture.
+        const open = panel?.querySelectorAll<HTMLDetailsElement>('details[open]') ?? [];
+        const read = panel?.scrollTop ?? 0;
+        for (const details of open) details.open = false;
         const box = panel?.getBoundingClientRect();
+        const top = (box?.top ?? 0) - pin.getBoundingClientRect().top;
+        for (const details of open) details.open = true;
+        if (panel && read) panel.scrollTop = read;
         if (!box?.width || !box.height) return;
-        const top = box.top - pin.getBoundingClientRect().top;
         // A panel as wide as the screen lies under the picture, any other stands beside it.
         if (box.width > width * 0.6) Object.assign(rect, { y: nav + 8, height: top - nav - 16 });
         else Object.assign(rect, { x: box.right + gap, width: width - box.right - 2 * gap });

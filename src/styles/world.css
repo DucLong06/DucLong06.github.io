@@ -151,7 +151,7 @@ main, footer { position: relative; z-index: 1; } /* above the canvas, which sits
   [data-world] #hero .actions { margin-top: 0.6rem; }
   [data-world] #hero :is(.acts, details) { margin-top: 0; }
   [data-world] #hero details { margin-top: 0.25rem; }
-  [data-world='still'] #hero details { margin-top: 0.75rem; }
+  [data-world='still'] #hero :is(.acts, details) { margin-top: 0.75rem; }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
