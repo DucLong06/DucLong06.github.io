@@ -57,10 +57,15 @@ export function createDirector(curves: () => CatmullRomCurve3[]) {
         }
         if (i < legs.length) {
           // Half way along the walk, looking ahead: the next station is already in the picture.
-          legs[i].getPointAt(0.72, middle).y = 1.15;
-          const yaw = (place.heading + PLACES[i + 1].heading) / 2;
           const tall = w < h;
-          key(2 * i + 1.5, middle, { center: [0, 0, 0], width: tall ? 4.4 : 7, height: 4, pitch: 0.16 }, yaw - (tall ? 0.7 : 0.25), { x: 0, y: 0, width: w, height: h });
+          const yaw = (place.heading + PLACES[i + 1].heading) / 2 - (tall ? 0.7 : 0.25);
+          const follow = (q: number, walked: number, lead: number, wide: number) => {
+            legs[i].getPointAt(Math.min(0.9, walked + lead / legs[i].getLength()), middle).y = 1.15;
+            key(2 * i + 1 + q, middle, { center: [0, 0, 0], width: wide, height: 4, pitch: 0.16 }, yaw, { x: 0, y: 0, width: w, height: h });
+          };
+          // A tall screen is narrow, so there the camera also stays with him as he sets off.
+          if (tall) follow(0.25, 0.16, 0.9, 4);
+          follow(0.5, 0.5, tall ? 1.5 : 2.3, tall ? 4.4 : 7);
         }
       });
       previous = smooth ? now : null;

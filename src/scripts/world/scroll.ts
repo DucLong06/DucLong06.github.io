@@ -78,15 +78,16 @@ export function createScroll(ids: string[]) {
     },
     /**
      * A panel is there or not, CSS eases between the two: a visitor who stops
-     * half way never sees half a text over the picture. Both the page (`raw`)
-     * and the camera behind it (`g`) have to be at the station.
+     * half way never sees half a text over the picture. It leaves with the page
+     * (`raw`) and comes when the camera behind it (`g`) is there too, or at once
+     * after a jump from the menu.
      */
     show(raw: number, g: number) {
       for (let i = 0; i < sections.length; i++) {
         const { panel } = sections[i];
         if (!panel) continue;
         const near = (at: number) => at - 2 * i > -0.08 && at - 2 * i < 1.03;
-        const show = (near(raw) && near(g)) || panel.contains(document.activeElement);
+        const show = (near(raw) && (shown[i] || near(g) || Math.abs(raw - g) > 1)) || panel.contains(document.activeElement);
         if (show === shown[i]) continue;
         shown[i] = show;
         panel.style.setProperty('--show', show ? '1' : '0');
