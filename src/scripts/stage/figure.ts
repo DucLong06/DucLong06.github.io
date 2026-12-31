@@ -100,11 +100,11 @@ function hoodedTorso(): BufferGeometry {
       const point = j < LOWER ? onTorso(TORSO[j]) : curve.getPoint((j - LOWER) / (ROWS - LOWER));
       // Drawn in beside the arms, so that the top of the sleeve is what rounds the shoulder off.
       const waist = MathUtils.smoothstep(point.y, 0.2, 0.34) * (1 - MathUtils.smoothstep(point.y, 0.43, 0.5));
-      point.x -= Math.sign(point.x) * 0.018 * waist * MathUtils.smoothstep(Math.abs(point.x), 0.1, 0.2);
+      point.x -= Math.sign(point.x) * 0.006 * waist * MathUtils.smoothstep(Math.abs(point.x), 0.1, 0.2);
       // The folded hood is the back itself, swollen in the shape of a U below the collar.
       if (point.z < 0 && j <= LOWER + 20) {
         const out = Math.hypot(point.x / 0.138, Math.max(0, 0.46 - point.y) / 0.11);
-        point.z -= 0.03 * (1 - MathUtils.smoothstep(out, 0.6, 1)) * (1 - MathUtils.smoothstep(point.y, 0.485, 0.515));
+        point.z -= 0.03 * (1 - MathUtils.smoothstep(out, 0.6, 1)) * (1 - MathUtils.smoothstep(point.y, 0.44, 0.515));
       }
       return point.toArray();
     });
@@ -122,7 +122,7 @@ function hoodedTorso(): BufferGeometry {
     const x = position.getX(i);
     const y = position.getY(i);
     sleeve.set(Math.abs(x) - SHOULDER[0], Math.max(0, y - SHOULDER[1]), position.getZ(i));
-    const w = (1 - MathUtils.smoothstep(sleeve.length() - SLEEVE, 0, 0.05)) * MathUtils.smoothstep(y, 0.37, 0.45);
+    const w = (1 - MathUtils.smoothstep(sleeve.length() - SLEEVE, 0, 0.05)) * MathUtils.smoothstep(y, 0.37, 0.45) * MathUtils.smoothstep(position.getZ(i), -0.045, 0.02);
     if (!w) continue;
     sleeve.x *= Math.sign(x);
     own.fromBufferAttribute(normal, i).lerp(sleeve.normalize(), w).normalize();
@@ -135,11 +135,14 @@ function hoodedTorso(): BufferGeometry {
 function lanyard(): BufferGeometry {
   const builder = createBuilder(false);
   for (const side of [1, -1]) {
-    builder.grid(1, 2, (u, v) => {
+    // Four corners round, or the ribbon vanishes from the side.
+    builder.grid(4, 2, (u, v) => {
       // [x, y, z] at the badge, at the collar, and tucked in behind it.
       const [x, y, z] = [[-0.003, 0.436, 0.1435], [0.0545, 0.504, 0.1048], [0.069, 0.529, 0.07]][Math.round(v * 2)];
-      return [x * side + (u - 0.5) * 0.013, y, z + (side < 0 ? 0.001 : 0)];   // one lies on the other
-    }, () => [1, 1, 1]);
+      const corner = Math.round(u * 4);
+      const edge = corner === 1 || corner === 2 ? 0.0065 : -0.0065;
+      return [x * side + edge, y, z + (side < 0 ? 0.001 : 0) - (corner > 1 ? 0.003 : 0)];   // one lies on the other
+    }, () => [1, 1, 1], true);
   }
   return builder.geometry();
 }
