@@ -28,11 +28,17 @@ export const STRIP = { x: 0.65, y: 0.45, z: 0.42, step: 0.63, half: 0.15 };
 export const matrixAt = (m: number, row: number, col: number, out: Vector3): Vector3 =>
   out.set(CENTRES[m].x + (col - 1.5) * PITCH, CENTRES[m].y + (1.5 - row) * PITCH, 0);
 
-/** The loss at u (0..1) along the curve: a bowl with a few small bumps, lowest near 0.72. */
+/**
+ * The loss at u (0..1) along the curve: falls fast, then flattens. The small ripple
+ * fades out before the end and never makes it rise, which would read as overfitting.
+ */
 export const CURVE = { x: -0.45, width: 2.55 };
-export const lossY = (u: number): number => 0.85 + 1.75 * ((u - 0.72) / 0.72) ** 2 + 0.06 * Math.sin(u * 17) * (1 - u);
+const FALL = 3.5;
+export const lossY = (u: number): number =>
+  0.85 + (1.75 * (Math.exp(-FALL * u) - Math.exp(-FALL))) / (1 - Math.exp(-FALL)) + 0.06 * Math.sin(u * 17) * (1 - u) ** 2;
 export const lossAt = (u: number, out: Vector3): Vector3 => out.set(CURVE.x + CURVE.width * u, lossY(u), 0);
-export const MIN_U = 0.69;
+/** where rolling resistance stops the ball (curve.ts), on the flat part */
+export const REST_U = 0.87;
 
 export const LAYERS = [6, 9, 10, 10, 8, 5];
 export const FIRST = LAYERS.map((_, l) => LAYERS.slice(0, l).reduce((sum, size) => sum + size, 0));

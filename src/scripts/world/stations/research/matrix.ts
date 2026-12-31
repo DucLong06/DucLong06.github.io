@@ -53,6 +53,16 @@ export function createMatrix(colors: Colors) {
     out.digit = MATRICES[m][row][col];
     out.rim = out.spinX = out.spinY = out.spinZ = 0;
     if (m < 2) {
+      // While its copy is away a source cell is a blank socket, so no digit is ever read twice.
+      const slow = picked >= 0 ? null : slowAt(t);
+      if (slow && slow.s >= STEP.go && slow.s < STEP.merge && (m ? col === slow.col : row === 0)) {
+        out.color.copy(empty);
+        out.digit = -1;
+        out.size *= 0.82;
+        out.at.z -= 0.08;
+        out.glow = 0;
+        return out;
+      }
       const lit = lines[m ? 4 + col : row];
       out.color.copy(rest).lerp(dimmed, clamp01(strongest * 1.6 - lit)).lerp(active, clamp01(lit));
       out.size *= 1 + 0.06 * lit;
@@ -106,13 +116,16 @@ export function createMatrix(colors: Colors) {
         to.set(x + (k - 1.5) * step + side * half * (1 - merge), y, z);
         chip.at.lerpVectors(from, to, move);
         chip.at.z += Math.sin(move * Math.PI) * (side < 0 ? 0.45 : 0.3);
-        put(chips, used++, side < 0 ? active : done, CELL * (1 - 0.14 * move), side < 0 ? left[0][k] : right[k][col]);
+        const size = CELL * (1 - 0.14 * move);
+        // Once the two cubes overlap they are blank: "1" over "1" would read as 11.
+        const apart = 2 * half * (1 - merge) >= size;
+        put(chips, used++, side < 0 ? active : done, size, !apart ? -1 : side < 0 ? left[0][k] : right[k][col]);
       }
     } else if (s >= STEP.merge && s < STEP.sum) {
       const gather = phase(s, STEP.gather, STEP.sum) ** 2;
       for (let k = 0; k < 4; k++) {
         chip.at.set(x + (k - 1.5) * step * (1 - gather), y, z + 0.012 * k);
-        put(chips, used++, active, CELL * 1.1 * spring(s - STEP.merge, 4, 0.45), left[0][k] * right[k][col]);
+        put(chips, used++, active, CELL * 1.1 * spring(s - STEP.merge, 4, 0.45), step * (1 - gather) < CELL ? -1 : left[0][k] * right[k][col]);
       }
     } else if (s >= STEP.sum && s < STEP.land) {
       const fly = reach(phase(s, STEP.fly, STEP.land));

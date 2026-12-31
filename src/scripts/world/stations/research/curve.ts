@@ -3,14 +3,14 @@
  * ball that rolls down it: simulated once with gravity and friction, replayed.
  */
 import {
-  AdditiveBlending, CatmullRomCurve3, Group, Mesh, MeshBasicMaterial, SphereGeometry, TorusGeometry, TubeGeometry, Vector3,
+  AdditiveBlending, CatmullRomCurve3, Group, Mesh, MeshBasicMaterial, PlaneGeometry, SphereGeometry, TorusGeometry, TubeGeometry, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { addMesh } from '../../../stage/add-mesh';
 import { drop, phase, record, ring } from '../../motion';
-import { glow, solid } from '../../shapes';
+import { drawn, glow, solid } from '../../shapes';
 import type { Colors } from '../../types';
-import { AT, CURVE, MIN_U, lossAt, lossY } from './layout';
+import { AT, CURVE, REST_U, lossAt, lossY } from './layout';
 
 const BALL = 0.11;
 const TUBE = 0.038;
@@ -28,6 +28,21 @@ export function createCurve(colors: Colors) {
   const axes = new Group();
   addMesh(axes, new RoundedBoxGeometry(CURVE.width + 0.3, 0.035, 0.035, 2, 0.012), axis, [(CURVE.width + 0.3) / 2, 0, 0]);
   addMesh(axes, new RoundedBoxGeometry(0.035, 2.05, 0.035, 2, 0.012), axis, [0, 1.02, 0]);
+  // Just enough to read it as loss over epochs: two titles and a few ticks, no numbers.
+  for (let i = 1; i <= 4; i++) addMesh(axes, new RoundedBoxGeometry(0.022, 0.07, 0.022, 1, 0.006), axis, [(i * CURVE.width) / 4, -0.04, 0]);
+  for (let i = 1; i <= 3; i++) addMesh(axes, new RoundedBoxGeometry(0.07, 0.022, 0.022, 1, 0.006), axis, [-0.04, i * 0.5, 0]);
+  const title = (text: string, x: number, y: number, turn: number) => {
+    const map = drawn(256, 96, (c) => {
+      c.font = '600 72px "Mona Sans Variable", sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillStyle = colors.shell;
+      c.fillText(text, 128, 46);
+    });
+    addMesh(axes, new PlaneGeometry(0.56, 0.21), new MeshBasicMaterial({ map, transparent: true, depthWrite: false }), [x, y, 0], [1, 1, 1], [0, 0, turn]);
+  };
+  title('loss', -0.19, 1.5, Math.PI / 2);
+  title('epoch', CURVE.width / 2 + 0.12, -0.19, 0);
   axes.position.copy(corner);
   group.add(axes);
 
@@ -44,7 +59,9 @@ export function createCurve(colors: Colors) {
   const tape = record(new Float32Array([0.03, 0, 0]), 4, (s, dt) => {
     const slope = slopeOf(s[0]);
     const long = Math.hypot(CURVE.width, slope);
-    s[1] += (-16 * (slope / long) - 2.4 * s[1]) * dt;
+    s[1] += (-16 * (slope / long) - 3 * s[1]) * dt;
+    // Rolling resistance: it takes speed away but never turns the ball round.
+    s[1] = Math.sign(s[1]) * Math.max(0, Math.abs(s[1]) - 2.4 * dt);
     s[0] = Math.min(1, Math.max(0.01, s[0] + (s[1] / long) * dt));
     s[2] += s[1] * dt;
   });
@@ -87,7 +104,7 @@ export function createCurve(colors: Colors) {
       const settled = t - AT.settled;
       mark.visible = settled > 0 && settled < 0.9 && kick < 0;
       if (mark.visible) {
-        seat(MIN_U, mark.position);
+        seat(REST_U, mark.position);
         mark.scale.setScalar(0.12 + 0.3 * settled + ring(settled, 0.02, 3, 4));
         markLook.opacity = 0.9 * (1 - settled / 0.9);
       }

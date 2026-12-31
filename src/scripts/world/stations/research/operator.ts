@@ -8,7 +8,7 @@ import { handRotation } from '../../../stage/poses';
 import { phase, reach, route } from '../../motion';
 import type { Direction, Frame } from '../../types';
 import { SEAT } from './desk';
-import { AT, MIN_U, NET_CENTRE, SECONDS, STEP, STRIP, bump, lossAt, matrixAt } from './layout';
+import { AT, REST_U, NET_CENTRE, SECONDS, STEP, STRIP, bump, lossAt, matrixAt } from './layout';
 import { slowAt } from './matrix';
 
 const UP = new Vector3(0, 1, 0);
@@ -72,7 +72,7 @@ export function createOperator(enter: [number, number]) {
     } else if (t < AT.toNet) {
       out.lean = 0.34 * reach(phase(t, AT.toLoss, AT.toLoss + 0.6)) - 0.5 * reach(phase(t, AT.settled, AT.settled + 0.4));
       out.mood = t < AT.roll + 1 ? 'alert' : t > AT.settled ? 'glad' : 'calm';
-      look(out, t > AT.roll ? ball(t - AT.roll, spot) : lossAt(MIN_U, spot));
+      look(out, t > AT.roll ? ball(t - AT.roll, spot) : lossAt(REST_U, spot));
       if (t > AT.settled) {
         // Fist beside the shoulder, pumped twice.
         const pump = bump((t - AT.settled - 0.15) / 0.3) + bump((t - AT.settled - 0.48) / 0.3);
