@@ -5,7 +5,7 @@
 import type { Lang } from '../i18n/strings';
 
 type Text = Record<Lang, string>;
-interface Entry { title: Text; body: Text; href?: string; screenshot?: string }
+interface Entry { title: Text; body: Text; href?: string }
 
 export const AWARDS: Entry[] = [
   {
@@ -65,6 +65,5 @@ export const OPEN_SOURCE: Entry[] = [
       vi: 'Trình quản lý SSH có ứng dụng desktop và ứng dụng terminal trên cùng một lõi Rust.',
     },
     href: 'https://github.com/DucLong06/vssh',
-    screenshot: '/shots/vssh.webp',
   },
 ];
