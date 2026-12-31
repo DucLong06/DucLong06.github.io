@@ -1,9 +1,9 @@
 ---
-/** Contact.astro — the address, as large as it fits, on cobalt, and the operator pointing at the envelope. */
+/** Contact.astro — last station: the address as a real link, and the other ways to reach him. */
 import { existsSync } from 'node:fs';
 import { getEntry } from 'astro:content';
 import { t, type Lang } from '../../lib/i18n-helpers';
-import StoryScene from './StoryScene.astro';
+import Station from './Station.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,24 +13,17 @@ const [user, domain] = email.split('@');
 const hasCv = existsSync(`${process.cwd()}/public${cvFile}`);
 ---
 
-<section id="contact" class="section cobalt" aria-labelledby="contact-title">
-  <div class="wrap">
-    <h2 id="contact-title">{t('nav_contact', lang)}</h2>
-    <a class="display email" href={`mailto:${email}`}>{user}<wbr />@{domain}</a>
-    <div class="row">
-      <div>
-        <div class="actions">
-          <button type="button" class="btn" data-copy={email} data-done={t('contact_copied', lang)} aria-live="polite" hidden>{t('contact_copy', lang)}</button>
-          <a class="btn" href={socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn" href={socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          {hasCv && <a class="btn" href={cvFile} download>{t('contact_download_cv', lang)}</a>}
-        </div>
-        <p>{t('contact_open_badge', lang)}.</p>
-      </div>
-      <StoryScene id="contact" lang={lang} href={`mailto:${email}`} />
-    </div>
+<Station id="contact" track={180}>
+  <h2 id="contact-title">{t('nav_contact', lang)}</h2>
+  <p>{t('contact_open_badge', lang)}.</p>
+  <a class="email" href={`mailto:${email}`} data-hotspot="email">{user}<wbr />@{domain}</a>
+  <div class="actions">
+    <button type="button" class="btn" data-copy={email} data-done={t('contact_copied', lang)} aria-live="polite" hidden>{t('contact_copy', lang)}</button>
+    <a class="btn" href={socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="btn" href={socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    {hasCv && <a class="btn" href={cvFile} download>{t('contact_download_cv', lang)}</a>}
   </div>
-</section>
+</Station>
 
 <script>
   const button = document.querySelector<HTMLButtonElement>('[data-copy]')!;
@@ -54,18 +47,15 @@ const hasCv = existsSync(`${process.cwd()}/public${cvFile}`);
   .email {
     display: inline-block;
     max-width: 100%;
-    margin-block: clamp(2rem, 5vw, 4rem);
-    font-size: clamp(1.375rem, 6.4vw, 6rem);
-    line-height: 1.2;
-    letter-spacing: -0.04em;
-    background: linear-gradient(currentColor, currentColor) left bottom / 0 3px no-repeat;
+    margin-top: 1.5rem;
+    padding-bottom: 0.25rem;
     border-bottom: 1px solid var(--line-strong);
-    transition: background-size var(--duration-slow) var(--ease-soft);
+    font-stretch: 112%;
+    font-weight: 600;
+    font-size: clamp(1.125rem, 5.6vw, 1.5rem);
+    letter-spacing: -0.025em;
+    line-height: 1.3;
   }
-  .email:hover { background-size: 100% 3px; }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem var(--col-gap); }
-  @media (max-width: 900px) { .row { grid-template-columns: minmax(0, 1fr); } }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .email:hover, .email:global(.is-hot) { border-bottom-color: currentColor; }
   .btn[hidden] { display: none; }
-  .actions + p { margin-top: 1.5rem; }
 </style>

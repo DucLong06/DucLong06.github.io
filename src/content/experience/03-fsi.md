@@ -20,7 +20,7 @@ highlights:
       vi: "Tối ưu mô hình và triển khai trên thiết bị biên với OpenVINO, cùng các pipeline xử lý ảnh bằng Python, C++ và OpenCV."
 ---
 
-## Intel OpenVINO Research
+#### Intel OpenVINO Research
 
 Researched Intel OpenVINO toolkit for AI model optimization and edge deployment on Intel hardware.
 

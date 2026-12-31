@@ -1,102 +1,102 @@
 ---
 /**
- * Experience.astro — opens with the operations center, then one row per job: who
- * and when stays in view while the work, picture first, scrolls by.
+ * Experience.astro — four stations of work. Highlights are picked by their
+ * `scene` field; everything else about a job sits in that station's details.
  */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { t, type Lang } from '../../lib/i18n-helpers';
-import StoryScene from './StoryScene.astro';
+import Station from './Station.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 type Job = CollectionEntry<'experience'>;
-const jobs = await Promise.all(
+type Highlight = Job['data']['highlights'][number];
+const [fpt, cyberEye, fsi] = await Promise.all(
   (await getCollection('experience'))
     .sort((a: Job, b: Job) => a.data.order - b.data.order)
     .map(async (entry: Job) => ({ ...entry.data, Notes: (await render(entry)).Content })),
 );
-const year = (date: string) => date.slice(0, 4);
+const pick = (scene: NonNullable<Highlight['scene']>) =>
+  [fpt, cyberEye, fsi].flatMap((job) => job.highlights).find((item: Highlight) => item.scene === scene)!;
+const [review, rag, ocr] = [pick('review'), pick('rag'), pick('ocr')];
+const rest = (job: typeof fpt) => job.highlights.filter((item: Highlight) => !item.scene);
+const years = (job: typeof fpt) =>
+  `${job.period.start.slice(0, 4)} – ${job.period.end?.slice(0, 4) ?? t('experience_now', lang)}`;
+const role = (job: typeof fpt) => `${job.role[lang]}${job.unit ? `, ${job.unit[lang]}` : ''}`;
 ---
 
-<section id="experience" class="section" aria-labelledby="experience-title">
-  <div class="wrap">
+<section id="experience" aria-labelledby="experience-title">
+  <Station id="review" track={240}>
     <h2 id="experience-title">{t('nav_experience', lang)}</h2>
-  </div>
-  <StoryScene id="csoc" lang={lang} wide />
-  <div class="wrap">
-    {jobs.map((job, index) => (
-      <article class:list={['split', 'job', { 'job--current': index === 0 }]}>
-        <header>
-          <h3>{job.company}</h3>
-          <p class="job__role">{job.role[lang]}{job.unit && `, ${job.unit[lang]}`}</p>
-          <p class="job__years">{year(job.period.start)} – {job.period.end ? year(job.period.end) : t('experience_now', lang)}</p>
-        </header>
-        {/* reveal sits here, not on the row: the row holds the sticky header */}
-        <div class="reveal">
-          <ul role="list">
-            {job.highlights.map((item: Job['data']['highlights'][number]) => (
-              <li>
-                {item.scene && <div class="picture"><StoryScene id={item.scene} lang={lang} /></div>}
-                <div>
-                  <h4>{item.title[lang]}</h4>
-                  <p>{item.body[lang]}</p>
-                </div>
-                {item.metric && (
-                  <p class="metric">
-                    <span class="display">{item.metric.value[lang]}</span>
-                    <span>{item.metric.label[lang]}</span>
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p class="job__stack">{job.stack.join(', ')}</p>
-          <details>
-            <summary class="link">{t('experience_more', lang)}</summary>
-            <div class="notes" lang="en"><job.Notes /></div>
-          </details>
-        </div>
-      </article>
-    ))}
-  </div>
+    <div class="job">
+      <h3 id="review-title">GitLab Bot</h3>
+      <p class="meta">{fpt.company}, CSOC, {years(fpt)}</p>
+    </div>
+    <p>{t('review_text', lang)}</p>
+    {review.metric && <p class="figure"><strong>{review.metric.value[lang]}</strong> <span>{review.metric.label[lang]}</span></p>}
+    <div class="acts only3d">
+      <button type="button" class="act" data-hotspot="bug">{t('act_bug', lang)}</button>
+    </div>
+    <details>
+      <summary>{t('review_more', lang)}</summary>
+      <p class="meta">{role(fpt)}</p>
+      {[review, ...rest(fpt)].map((item: Highlight) => <h4>{item.title[lang]}</h4><p>{item.body[lang]}</p>)}
+      <p class="meta">{fpt.stack.join(', ')}</p>
+      <details class="notes">
+        <summary>{t('experience_more', lang)}</summary>
+        <div lang="en"><fpt.Notes /></div>
+      </details>
+    </details>
+  </Station>
+
+  <Station id="rag" track={260}>
+    <h3 id="rag-title">{t('rag_title', lang)}</h3>
+    <p>{t('rag_text', lang)}</p>
+    {rag.metric && <p class="figure"><strong>{rag.metric.value[lang]}</strong> <span>{rag.metric.label[lang]}</span></p>}
+    <div class="acts only3d">
+      <button type="button" class="act" data-hotspot="ask">{t('scene_rag_do', lang)}</button>
+    </div>
+    <details>
+      <summary>{t('rag_more', lang)}</summary>
+      <p>{rag.body[lang]}</p>
+    </details>
+  </Station>
+
+  <Station id="blacklist" track={220}>
+    <h3 id="blacklist-title">Blacklist Bot</h3>
+    <p>{t('blacklist_text', lang)}</p>
+    <div class="acts only3d">
+      <button type="button" class="act" data-hotspot="infect">{t('scene_blacklist_do', lang)}</button>
+    </div>
+  </Station>
+
+  <Station id="ocr" track={240}>
+    <div class="job">
+      <h3 id="ocr-title">AX-OCR</h3>
+      <p class="meta">{cyberEye.company}, {years(cyberEye)}</p>
+    </div>
+    <p>{t('ocr_text', lang)}</p>
+    {ocr.metric && <p class="figure"><strong>{ocr.metric.value[lang]}</strong> <span>{ocr.metric.label[lang]}</span></p>}
+    <div class="acts only3d">
+      <button type="button" class="act" data-hotspot="flip">{t('act_flip', lang)}</button>
+    </div>
+    <details>
+      <summary>{t('ocr_more', lang)}</summary>
+      <p class="meta">{role(cyberEye)}</p>
+      {[ocr, ...rest(cyberEye)].map((item: Highlight) => <h4>{item.title[lang]}</h4><p>{item.body[lang]}</p>)}
+      <p class="meta">{cyberEye.stack.join(', ')}</p>
+      <details class="notes">
+        <summary>{t('experience_more', lang)}</summary>
+        <div lang="en"><cyberEye.Notes /></div>
+      </details>
+      <h4>{fsi.company}</h4>
+      <p class="meta">{role(fsi)}, {years(fsi)}</p>
+      {rest(fsi).map((item: Highlight) => <h4>{item.title[lang]}</h4><p>{item.body[lang]}</p>)}
+      <p class="meta">{fsi.stack.join(', ')}</p>
+      <details class="notes">
+        <summary>{t('experience_more', lang)}</summary>
+        <div lang="en"><fsi.Notes /></div>
+      </details>
+    </details>
+  </Station>
 </section>
-
-<style>
-  h2 { margin-bottom: clamp(1rem, 2vw, 1.5rem); }
-  .job { padding-block: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid var(--line-strong); }
-  .job:last-child { padding-bottom: 0; }
-  h3 { font-size: clamp(1.75rem, 2.6vw, 2.5rem); }
-  .job__role { margin-top: 0.6rem; color: var(--muted); }
-  .job__years { margin-top: 0.3rem; }
-  @media (min-width: 901px) {
-    header { position: sticky; top: calc(var(--nav-h) + 1.5rem); align-self: start; }
-  }
-
-  li { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 1rem var(--col-gap); padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
-  li:first-child { padding-top: 0; }
-  .picture { grid-column: 1 / -1; }
-  h4 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
-  li p:not(.metric) { max-width: 60ch; margin-top: 0.5rem; color: var(--muted); }
-  .job--current li:first-child h4 { font-size: 1.75rem; }
-  .job--current li:first-child p { font-size: 1.125rem; color: var(--text); }
-
-  .metric { text-align: right; font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
-  .metric span { display: block; }
-  .metric .display { margin-bottom: 0.4rem; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; color: var(--text); }
-
-  .job__stack { max-width: 65ch; margin-top: 1.5rem; font-size: 1rem; color: var(--muted); }
-  details { margin-top: 1rem; }
-  summary { display: inline-block; cursor: pointer; padding-block: 0.4rem; font-weight: 550; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary::before { content: '+ '; }
-  [open] > summary::before { content: '− '; }
-  .notes { max-width: 65ch; margin-top: 1.25rem; font-size: 1rem; color: var(--muted); }
-  .notes :global(h2) { margin: 1.75rem 0 0.5rem; font-size: 1.25rem; line-height: 1.25; color: var(--text); }
-  .notes :global(ul) { margin-top: 0.5rem; padding-left: 1.2rem; }
-  .notes :global(a) { text-decoration: underline; }
-
-  @media (max-width: 640px) {
-    li { grid-template-columns: minmax(0, 1fr); }
-    .metric { text-align: left; }
-  }
-</style>

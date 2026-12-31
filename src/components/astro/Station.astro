@@ -1,0 +1,29 @@
+---
+/**
+ * Station.astro — one stop of the home page: a still picture and a short panel.
+ * Flat page: text beside the picture. With data-world (styles/world.css) the
+ * section becomes a scroll track, the panel is pinned and the picture hides,
+ * because the canvas behind the page draws the station.
+ */
+interface Props {
+  /** station id, also the anchor */
+  id: string;
+  /** scroll length in 3D, in svh */
+  track: number;
+  /** the first screen: load its picture at once */
+  eager?: boolean;
+}
+const { id, track, eager = false } = Astro.props;
+---
+
+<section class="station" id={id} data-station={id} style={`--track:${track}svh`} aria-labelledby={`${id}-title`}>
+  <div class="station__pin">
+    <picture class="station__still">
+      <source media="(max-width: 900px)" srcset={`/story/${id}-tall.webp`} width="780" height="780" />
+      <img src={`/story/${id}.webp`} alt="" width="1200" height="1080" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </picture>
+    <div class="panel" data-panel>
+      <slot />
+    </div>
+  </div>
+</section>

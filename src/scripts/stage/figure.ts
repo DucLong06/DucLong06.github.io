@@ -1,11 +1,10 @@
 /**
  * figure.ts — the operator, built from primitives in metres (1.8 tall, feet at
  * y = 0, facing +z). Only the parts that move are exposed; actor.ts moves them.
- * The staff badge shows public/avatar.webp.
  */
 import {
   CapsuleGeometry, CircleGeometry, Color, CylinderGeometry, Group, LatheGeometry, MeshStandardMaterial,
-  SphereGeometry, SRGBColorSpace, TextureLoader, TorusGeometry, Vector2,
+  SphereGeometry, TorusGeometry, Vector2,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { addMesh } from './add-mesh';
@@ -24,6 +23,8 @@ export interface Figure {
   /** index 0 is the figure's right side (-x), 1 is the left (+x) */
   arms: [Limb, Limb];
   legs: [Limb, Limb];
+  /** the four fingers of each hand, pivot at the knuckles */
+  fingers: [Group, Group];
 }
 
 export interface Look { hoodie?: string; trousers?: string; skin?: string; hair?: string; badge?: boolean }
@@ -84,11 +85,10 @@ export function createFigure(look: Look = {}): Figure {
     }
     addMesh(badge, new RoundedBoxGeometry(0.086, 0.112, 0.008, 3, 0.004), new MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.4 }), [0, -0.07, 0]);
     addMesh(badge, new RoundedBoxGeometry(0.05, 0.007, 0.004, 2, 0.002), cobalt, [0, -0.112, 0.004]);
-    const photo = new TextureLoader().load('/avatar.webp');
-    photo.colorSpace = SRGBColorSpace;
-    addMesh(badge, new CircleGeometry(0.029, 32), new MeshStandardMaterial({ map: photo, roughness: 0.5 }), [0, -0.062, 0.0046]);
+    addMesh(badge, new CircleGeometry(0.029, 32), cobalt, [0, -0.062, 0.0046]);
   }
 
+  const fingers: Group[] = [];
   const arm = (side: number): Limb => {
     const limb = createLimb(0.265, 0.24);
     limb.root.position.set(side * 0.17, 0.398, 0);
@@ -97,8 +97,12 @@ export function createFigure(look: Look = {}): Figure {
     addMesh(limb.lower, new CylinderGeometry(0.0455, 0.043, 0.05, 24), ribbing, [0, -0.215, 0]);
     // Hanging, the palm faces the thigh and the thumb points forward.
     addMesh(limb.end, new RoundedBoxGeometry(0.03, 0.085, 0.072, 4, 0.014), skin, [0, -0.048, 0]);
+    const curl = new Group();
+    curl.position.y = -0.085;
+    limb.end.add(curl);
+    fingers.push(curl);
     [0.074, 0.084, 0.078, 0.062].forEach((length, i) => {
-      addMesh(limb.end, new CapsuleGeometry(0.0095, length - 0.019, 4, 10), skin, [0, -0.085 - length / 2, 0.0275 - i * 0.0185], [1, 1, 1], [(1.4 - i) * -0.05, 0, side * -0.09]);
+      addMesh(curl, new CapsuleGeometry(0.0095, length - 0.019, 4, 10), skin, [0, -length / 2, 0.0275 - i * 0.0185], [1, 1, 1], [(1.4 - i) * -0.05, 0, side * -0.09]);
     });
     addMesh(limb.end, new CapsuleGeometry(0.011, 0.042, 4, 10), skin, [side * -0.006, -0.062, 0.046], [1, 1, 1], [-0.62, 0, 0]);
     chest.add(limb.root);
@@ -117,5 +121,6 @@ export function createFigure(look: Look = {}): Figure {
     return limb;
   };
 
-  return { root, hips, chest, badge, head, arms: [arm(-1), arm(1)], legs: [leg(-1), leg(1)] };
+  const arms: [Limb, Limb] = [arm(-1), arm(1)];
+  return { root, hips, chest, badge, head, arms, legs: [leg(-1), leg(1)], fingers: [fingers[0], fingers[1]] };
 }

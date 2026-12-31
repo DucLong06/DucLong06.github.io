@@ -116,6 +116,25 @@ export const STRINGS = {
     contact_copy:        'Copy address',
     contact_copied:      'Copied',
 
+    // Home page stations: one or two sentences each, and the names of what opens
+    about_text:          'I work across the whole stack, from a Figma sketch to Kubernetes. What I like most is closing the gap between a research prototype and a system that holds up in production.',
+    about_more:          'Location, education, status',
+    review_text:         'It reads every merge request, finds the bug and suggests the fix. Over 90% accurate on security issues across 5,000+ repos.',
+    review_more:         'More from FPT Telecom',
+    rag_title:           'Customer service chatbot',
+    rag_text:            'A question finds its nearest documents, and those become the answer. It advises on telecom packages.',
+    rag_more:            'Stack and address',
+    blacklist_text:      'Crawlers read government threat feeds in near real time. Malicious domains are blocked for FPT Telecom users across the network.',
+    ocr_text:            'Handwriting in, digital text out, offline on a CPU. Sao Khuê Award 2022.',
+    ocr_more:            'Cyber Eye and FSI Technology',
+    research_prize:      '1st prize',
+    research_prize_label: 'ALQAC 2023, Task 2',
+    research_more:       'Awards, education, certificates',
+    skills_text:         'Pick a group to see the tools and where I used them.',
+    projects_other:      'Other projects and open source',
+    act_bug:             'Slip in a bug',
+    act_flip:            'Show the handwriting',
+
     // Story scenes: one caption line each, and what the button does
     scene_csoc:           'Every prompt is scanned. Attacks stop here.',
     scene_csoc_do:        'Send an attack wave',
@@ -296,6 +315,25 @@ export const STRINGS = {
     projects_stars:      'sao',
     contact_copy:        'Sao chép địa chỉ',
     contact_copied:      'Đã sao chép',
+
+    // Home page stations
+    about_text:          'Tôi làm trọn từ bản thiết kế Figma đến Kubernetes. Phần tôi thích nhất là thu hẹp khoảng cách giữa prototype nghiên cứu và hệ thống chạy ổn định trên production.',
+    about_more:          'Nơi ở, học vấn, trạng thái',
+    review_text:         'Bot đọc từng merge request, tìm ra lỗi và gợi ý cách sửa. Độ chính xác trên 90% với lỗi bảo mật, trên hơn 5.000 repo.',
+    review_more:         'Thêm về công việc ở FPT Telecom',
+    rag_title:           'Chatbot chăm sóc khách hàng',
+    rag_text:            'Câu hỏi tìm đến những tài liệu gần nhất, và chúng trở thành câu trả lời. Chatbot tư vấn các gói cước viễn thông.',
+    rag_more:            'Công nghệ và địa chỉ',
+    blacklist_text:      'Crawler đọc nguồn cảnh báo của cơ quan nhà nước gần như theo thời gian thực. Tên miền độc hại bị chặn trên toàn mạng cho người dùng FPT Telecom.',
+    ocr_text:            'Chữ viết tay vào, văn bản số ra, chạy offline trên CPU. Giải thưởng Sao Khuê 2022.',
+    ocr_more:            'Cyber Eye và FSI Technology',
+    research_prize:      'Giải Nhất',
+    research_prize_label: 'ALQAC 2023, Task 2',
+    research_more:       'Giải thưởng, học vấn, chứng chỉ',
+    skills_text:         'Chọn một nhóm để xem công cụ và nơi tôi đã dùng.',
+    projects_other:      'Dự án khác và mã nguồn mở',
+    act_bug:             'Cài một lỗi',
+    act_flip:            'Xem chữ viết tay',
 
     // Story scenes: one caption line each, and what the button does
     scene_csoc:           'Mọi prompt đều được quét, tấn công dừng ở đây.',

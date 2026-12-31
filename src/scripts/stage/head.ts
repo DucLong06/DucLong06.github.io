@@ -72,11 +72,15 @@ export function createHead(skin: Material, hairColor = '#1E1F25'): Head {
     const iris = addMesh(eye, new SphereGeometry(0.0125, 18, 14), dark, [0, 0, 0.0052], [1, 1, 0.34]);
     addMesh(face, new SphereGeometry(0.0226, 22, 16), skin, [x * 0.0455, 0.0145, 0.1125], [1.06, 0.92, 0.34], [0, x * 0.32, 0]); // lid
     face.add(eye);
+    iris.userData.live = true;
     return { eye, iris };
   });
   const brows = [-1, 1].map((x) =>
     addMesh(face, new CapsuleGeometry(0.0046, 0.03, 4, 10), hair, [x * 0.046, 0.05, 0.119], [1, 1, 0.8], [0, x * 0.34, Math.PI / 2]));
   const mouth = addMesh(face, new TorusGeometry(0.036, 0.0042, 8, 32, 1.8), lips, [0, -0.043, 0.115], [1, 1, 1], [-0.1, 0, -Math.PI / 2 - 0.9]);
+
+  // These move, so baking must leave them alone.
+  for (const part of [...brows, mouth]) part.userData.live = true;
 
   return {
     group,
