@@ -16,8 +16,9 @@ export interface Frame {
   p: number;                 // story progress 0..1
   t: number;                 // p * seconds
   time: number;              // ambient seconds; stops while paused, fixed in captures
-  dt: number;                // real seconds since the last frame, 0 when frozen. For pointer springs only
+  dt: number;                // real seconds since the last frame, 0 when frozen. Only for springs that answer the visitor
   active: boolean;           // false for a visible neighbour (p is then 0 or 1)
+  eye: Vector3;              // station space, where the camera is
   ray: Ray | null;           // station space
   pointer: Vector3 | null;   // station space, on the plane through the shot centre facing the camera
   hover: string | null;      // hotspot id under the pointer, or whose HTML element is hovered or focused

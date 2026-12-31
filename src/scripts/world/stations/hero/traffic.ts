@@ -156,11 +156,12 @@ export function createTraffic({ colors, random }: StationKit, targets: Vector3[]
 
   return {
     group,
-    update(kind: number, s: number, time: number) {
+    /** `act` is the loop second of the attack, `s` that of the clean requests. */
+    update(kind: number, s: number, act: number, time: number) {
       const list = ATTACKS[kind];
       requests(s);
-      attacks(list, kind === 2, s, time);
-      debris(list, s);
+      attacks(list, kind === 2, act, time);
+      debris(list, act);
       for (const mesh of [body, nose, trail, threat, core, beads, shards]) mesh.commit();
     },
   };

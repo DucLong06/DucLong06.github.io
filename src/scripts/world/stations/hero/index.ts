@@ -4,7 +4,7 @@
  */
 import { BoxGeometry, Color, CylinderGeometry, Group, Mesh, MeshBasicMaterial, Vector3 } from 'three';
 import { handRotation } from '../../../stage/poses';
-import { phase, reach, ring } from '../../motion';
+import { follow, phase, reach, ring, turnTo, type Follow } from '../../motion';
 import { createLever, glow, Instances, plate } from '../../shapes';
 import type { HandGoal } from '../../../stage/actor';
 import type { CreateStation, Frame, Shot } from '../../types';
@@ -17,6 +17,9 @@ const SPOT = new Vector3(0.72, 0, 0.62);
 const PIVOT = new Vector3(0.46, 0, 0.88);
 const REST = -0.17;
 const PULL = 0.61;
+const WAVE = 2.2;      // seconds
+/** From the first attack in the air to the end of his alert, in loop seconds. */
+const BUSY = [0.7, 2.55];
 const FINGERS = new Vector3(-0.45, -0.25, 0.86).normalize();
 const STOP_PALM = handRotation(-1, new Vector3(-0.85, 0, 0.5), new Vector3(0, 1, 0));
 
@@ -70,7 +73,12 @@ export const create: CreateStation = (kit) => {
   let base = 0;                       // seconds the loop has been shifted by presses
   let jump = { at: 0, by: 0 };        // a shift still to come
   let waveAt = -10;
+  let calm = [-1, -1];                // first and last loop left without an attack, so a wave can finish
+  const turned: Follow = { x: 0, v: 0 };   // towards the visitor
   const loopTime = (time: number) => time + base + (time >= jump.at ? jump.by : 0);
+  const isCalm = (loop: number) => loop >= calm[0] && loop <= calm[1];
+  /** The loop second of the attack and all that answers it: a calm loop stays at its start. */
+  const actTime = (total: number) => (isCalm(Math.floor(total / LOOP)) ? 0 : wrap(total));
 
   const grip: HandGoal = { at: new Vector3(), turn: handRotation(1, new Vector3(0, -1, 0), FINGERS), speed: Infinity };
   const stop: HandGoal = { at: new Vector3(), turn: STOP_PALM, speed: Infinity };
@@ -87,20 +95,26 @@ export const create: CreateStation = (kit) => {
     hotspots,
     lamp,
 
-    direct({ time }: Frame, out) {
+    direct({ time, dt, eye }: Frame, out) {
       const total = loopTime(time);
-      const s = wrap(total);
+      const s = actTime(total);
       const list = ATTACKS[variant(Math.floor(total / LOOP))];
       const grab = reach(phase(s, 1.08, 1.35)) - reach(phase(s, 2.95, 3.2));
       const guard = reach(phase(s, 1.25, 1.55)) - reach(phase(s, 2.25, 2.7));
+      out.mood = s > 1.05 && s < BUSY[1] ? 'alert' : s > 3.2 && s < 5.8 ? 'glad' : 'calm';
+      out.wave = time >= waveAt && time < waveAt + WAVE && out.mood !== 'alert';
+      // With the picture frozen he takes the pose at once.
+      const k = follow(turned, out.wave ? 1 : 0, 8, dt || 1);
       out.at.copy(SPOT);
       // He turns from the stream to the machines once the gate is open again.
       out.heading = -1.1 + 0.75 * (reach(phase(s, 3.05, 3.55)) - reach(phase(s, 5.85, 6.4)));
-      out.lean = 0.16 * grab + ring(s - IMPACT, -0.26, 1.3, 3);
-      out.crouch = 0.14 * grab;
+      // To wave he turns most of the way to the visitor; the head does the rest.
+      out.heading = turnTo(out.heading, Math.atan2(eye.x - SPOT.x, eye.z - SPOT.z), 0.65 * k);
+      out.lean = (0.16 * grab + ring(s - IMPACT, -0.26, 1.3, 3)) * (1 - k);
+      out.crouch = 0.14 * grab * (1 - k);
 
       // Left hand: beside the lever, then on it, riding it down and back.
-      if (s < 3.05) {
+      if (s < 3.05 && !out.wave) {
         lever.grip(REST + (PULL - REST) * pulled(s), grip.at).addScaledVector(FINGERS, -0.07);
         grip.at.y += 0.05 + 0.1 * (1 - grab);
         grip.grip = grab;
@@ -113,28 +127,27 @@ export const create: CreateStation = (kit) => {
         out.hands[0] = stop;
       }
 
-      if (list.some((one) => attackAt(one, s, out.look))) out.look.y += 0.05;
+      if (out.wave) out.look.copy(eye);
+      else if (list.some((one) => attackAt(one, s, out.look))) out.look.y += 0.05;
       else if (s < 1.2) out.look.set(-2.6, 1.3, 0.6);
       else if (s < 3.05) out.look.set(-0.3, 1.2, 0.2);
       else if (s < 5) out.look.copy(sparks.places[0]);
       else if (s < 5.9) out.look.set(0.6, 1.6, 6);
       else out.look.set(-2.6, 1.3, 0.6);
-      out.mood = s > 1.05 && s < 2.55 ? 'alert' : s > 3.2 && s < 5.8 ? 'glad' : 'calm';
       out.nod = s > 3.6 && s < 4.2;
-      out.wave = time - waveAt < 2.2;
     },
 
     update({ time }) {
       const total = loopTime(time);
-      const s = wrap(total);
+      const s = actTime(total);
       const kind = variant(Math.floor(total / LOOP));
       const up = paneUp(s);
       const since = s - IMPACT;
       const first = ATTACKS[kind][0];
       lever.set(REST + (PULL - REST) * pulled(s));
       gate.update(up, since, first.y, first.z);
-      traffic.update(kind, s, time);
-      sparks.update(s, time);
+      traffic.update(kind, wrap(total), s, time);
+      sparks.update(wrap(total), time);
       for (let i = 0; i < 16; i++) {
         const x = -6.6 + ((Math.floor(i / 2) * 0.82 + time * 0.9) % 6.3);
         chevrons.put(i, spot.set(x - 0.04, 0.012, (i % 2 ? 1 : -1) * 0.07), turns[i % 2], 1);
@@ -158,13 +171,26 @@ export const create: CreateStation = (kit) => {
     },
 
     press(id, { time }) {
-      if (id === 'wave') { waveAt = time; return; }
+      if (id === 'wave') {
+        const total = loopTime(time);
+        const loop = Math.floor(total / LOOP);
+        const s = actTime(total);
+        // An attack is on its way or being met: he waves as soon as it is over.
+        if (s > BUSY[0] && s < BUSY[1]) { waveAt = time + BUSY[1] - s; return; }
+        waveAt = time;
+        const end = Math.floor((total + WAVE) / LOOP);
+        if (s < BUSY[0]) calm = [isCalm(loop) ? calm[0] : loop, end];
+        else if (end > loop) calm = [end, end];
+        return;
+      }
       if (id !== 'attack') return;
       if (time >= jump.at) base += jump.by;
       jump = { at: 0, by: 0 };
       const s = wrap(time + base);
+      const calmNow = isCalm(Math.floor((time + base) / LOOP));
+      calm = [-1, -1];
       // In the middle of one attack, the next waits until the gate is open again.
-      const wait = s > 0.9 && s < 3.4 ? 3.4 - s : 0;
+      const wait = !calmNow && s > 0.9 && s < 3.4 ? 3.4 - s : 0;
       jump = { at: time + wait, by: wrap(0.9 - (s + wait)) };
     },
   };

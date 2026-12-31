@@ -58,7 +58,7 @@ export async function startWorld(): Promise<void> {
   const leg = createLeg();
 
   const direction = createDirection();
-  const frame: Frame = { p: 0, t: 0, time: still ? STILL_TIME : 0, dt: 0, active: true, ray: null, pointer: null, hover: null };
+  const frame: Frame = { p: 0, t: 0, time: still ? STILL_TIME : 0, dt: 0, active: true, eye: new Vector3(), ray: null, pointer: null, hover: null };
   const ray = new Ray();
   const pointerAt = new Vector3();
   const lampAt = new Vector3();
@@ -154,6 +154,7 @@ export async function startWorld(): Promise<void> {
     frame.t = frame.p * (station?.seconds ?? 0);
     frame.active = !walking;
     frame.hover = pointer.hover;
+    frame.eye.copy(director.camera.position).applyMatrix4(toStation[i]);
     const cast = !walking && pointer.cast(toStation[i], director.centre, ray, pointerAt);
     frame.ray = cast ? ray : null;
     frame.pointer = cast ? pointerAt : null;
