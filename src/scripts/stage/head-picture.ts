@@ -8,9 +8,9 @@ import { ImageBitmapLoader, SRGBColorSpace, Texture, Vector3, type Mesh, type Me
 import { ATLAS, GRIN, SHUT } from './head-chart';
 
 /** The shading is in the picture already: the lamps of the scene only get this much of a say. */
-const LAMPS = 0.4;
+const LAMPS = 0.3;
 /** What the lamps give a white wall facing them, so that a head in full light looks as in the picture. */
-const FULL = 0.95;
+const FULL = 0.85;
 
 let texture: Texture | null = null;
 const loader = new ImageBitmapLoader();
@@ -36,7 +36,16 @@ uniform float uShut;
 varying vec2 vCalmAt;
 varying vec2 vGrinAt;
 varying vec2 vShutAt;
-vec3 pictureAt(vec2 at) { return texture2D(uPicture, at / vec2(${ATLAS.width}.0, ${ATLAS.height}.0)).rgb; }
+// At the crown and along the outline a pixel spans a lot of the picture; left alone it would
+// take the smallest copy, which is the average of all of it, and put dots of skin on the hair.
+vec3 pictureAt(vec2 at) {
+  vec2 across = dFdx(at);
+  vec2 down = dFdy(at);
+  across *= min(1.0, 14.0 / max(length(across), 1e-4));
+  down *= min(1.0, 14.0 / max(length(down), 1e-4));
+  const vec2 size = vec2(${ATLAS.width}.0, ${ATLAS.height}.0);
+  return textureGrad(uPicture, at / size, across / size, down / size).rgb;
+}
 // 1 inside a box, easing out to 0 at its edges.
 float inside(vec2 at, vec4 box) {
   vec2 near = min(at - box.xy, box.zw - at);
@@ -74,6 +83,8 @@ export function addPicture(mesh: Mesh, material: MeshStandardMaterial): (grin: n
   look = mix(look, pictureAt(vGrinAt), uGrin * inside(vGrinAt, ${box(GRIN)}));
   look = mix(look, pictureAt(vShutAt), uShut * inside(vShutAt, ${box(SHUT)}));
   vec3 lamps = min((reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) / ${FULL}, vec3(1.3));
+  // Mostly how bright they are: blue lamps would turn the skin mauve.
+  lamps = mix(vec3(dot(lamps, vec3(0.3, 0.59, 0.11))), lamps, 0.5);
   outgoingLight = untone(look) * mix(vec3(1.0), lamps, ${LAMPS});
 }
 #include <opaque_fragment>`);

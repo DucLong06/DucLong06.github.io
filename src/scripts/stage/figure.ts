@@ -188,7 +188,7 @@ export function createFigure(look: Look = {}): Figure {
   const points = column.getAttribute('position');
   const tint = new Color();
   for (let i = 0; i < points.count; i++) {
-    tint.set('#D6B4A6').lerp(new Color('#BC8F82'), MathUtils.smoothstep(points.getY(i), 0.04, 0.11));
+    tint.set('#E4C6BA').lerp(new Color('#CFA89C'), MathUtils.smoothstep(points.getY(i), 0.04, 0.11));
     shade.push(tint.r, tint.g, tint.b);
   }
   column.setAttribute('color', new Float32BufferAttribute(shade, 3));
