@@ -51,15 +51,9 @@ function bone(top: number, bottom: number, length: number): LatheGeometry {
 const TORSO = [[0, -0.05], [0.158, -0.05], [0.17, -0.035], [0.17, 0], [0.176, 0.03], [0.17, 0.13], [0.182, 0.26], [0.192, 0.35], [0.184, 0.415], [0.15, 0.462], [0.1, 0.495], [0.062, 0.51], [0, 0.515]];
 const WIDE = 1.07;
 const DEEP = 0.71;
-
-/** The torso's radius at a height above its waist. */
-function girth(y: number): number {
-  const i = TORSO.findIndex(([, h]) => h >= y);
-  if (i < 0) return 0;
-  const [r0, y0] = TORSO[i - 1];
-  const [r1, y1] = TORSO[i];
-  return MathUtils.mapLinear(y, y0, y1, r0, r1);
-}
+/** The arm's joint as [x, y] in the chest, mirrored for the other side, and the sleeve's radius there. */
+const SHOULDER = [0.17, 0.398];
+const SLEEVE = 0.063;
 
 /** Zero uv: bake() silently leaves apart geometries that do not share their attributes. */
 function withUv(geometry: BufferGeometry): BufferGeometry {
@@ -76,9 +70,9 @@ function hoodedTorso(): BufferGeometry {
   const builder = createBuilder(false);
   const plain = (): [number, number, number] => [1, 1, 1];
 
-  const COLS = 40;
-  const LOWER = 7;         // the torso's own rings, up to where the curve takes over
-  const ROWS = LOWER + 52; // four rows to each span of the curve
+  const COLS = 64;
+  const LOWER = 5;         // the torso's own rings, up to where the curve takes over
+  const ROWS = LOWER + 60; // four rows to each span of the curve
   const column = Array.from({ length: COLS }, (_, i) => {
     const phi = (i / COLS) * Math.PI * 2 - Math.PI;   // 0 is the front
     const turn = Math.abs(phi);
@@ -95,42 +89,57 @@ function hoodedTorso(): BufferGeometry {
     const shoulder = onTorso(TORSO[8]).lerp(at(thick, foot), 0.5);
     shoulder.add(new Vector3(sin, 0.4, cos).multiplyScalar(MathUtils.lerp(0.003, 0.016, side * (1 + Math.min(0, cos)))));
     const curve = new CatmullRomCurve3([
-      onTorso(TORSO[LOWER]), onTorso(TORSO[8]), shoulder,
+      ...TORSO.slice(LOWER, 9).map(onTorso), shoulder,
       at(thick * 0.95, foot - 0.003), at(thick * 0.4, foot), at(thick * 0.85, foot + 0.005),   // the crease
       at(thick * 1.08, (foot + y) / 2),   // the outer face, all but flat
       round(1, -0.15), round(0.75, 0.7), round(0, 1), round(-0.75, 0.7), round(-1, -0.1),
       at(-0.012, Math.min(y - 0.07, 0.465)),
       new Vector3(0.03 * sin, 0.47, 0.03 * cos - 0.012),                    // a floor around the neck
     ]);
-    return Array.from({ length: ROWS + 1 }, (_, j) => (j < LOWER ? onTorso(TORSO[j]) : curve.getPoint((j - LOWER) / (ROWS - LOWER))).toArray());
+    return Array.from({ length: ROWS + 1 }, (_, j) => {
+      const point = j < LOWER ? onTorso(TORSO[j]) : curve.getPoint((j - LOWER) / (ROWS - LOWER));
+      // Drawn in beside the arms, so that the top of the sleeve is what rounds the shoulder off.
+      const waist = MathUtils.smoothstep(point.y, 0.2, 0.34) * (1 - MathUtils.smoothstep(point.y, 0.43, 0.5));
+      point.x -= Math.sign(point.x) * 0.018 * waist * MathUtils.smoothstep(Math.abs(point.x), 0.1, 0.2);
+      // The folded hood is the back itself, swollen in the shape of a U below the collar.
+      if (point.z < 0 && j <= LOWER + 20) {
+        const out = Math.hypot(point.x / 0.138, Math.max(0, 0.46 - point.y) / 0.11);
+        point.z -= 0.034 * (1 - MathUtils.smoothstep(out, 0.66, 1)) ** 0.75 * (1 - MathUtils.smoothstep(point.y, 0.485, 0.515));
+      }
+      return point.toArray();
+    });
   });
   builder.grid(COLS, ROWS, (u, v) => column[Math.round(u * COLS) % COLS][Math.round(v * ROWS)], plain, true);
 
-  // The fold: a U-shaped cushion, its rounded edge buried just inside the back.
-  builder.grid(40, 28, (u, v) => {
-    const side = -Math.cos(u * Math.PI);        // packs columns at the edges
-    const down = (1 - Math.cos(v * Math.PI)) / 2;
-    const y = 0.345 + 0.21 * down;              // v runs up
-    const t = 1 - down;                         // 0 at the nape, 1 at the tip of the U
-    const half = t < 0.35 ? 0.142 - 0.055 * (1 - t / 0.35) ** 2 : 0.142 * Math.sqrt(Math.max(0, 1 - ((t - 0.35) / 0.65) ** 2));
-    const x = side * half;
-    const puff = (0.082 - 0.03 * t) * MathUtils.lerp(0.25, 1, MathUtils.smoothstep(t, 0, 0.4)) * Math.max(0, 1 - side * side) ** 0.6 * Math.max(0, 1 - t ** 4) ** 0.5;
-    const back = (y > 0.415 ? 0.112 : DEEP * girth(y) - 0.02) - 3.5 * x * x;   // inside the body, so the edges sink into it
-    // u runs to -x here, so that the cushion faces backwards.
-    return [-x, y, -back - puff];
-  }, plain);
-  return withUv(builder.geometry());
+  // Over each arm joint the body takes the normals of the sleeve's round top, whichever
+  // way the arm points, so that the shoulder shades as one where the two cross.
+  const geometry = builder.geometry();
+  const position = geometry.getAttribute('position');
+  const normal = geometry.getAttribute('normal');
+  const own = new Vector3();
+  const sleeve = new Vector3();
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    const y = position.getY(i);
+    sleeve.set(Math.abs(x) - SHOULDER[0], Math.max(0, y - SHOULDER[1]), position.getZ(i));
+    const w = (1 - MathUtils.smoothstep(sleeve.length() - SLEEVE, 0, 0.05)) * MathUtils.smoothstep(y, 0.37, 0.45);
+    if (!w) continue;
+    sleeve.x *= Math.sign(x);
+    own.fromBufferAttribute(normal, i).lerp(sleeve.normalize(), w).normalize();
+    normal.setXYZ(i, own.x, own.y, own.z);
+  }
+  return withUv(geometry);
 }
 
 /** Two flat ribbons, straight from under the collar to the slot of the badge. */
 function lanyard(): BufferGeometry {
   const builder = createBuilder(false);
   for (const side of [1, -1]) {
-    builder.grid(1, 1, (u, v) => [
-      MathUtils.lerp(-0.003, 0.061, v) * side + (u - 0.5) * 0.013,
-      MathUtils.lerp(0.436, 0.512, v),
-      MathUtils.lerp(0.1435, 0.101, v) + (side < 0 ? 0.001 : 0),   // one lies on the other
-    ], () => [1, 1, 1]);
+    builder.grid(1, 2, (u, v) => {
+      // [x, y, z] at the badge, at the collar, and tucked in behind it.
+      const [x, y, z] = [[-0.003, 0.436, 0.1435], [0.0545, 0.504, 0.1048], [0.069, 0.529, 0.07]][Math.round(v * 2)];
+      return [x * side + (u - 0.5) * 0.013, y, z + (side < 0 ? 0.001 : 0)];   // one lies on the other
+    }, () => [1, 1, 1]);
   }
   return builder.geometry();
 }
@@ -176,7 +185,7 @@ export function createFigure(look: Look = {}): Figure {
   const points = column.getAttribute('position');
   const tint = new Color();
   for (let i = 0; i < points.count; i++) {
-    tint.set('#E2C6BA').lerp(new Color('#C9A093'), MathUtils.smoothstep(points.getY(i), 0.04, 0.11));
+    tint.set('#D6B4A6').lerp(new Color('#BC8F82'), MathUtils.smoothstep(points.getY(i), 0.04, 0.11));
     shade.push(tint.r, tint.g, tint.b);
   }
   column.setAttribute('color', new Float32BufferAttribute(shade, 3));
@@ -203,8 +212,8 @@ export function createFigure(look: Look = {}): Figure {
   const fingers: Group[] = [];
   const arm = (side: number): Limb => {
     const limb = createLimb(0.265, 0.24);
-    limb.root.position.set(side * 0.17, 0.398, 0);
-    addMesh(limb.root, bone(0.063, 0.054, 0.265), hoodie);
+    limb.root.position.set(side * SHOULDER[0], SHOULDER[1], 0);
+    addMesh(limb.root, bone(SLEEVE, 0.054, 0.265), hoodie);
     // The left sleeve is pushed up a little, to show the watch.
     const pushed = side > 0 ? 0.03 : 0;
     addMesh(limb.lower, bone(0.054, 0.044, 0.212 - pushed), hoodie);
