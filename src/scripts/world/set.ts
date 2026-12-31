@@ -4,7 +4,7 @@
  */
 import {
   AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, Mesh,
-  PlaneGeometry, PointLight, ShaderMaterial, ShadowMaterial, SphereGeometry, TubeGeometry, Vector3, type CatmullRomCurve3,
+  PlaneGeometry, PointLight, ShaderMaterial, ShadowMaterial, SphereGeometry, TubeGeometry, Vector2, Vector3, type CatmullRomCurve3,
   type Scene,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -13,17 +13,28 @@ import type { Colors, Lamp } from './types';
 
 const OUTPUT = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
 
+const GRAPHITE = new Color('#23252E');
+
+/** The backdrop in a direction: dark all round, with the station's light low behind what the camera looks at. */
+const BACKDROP = `uniform vec3 uHorizon, uZenith; uniform vec2 uAim;
+      vec3 backdrop(vec3 dir) {
+        float up = normalize(dir).y;
+        float ahead = max(0.0, dot(normalize(dir.xz + 1e-5), uAim));
+        vec3 base = mix(uHorizon * 0.42, uZenith * 0.6, smoothstep(0.0, 0.4, up));
+        return base + uHorizon * (0.95 * pow(ahead, 7.0) * exp(-abs(up) * 5.5));
+      }
+`;
+
 function createSky() {
-  const uniforms = { uHorizon: { value: new Color() }, uZenith: { value: new Color() } };
+  const uniforms = { uHorizon: { value: new Color() }, uZenith: { value: new Color() }, uAim: { value: new Vector2(0, -1) } };
   const sky = new Mesh(new SphereGeometry(60, 32, 20), new ShaderMaterial({
     uniforms, side: BackSide, depthWrite: false,
     vertexShader: 'varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `uniform vec3 uHorizon, uZenith; varying vec3 vDir;
+    // A little noise, or the dark gradient shows bands.
+    fragmentShader: `${BACKDROP} varying vec3 vDir;
       void main() {
-        float up = normalize(vDir).y;
-        vec3 color = mix(uHorizon, uZenith, smoothstep(0.0, 0.32, up));
-        color += uHorizon * 0.35 * exp(-abs(up) * 16.0);
-        gl_FragColor = vec4(color, 1.0);
+        float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+        gl_FragColor = vec4(backdrop(vDir) * (1.0 + grain * 0.05), 1.0);
         ${OUTPUT}
       }`,
   }));
@@ -32,19 +43,19 @@ function createSky() {
   return { sky, uniforms };
 }
 
-function createFloor() {
-  const uniforms = { uColor: { value: new Color() }, uFog: { value: new Color() }, uFocus: { value: new Vector3() }, uRange: { value: [10, 30] } };
+function createFloor(sky: ReturnType<typeof createSky>['uniforms']) {
+  const uniforms = { ...sky, uFocus: { value: new Vector3() }, uRange: { value: [10, 30] } };
   const floor = new Mesh(new PlaneGeometry(160, 60), new ShaderMaterial({
     uniforms,
     vertexShader: 'varying vec3 vAt; varying float vDepth; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vAt = w.xyz; vec4 v = viewMatrix * w; vDepth = -v.z; gl_Position = projectionMatrix * v; }',
-    fragmentShader: `uniform vec3 uColor, uFog, uFocus; uniform vec2 uRange; varying vec3 vAt; varying float vDepth;
+    fragmentShader: `${BACKDROP} uniform vec3 uFocus; uniform vec2 uRange; varying vec3 vAt; varying float vDepth;
       void main() {
         float away = distance(vAt.xz, uFocus.xz);
         float pool = pow(max(0.0, 1.0 - away / 3.5), 1.6);
         vec2 cell = abs(fract(vAt.xz + 0.5) - 0.5) / fwidth(vAt.xz);
         float line = (1.0 - min(min(cell.x, cell.y), 1.0)) * max(0.0, 1.0 - away / 9.0);
-        vec3 color = uColor * 0.55 + uFog * pool * 0.9 + vec3(0.35, 0.45, 1.0) * (pool * 0.07 + line * 0.07);
-        gl_FragColor = vec4(mix(color, uFog, smoothstep(uRange.x, uRange.y, vDepth)), 1.0);
+        vec3 color = uHorizon * (0.26 + pool * 0.6) + vec3(0.45, 0.52, 1.0) * (pool * 0.05 + line * 0.045);
+        gl_FragColor = vec4(mix(color, backdrop(vec3(vAt.x - cameraPosition.x, 0.0, vAt.z - cameraPosition.z)), smoothstep(uRange.x * 0.7, uRange.y, vDepth)), 1.0);
         ${OUTPUT}
       }`,
   }));
@@ -120,7 +131,7 @@ function createCable(curves: CatmullRomCurve3[], accent: string) {
 
 export function createSet(scene: Scene, colors: Colors, curves: CatmullRomCurve3[]) {
   const sky = createSky();
-  const floor = createFloor();
+  const floor = createFloor(sky.uniforms);
   const cable = createCable(curves, colors.accent);
   const hemisphere = new HemisphereLight('#DCE3FF', '#4A4A70', 1.5);
   const key = new DirectionalLight('#FFF3E6', 2.6);
@@ -146,14 +157,13 @@ export function createSet(scene: Scene, colors: Colors, curves: CatmullRomCurve3
       const i = Math.min(Math.floor(g / 2), PLACES.length - 1);
       const next = Math.min(i + 1, PLACES.length - 1);
       const mix = Math.min(1, Math.max(0, g - 2 * i - 1));
-      sky.uniforms.uHorizon.value.lerpColors(horizons[i], horizons[next], mix);
+      sky.uniforms.uHorizon.value.lerpColors(horizons[i], horizons[next], mix).lerp(GRAPHITE, 0.3);
       sky.uniforms.uZenith.value.lerpColors(zeniths[i], zeniths[next], mix);
+      sky.uniforms.uAim.value.set(centre.x - camera.x, centre.z - camera.z).normalize();
       sky.sky.position.copy(camera);
-      fog.color.copy(sky.uniforms.uHorizon.value);
+      fog.color.copy(sky.uniforms.uHorizon.value).multiplyScalar(0.8);
       fog.near = fogNear;
       fog.far = fogFar;
-      floor.uniforms.uColor.value.copy(fog.color);
-      floor.uniforms.uFog.value.copy(fog.color).multiplyScalar(0.5);
       floor.uniforms.uFocus.value.copy(centre);
       (floor.uniforms.uRange.value as number[])[0] = fogNear;
       (floor.uniforms.uRange.value as number[])[1] = fogFar;

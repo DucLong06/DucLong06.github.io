@@ -85,10 +85,21 @@ async function open(query, ready) {
   throw new Error(`Not ready: ${base}${query}`);
 }
 
+let shown = '';
 async function shoot(station, mark, file, options = {}) {
   const [p, t] = String(mark).split('@');
-  const query = new URLSearchParams({ station, ...(p && { p }), ...(t && { t }), ...(options.bare && { bare: '1' }) });
-  await open(`?${query}`, `typeof window.worldReady === 'string' && window.worldReady.startsWith('${station}@')`);
+  const ready = `typeof window.worldReady === 'string' && window.worldReady.startsWith('${station}@')`;
+  if (shown === station) {
+    await run(`worldGo(${p || null}, ${t || null})`);
+    for (const until = Date.now() + 15_000; !(await run(ready));) {
+      if (Date.now() > until) throw new Error(`Not ready: ${station} ${mark}`);
+      await pause(30);
+    }
+  } else {
+    const query = new URLSearchParams({ station, ...(p && { p }), ...(t && { t }), ...(options.bare && { bare: '1' }) });
+    await open(`?${query}`, ready);
+    shown = station;
+  }
   const { data } = await send('Page.captureScreenshot', options.format ?? { format: 'png' });
   writeFileSync(file, Buffer.from(data, 'base64'));
   console.log(file);
@@ -122,6 +133,7 @@ async function fallback() {
   mkdirSync('public/story', { recursive: true });
   for (const [suffix, width, height, scale] of [['', 1200, 1080, 1], ['-tall', 390, 390, 2]]) {
     await viewport(width, height, scale, false);
+    shown = '';
     for (const station of STATIONS) {
       const file = `public/story/${station}${suffix}.webp`;
       // Under 90 KB each.

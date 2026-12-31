@@ -43,6 +43,16 @@ export function createStats(): Stats {
   return stats;
 }
 
+/** `worldGo(p, t)` moves a capture to another moment; `worldReady` is set again when it is drawn. */
+export function onNext(capture: Capture, go: () => void): void {
+  Object.assign(window, { worldGo: (p: number | null, time: number | null) => {
+    Object.assign(window, { worldReady: undefined });
+    capture.p = p;
+    capture.time = time ?? STILL_TIME;
+    go();
+  } });
+}
+
 export const ready = (capture: Capture, p: number): void => {
   Object.assign(window, { worldReady: `${PLACES[capture.station].id}@${capture.p ?? p}` });
 };

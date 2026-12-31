@@ -195,7 +195,6 @@ html[data-world='pending'] .only3d { display: flex; visibility: hidden; }
   font-weight: 550;
 }
 [data-world='3d'] .world-pause { display: block; }
-.world-pause[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
 /* The sheet owns the bottom of a phone, so the button moves under the bar. */
 @media (max-width: 900px) {
   .world-pause { top: calc(var(--nav-h) + 8px); right: 12px; bottom: auto; }

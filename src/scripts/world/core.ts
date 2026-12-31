@@ -3,7 +3,7 @@
  * they come near, poses Long, frames the camera and gives up on weak machines.
  */
 import { NeutralToneMapping, PCFSoftShadowMap, Ray, Scene, Vector3, WebGLRenderer } from 'three';
-import { createStats, readCapture, ready, STILL_TIME } from './capture';
+import { createStats, onNext, readCapture, ready, STILL_TIME } from './capture';
 import { createDirector, type Rect } from './director';
 import { follow, seeded, type Follow } from './motion';
 import { createPointer } from './pointer';
@@ -312,6 +312,13 @@ export async function startWorld(): Promise<void> {
     root.style.scrollBehavior = 'auto';
     const i = capture.station;
     scrollTo(0, scroll.yFor(2 * i + (capture.p ?? 0)));
+    // The next mark of the same station, without loading the page again.
+    onNext(capture, () => {
+      frame.time = capture.time;
+      captured = 0;
+      dirty = 2;
+      scrollTo(0, scroll.yFor(2 * i + (capture.p ?? 0)));
+    });
   }
   last = performance.now();
   if (!document.hidden) raf = requestAnimationFrame(tick);
