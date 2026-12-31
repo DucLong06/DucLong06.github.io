@@ -116,9 +116,11 @@ export function createMatrix(colors: Colors) {
         to.set(x + (k - 1.5) * step + side * half * (1 - merge), y, z);
         chip.at.lerpVectors(from, to, move);
         chip.at.z += Math.sin(move * Math.PI) * (side < 0 ? 0.45 : 0.3);
-        const size = CELL * (1 - 0.14 * move);
-        // Once the two cubes overlap they are blank: "1" over "1" would read as 11.
-        const apart = 2 * half * (1 - merge) >= size;
+        const small = Math.min(1, 1.6 * Math.sin(move * Math.PI));
+        const size = CELL * (1 - 0.14 * move - 0.5 * small);
+        // Small and blank on the way, or it would cover the digits it passes; blank again
+        // once the two cubes overlap: "1" over "1" would read as 11.
+        const apart = small < 0.35 && 2 * half * (1 - merge) >= size;
         put(chips, used++, side < 0 ? active : done, size, !apart ? -1 : side < 0 ? left[0][k] : right[k][col]);
       }
     } else if (s >= STEP.merge && s < STEP.sum) {
