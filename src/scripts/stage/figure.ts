@@ -4,12 +4,13 @@
  */
 import {
   CapsuleGeometry, CircleGeometry, Color, CylinderGeometry, Group, LatheGeometry, MeshStandardMaterial,
-  SphereGeometry, TorusGeometry, Vector2,
+  SphereGeometry, TorusGeometry, Vector2, type Mesh,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { addMesh } from './add-mesh';
 import { createHead, type Head } from './head';
 import { createLimb, type Limb } from './limb';
+import { limitRim, SKIN_RIM, SKIN_SHARE } from './rim';
 
 export const HIP_HEIGHT = 0.87;
 export const ANKLE_HEIGHT = 0.075;
@@ -20,6 +21,8 @@ export interface Figure {
   chest: Group;
   badge: Group;
   head: Head;
+  /** pivots at its base, inside the hood */
+  neck: Mesh;
   /** index 0 is the figure's right side (-x), 1 is the left (+x) */
   arms: [Limb, Limb];
   legs: [Limb, Limb];
@@ -52,7 +55,9 @@ export function createFigure(look: Look = {}): Figure {
   const trousers = cloth(look.trousers ?? '#3A3F4A');
   const shoe = cloth('#F3F3F0');
   const cobalt = new MeshStandardMaterial({ color: '#3D5CFF', roughness: 0.55 });
-  const skin = new MeshStandardMaterial({ color: look.skin ?? '#E8B08D', roughness: 0.66 });
+  // A little glow of its own, or skin turns brown against the dark blue.
+  const skin = new MeshStandardMaterial({ color: look.skin ?? '#E8B795', roughness: 0.66, emissive: '#685046', emissiveIntensity: 0.7 });
+  limitRim(skin, SKIN_RIM, SKIN_SHARE);
 
   const root = new Group();
   const hips = new Group();
@@ -69,7 +74,10 @@ export function createFigure(look: Look = {}): Figure {
   addMesh(chest, new RoundedBoxGeometry(0.2, 0.11, 0.05, 4, 0.024), hoodie, [0, 0.075, 0.104]);          // pocket
   addMesh(chest, new TorusGeometry(0.084, 0.03, 14, 40), hoodie, [0, 0.492, -0.012], [1.1, 1.1, 1.15], [-1.12, 0, 0]);  // hood, worn down
   addMesh(chest, new SphereGeometry(0.105, 24, 16), hoodie, [0, 0.44, -0.105], [1.05, 0.95, 0.55]);
-  addMesh(chest, new CylinderGeometry(0.05, 0.056, 0.12, 20), skin, [0, 0.53, 0]);
+  // Like the face, it takes no shadow map, or the two part at the jaw.
+  const neck = addMesh(chest, bone(0.06, 0.076, 0.11).translate(0, 0.11, 0), skin, [0, 0.44, -0.016], [1, 1, 1.1]);
+  neck.receiveShadow = false;
+  neck.userData.live = true;
 
   const head = createHead(skin, look.hair);
   head.group.position.y = 0.565;
@@ -122,5 +130,5 @@ export function createFigure(look: Look = {}): Figure {
   };
 
   const arms: [Limb, Limb] = [arm(-1), arm(1)];
-  return { root, hips, chest, badge, head, arms, legs: [leg(-1), leg(1)], fingers: [fingers[0], fingers[1]] };
+  return { root, hips, chest, badge, head, neck, arms, legs: [leg(-1), leg(1)], fingers: [fingers[0], fingers[1]] };
 }

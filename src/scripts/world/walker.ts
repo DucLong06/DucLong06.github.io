@@ -29,7 +29,7 @@ export function resetDirection(out: Direction): Direction {
 }
 
 export function createWalker(blob: Mesh, random: () => number) {
-  const figure = createFigure({ hair: '#3D3140', trousers: '#4A5584' });
+  const figure = createFigure({ trousers: '#4A5584' });
   const groups: Group[] = [];
   figure.root.traverse((part: Object3D) => { if ((part as Group).isGroup) groups.push(part as Group); });
   groups.forEach((group) => bake(group, false));

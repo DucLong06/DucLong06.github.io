@@ -70,7 +70,7 @@ export interface Actor {
 }
 
 export function createActor(figure: Figure, random: () => number = Math.random): Actor {
-  const { root, hips, chest, badge, head, arms, legs } = figure;
+  const { root, hips, chest, badge, head, neck, arms, legs } = figure;
   let time = 0;
   let waveLeft = 0;
   let guard = 0;
@@ -160,6 +160,8 @@ export function createActor(figure: Figure, random: () => number = Math.random):
       pitch = damp(pitch, wantedPitch, 5.5, ease);
       nod = damp(nod, 0, 2.4, dt);
       head.group.rotation.set(pitch * 0.75 + Math.sin(nod * Math.PI * 2) * 0.13, yaw * 0.66, waving ? Math.sin(time * 4) * 0.04 - 0.07 : yaw * -0.05);
+      // Or its round top stands out behind the skull when he looks down.
+      neck.rotation.x = head.group.rotation.x * 0.7;
       nextBlink -= dt;
       if (nextBlink < 0) { blink = 1; nextBlink = 1.8 + random() * 3.6; }
       blink = Math.max(0, blink - dt * 6.5);
