@@ -85,15 +85,20 @@ export function createAnswer({ colors, blob, random }: StationKit, neighbours: V
     c.fillRect(100, 44, 250, 28);
     c.fillStyle = colors.dark;
     [430, 390, 446, 300].forEach((width, i) => c.fillRect(34, 114 + i * 40, width, 18));
-    c.fillStyle = colors.cobalt;
-    for (let i = 0; i < 5; i++) c.fillRect(34 + i * 62, 286, 46, 26);
+    // Its sources: the same five pages, small.
+    c.strokeStyle = colors.cobalt;
+    c.lineWidth = 3;
+    for (let i = 0; i < 5; i++) {
+      c.drawImage(map.image as HTMLCanvasElement, i * 104, 0, 104, 140, 34 + i * 62, 262, 46, 62);
+      c.strokeRect(34 + i * 62, 262, 46, 62);
+    }
   });
   const answerLook = new MeshBasicMaterial({ map: answerMap, transparent: true });
   const answer = new Mesh(new PlaneGeometry(CARD.width - 0.04, CARD.height - 0.04), answerLook);
   answer.position.z = 0.022;
   face.add(answer);
   const pulse = new Mesh(new TorusGeometry(0.1, 0.008, 8, 48), glow(colors.accent, 2, 0.9));
-  pulse.position.set(-0.48, 0, 0.04);
+  pulse.position.set(-CARD.width / 2, 0, 0.04);
   face.add(pulse);
   block(stand, metal, [0.1, 0.05, 0.05], [0, foot, 0], 0.015);
   group.add(stand);

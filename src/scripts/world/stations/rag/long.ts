@@ -11,21 +11,22 @@ import { AT, BALL, CARD, flight, go, RELEASE, TRAY } from './layout';
 
 const walk = route([
   { t: 0, x: -1.7, z: 0.9, heading: 0.75 }, { t: 9, x: -1.7, z: 0.9, heading: 0.75 },
-  { t: 9.9, x: -1.05, z: 0.55 }, { t: 11, x: -0.1, z: 1.45, heading: 0.75 }, { t: 16, x: -0.1, z: 1.45, heading: 0.75 },
+  { t: 9.9, x: -1.05, z: 0.55 }, { t: 11, x: -0.4, z: 1.4, heading: 0.75 }, { t: 16, x: -0.4, z: 1.4, heading: 0.75 },
 ]);
 
 /** the way the throw goes */
 const F = new Vector3(0.6, 0.15, -0.8).normalize();
 const DOWN = handRotation(-1, new Vector3(0, -1, 0), new Vector3(0.95, 0, -0.32));
 const THROW = handRotation(-1, F, new Vector3(0, 1, 0));
-const TAP = handRotation(1, new Vector3(0, 0, -1), new Vector3(0.55, 0.83, 0));
+const TAP = handRotation(1, new Vector3(1, 0, 0), new Vector3(0.5, 0.87, 0));
 /** the palm when it takes the ball, winds up, lets go and follows through */
 const PICK = TRAY.clone().setY(TRAY.y + BALL + 0.005);
 const HOLD = new Vector3(-1.5, 1.32, 0.85);
 const BACK = new Vector3(-1.88, 1.69, 1.08);
 const LET = RELEASE.clone().addScaledVector(F, -BALL);
 const THROUGH = new Vector3(-1.42, 1.22, 0.62);
-const TOUCH = new Vector3(CARD.x - 0.5, CARD.y - 0.03, CARD.z + 0.075);
+/** the near edge of the frame: he stands beside the card, never in front of it */
+const TOUCH = new Vector3(CARD.x - CARD.width / 2 - 0.035, CARD.y - 0.03, CARD.z + 0.07);
 
 const hand: HandGoal = { at: new Vector3(), turn: new Quaternion(), speed: Infinity };
 const tap: HandGoal = { at: new Vector3(), turn: TAP, speed: Infinity };
@@ -46,7 +47,7 @@ function toPalm(out: Direction, side: 0 | 1, goal: HandGoal, point: Vector3, w: 
 export function directLong(t: number, out: Direction): void {
   walk(t, out);
   if (t < 9) out.heading = turnTo(turnTo(turnTo(0.75, 1.9, go(t, 0.15, 0.7)), 2.5, go(t, 1.45, 2.1)), 1.9, go(t, 3.4, 4.2));
-  if (t > 11.2) out.heading = turnTo(0.75, 1.35, go(t, 14.1, 14.65) - go(t, 15.35, 15.9));
+  if (t > 11.2) out.heading = turnTo(0.75, 1.1, go(t, 14.1, 14.65) - go(t, 15.35, 15.9));
 
   // 1. Take a question, draw back, throw, follow through.
   if (t > 0.2 && t < 3.6) {
@@ -81,7 +82,7 @@ export function directLong(t: number, out: Direction): void {
   }
   // 3. One tap.
   if (t > 14.2) {
-    palm.copy(TOUCH).z += 0.16 * (1 - reach(phase(t, 14.6, AT.tap))) + 0.1 * go(t, AT.tap + 0.08, 15.3);
+    palm.copy(TOUCH).x -= 0.16 * (1 - reach(phase(t, 14.6, AT.tap))) + 0.1 * go(t, AT.tap + 0.08, 15.3);
     toPalm(out, 1, tap, palm, go(t, 14.25, 14.65) - go(t, 15.35, 15.85));
   }
 
