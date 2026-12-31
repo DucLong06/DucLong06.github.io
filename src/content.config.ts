@@ -40,8 +40,8 @@ const experience = defineCollection({
       body: z.object({ en: z.string(), vi: z.string() }),
       // One figure pulled from the body, set large next to it.
       metric: z.object({ value: z.object({ en: z.string(), vi: z.string() }), label: z.object({ en: z.string(), vi: z.string() }) }).optional(),
-      // Story scene shown above this item (src/scripts/story/scenes/).
-      scene: z.enum(['review', 'rag', 'blacklist', 'ocr']).optional(),
+      // Home page station that tells this item; without one it goes into the job's details.
+      scene: z.enum(['hero', 'review', 'rag', 'blacklist', 'ocr']).optional(),
     })),
   }),
 });

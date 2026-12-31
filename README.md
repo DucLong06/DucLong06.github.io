@@ -1,17 +1,15 @@
 # Hoàng Đức Long — Portfolio
 
-Personal portfolio for Hoàng Đức Long (full-stack AI engineer). Built with **Astro 5**. Dark graphite with one cobalt accent, Mona Sans, and a hero diagram of an AI gateway with a guardrail. Fully static, EN/VI i18n, auto-deploys to GitHub Pages on every push to `master`. Design rules: `docs/design-guidelines.md`.
+Personal portfolio for Hoàng Đức Long (full-stack AI engineer). Built with **Astro 5**. Dark graphite with one cobalt accent, Mona Sans, and a home page that is one scroll-driven 3D world. Fully static, EN/VI i18n, auto-deploys to GitHub Pages on every push to `master`. Design rules: `docs/design-guidelines.md`.
 
 ## Stack
 
 | Layer | Technology |
 |---|---|
 | Framework | Astro 5 (static output) |
-| Home page | Static HTML; hero is a three.js stage in `src/scripts/hero-stage/` (loaded when idle by `hero-stage.ts`), with a flat fallback in `gateway-packets.ts`; both share `src/lib/gateway-flow.ts`. The operator's badge shows `public/avatar.webp` |
-| Story scenes | Seven pictures of the work with the same operator: `StoryScene.astro` (figure, caption, buttons), `src/scripts/story/engine.ts` (one WebGL context for all, runs only what is on screen), `src/scripts/story/scenes/`. The operator, lights and frame watch are shared with the hero in `src/scripts/stage/`. Fallback images: `public/story/` |
-| Dormant | Guardrail Story canvas, Metamorphosis canvas, Vue/R3F 3D islands (not on any page) |
-| Styling | Tailwind CSS v3 over CSS tokens (`src/styles/tokens.css`), dark with light and cobalt sections |
-| Animation | CSS entry and scroll reveal, three.js in the hero and the story scenes (images where 3D cannot run) |
+| Home page | Ten stations in one three.js world: `src/scripts/world/` (core, camera, walk, lights, quality) and `src/scripts/world/stations/<id>/`. The character is in `src/scripts/stage/`. All text is static HTML in `src/components/astro/`; without JavaScript or WebGL the same page shows the stills in `public/story/` |
+| Styling | Tailwind CSS v3 over CSS tokens (`src/styles/tokens.css`), home page in `src/styles/world.css` |
+| Animation | three.js, loaded after the page; a still per station for reduced motion |
 | Fonts | Mona Sans, JetBrains Mono (code) via @fontsource (self-hosted) |
 | Checks | `npm run typecheck`, `npm run build` |
 | OG image | `scripts/og-image.svg` rendered by resvg at build time |
@@ -75,25 +73,30 @@ DucLong06.github.io/
 └── src/
     ├── content.config.ts          ← Zod schemas
     ├── content/                   ← all site content (markdown + yaml)
-    ├── components/
-    │   ├── astro/                 ← zero-JS Astro components
-    │   └── react/                 ← interactive React islands
+    ├── components/astro/          ← page sections and layout parts
+    ├── scripts/world/             ← the 3D world of the home page
     ├── layouts/
     ├── pages/
     └── styles/
 ```
 
-## Story Scenes
+## The 3D World
 
-Each scene is one module that exports `create(kit)` and returns a three.js scene, its two framings, `still` (the second shown when nothing may move), `update(dt)` and `poke()` (its button). Scenes use only `dt` and the seeded `kit.random`, so a still is always the same picture.
+Scrolling is ordinary scrolling. Each station is a tall section with a pinned text panel; `scroll.ts` turns the scroll position into story progress, and `director.ts` moves one camera through all stations. A station is one folder that exports `create(kit)` and returns its objects, its camera shots, `direct()` (what the character does) and `update()` (everything else). See `types.ts`.
+
+Everything drawn is a function of progress, ambient time and the time of a click, so scrolling back gives the same picture. No integration, `Math.random` or `Date` in a station; `motion.ts` has springs, throws, bounces and `record` for simulations.
+
+To add one: a place in `registry.ts`, a folder in `stations/`, a section with the same `data-station`, then the stills.
 
 ```bash
 npm run dev
-URL=http://127.0.0.1:4321/ node scripts/story-stills.mjs                  # rewrites public/story/*.webp after a scene changed
-URL=http://127.0.0.1:4321/ node scripts/story-stills.mjs research 7.35,24 # PNGs of single moments; add --phone for the narrow layout
+URL=http://127.0.0.1:4321/ node scripts/story-stills.mjs rag:0.05,0.3,0.55 --out /tmp/rag   # PNGs of moments; --phone, --vi
+URL=http://127.0.0.1:4321/ node scripts/story-stills.mjs --fallback                         # rewrites public/story/*.webp
+URL=http://127.0.0.1:4321/ node scripts/story-stills.mjs --fps                              # frame times over one scroll
+node --experimental-strip-types scripts/motion-check.ts                                    # the physics helpers
 ```
 
-The script needs Google Chrome and Node 22 or newer. In development, `/?still=12.5` freezes every scene at that second.
+These need Google Chrome and Node 22. In development, `/?station=rag&p=0.45` freezes one moment.
 
 ## Deploy Setup (one-time manual step)
 
@@ -105,7 +108,7 @@ The script needs Google Chrome and Node 22 or newer. In development, `/?still=12
 
 - [ ] Smoke test: `/`, `/vi/`, `/projects/*`, `/cv.pdf`, `/sitemap-index.xml`, `/robots.txt`
 - [ ] 404 page renders for unknown routes
-- [ ] `/` and `/vi/` read well at 390px; hero diagram draws, story scenes play
+- [ ] `/` and `/vi/` read well at 390px; the world loads, scrolls and pauses
 - [ ] Lang toggle preserves current path
 - [ ] OG preview valid (LinkedIn Post Inspector)
 - [ ] Lighthouse ≥ 95 on live URL

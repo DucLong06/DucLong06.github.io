@@ -33,6 +33,7 @@ const languages: { code: Lang; label: string; name: string }[] = [
     ))}
   </nav>
 
+  <slot />
   <button type="button" class="nav__toggle" popovertarget="menu">{t('nav_menu', lang)}</button>
 </header>
 
@@ -51,10 +52,12 @@ const languages: { code: Lang; label: string; name: string }[] = [
 
   // Mark the section under the upper third of the screen.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
+  const under = new Set<string>();
   const spy = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      links.find((link) => link.dataset.sectionLink === target.id)?.toggleAttribute('data-on', isIntersecting);
-    }
+    for (const { target, isIntersecting } of entries) under[isIntersecting ? 'add' : 'delete'](target.id);
+    // Stations of the home page overlap a little: the later one wins.
+    const on = links.findLast(({ dataset }) => under.has(dataset.sectionLink!));
+    for (const link of links) link.toggleAttribute('data-on', link === on);
   }, { rootMargin: '-33% 0px -66% 0px' });
   for (const { dataset } of links) {
     const section = document.getElementById(dataset.sectionLink!);
@@ -116,7 +119,14 @@ const languages: { code: Lang; label: string; name: string }[] = [
 
   @media (max-width: 900px) {
     .nav__sections { display: none; }
-    .nav__toggle { display: block; }
-    .nav__lang { padding-left: 0; }
+    .nav { gap: 0; }
+    .nav__toggle { display: block; min-width: 44px; min-height: 44px; }
+    .nav__name, .nav__lang a { display: inline-flex; align-items: center; min-height: 44px; }
+    .nav__lang { gap: 0; padding-left: 0; }
+    .nav__lang a { justify-content: center; min-width: 44px; }
+  }
+  /* No room for both: the other language is the one to press. */
+  @media (max-width: 350px) {
+    .nav__lang a[aria-current] { display: none; }
   }
 </style>

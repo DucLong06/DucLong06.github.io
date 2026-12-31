@@ -30,7 +30,7 @@ highlights:
       vi: "Nền tảng kiểu RapidAPI, đóng gói AX-OCR thành dịch vụ có dùng thử và tính phí, cùng các data pipeline thống kê đấu thầu."
 ---
 
-## AX-OCR — Vietnamese OCR Engine
+#### AX-OCR — Vietnamese OCR Engine
 
 Core team on AX, Vietnam's leading Vietnamese OCR engine — winner of the **Sao Khuê Award 2022 (VINASA)**. Led text segmentation and post-processing pipeline.
 
@@ -39,14 +39,14 @@ Core team on AX, Vietnam's leading Vietnamese OCR engine — winner of the **Sao
 - PDF→DOCX converter maintaining **~80% formatting fidelity** on non-searchable scanned PDFs.
 - Extracting structured fields from ID cards, resumes, insurance forms, and more.
 
-## API Marketplace
+#### API Marketplace
 
 RapidAPI-style intermediary system allowing sellers to register and package APIs for sale, and customers to purchase and trial them.
 
 - Packaged AX OCR as a consumable API service with trial and billing system.
 - Stack: Python · Django · ReactJS · Docker · Nginx.
 
-## BID Statistics
+#### BID Statistics
 
 Data pipeline crawling bidding data from the internet, cleaning raw data into structured relational data, and importing into the database.
 

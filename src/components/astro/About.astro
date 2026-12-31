@@ -1,58 +1,27 @@
 ---
-/** About.astro — facts in the left column; the one-line pitch and the bio beside them. */
-import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+/** About.astro — two sentences; the facts Experience does not say are one click away. */
+import { getEntry } from 'astro:content';
 import { EDUCATION } from '../../data/cv-extras';
 import { t, type Lang } from '../../lib/i18n-helpers';
+import Station from './Station.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const profile = (await getEntry('profile', 'main'))!.data;
-const bio = (await getCollection('about')).find((e: CollectionEntry<'about'>) => e.id.startsWith(`bio.${lang}`))!;
-const { Content } = await render(bio);
 const facts = [
   ['about_based', [profile.location]],
-  ['about_now', ['FPT Telecom, CSOC']],
   ['about_studied', EDUCATION.map((e) => e.title[lang])],
   ['about_status', [t('contact_open_badge', lang)]],
 ] as const;
 ---
 
-<section id="about" class="section" aria-labelledby="about-title">
-  <div class="wrap split">
-    <div>
-      <h2 id="about-title">{t('nav_about', lang)}</h2>
-      <dl>
-        {facts.map(([key, values]) => <div><dt>{t(key, lang)}</dt>{values.map((value) => <dd>{value}</dd>)}</div>)}
-      </dl>
-    </div>
-    <div class="reveal">
-      <p class="display lead">{profile.tagline[lang]}</p>
-      <div class="bio"><Content /></div>
-    </div>
-  </div>
-</section>
-
-<style>
-  dl { max-width: 26rem; margin-top: 2.5rem; }
-  dl > div {
-    display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
-    gap: 1rem;
-    padding-block: 0.8rem;
-    border-top: 1px solid var(--line);
-    font-size: 1rem;
-  }
-  dt { color: var(--muted); }
-  dd { grid-column: 2; }
-  dd + dd { margin-top: -0.6rem; }
-
-  .lead { max-width: 23ch; font-size: clamp(1.75rem, 3.4vw, 3rem); }
-  .bio {
-    margin-top: clamp(2rem, 4vw, 3.5rem);
-    columns: 2 20rem;
-    column-gap: var(--col-gap);
-    color: var(--muted);
-  }
-  .bio :global(p) { max-width: 65ch; margin-bottom: 1.1rem; break-inside: avoid; }
-  .bio :global(strong) { font-weight: 600; color: var(--text); }
-</style>
+<Station id="about" track={140}>
+  <h2 id="about-title">{t('nav_about', lang)}</h2>
+  <p>{t('about_text', lang)}</p>
+  <details>
+    <summary>{t('about_more', lang)}</summary>
+    <dl class="facts">
+      {facts.map(([key, values]) => <div><dt>{t(key, lang)}</dt>{values.map((value) => <dd>{value}</dd>)}</div>)}
+    </dl>
+  </details>
+</Station>

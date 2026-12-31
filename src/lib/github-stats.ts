@@ -91,11 +91,16 @@ function readCache(): GitHubStats {
   return JSON.parse(raw) as GitHubStats;
 }
 
-/**
- * Fetch live GitHub stats for DucLong06. On any error, returns cached data
- * and logs a warning — build is never broken.
- */
-export async function getGitHubStats(): Promise<GitHubStats> {
+// Memoised like getAllRepoMeta: the EN and VI pages both ask, and one timeout is enough.
+let cachedRun: Promise<GitHubStats> | null = null;
+
+/** Live GitHub stats for DucLong06, fetched at most once per build. */
+export function getGitHubStats(): Promise<GitHubStats> {
+  return (cachedRun ??= fetchStats());
+}
+
+/** On any error, returns cached data and logs a warning — build is never broken. */
+async function fetchStats(): Promise<GitHubStats> {
   const headers = buildHeaders();
 
   try {

@@ -1,8 +1,8 @@
 ---
 /**
  * PortfolioHome.astro — shared home body for EN (/) and VI (/vi/).
- * Static HTML; three small scripts add the hero traffic, the nav marker and
- * the two copy/lookup interactions.
+ * Static HTML, ten stations. scripts/world.ts draws the 3D world behind them;
+ * without it this is an ordinary page.
  */
 import Nav from './Nav.astro';
 import Hero from './Hero.astro';
@@ -13,13 +13,24 @@ import Research from './Research.astro';
 import ProjectsGrid from './ProjectsGrid.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
-import type { Lang } from '../../lib/i18n-helpers';
+import { t, type Lang } from '../../lib/i18n-helpers';
+import '../../styles/world.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 
-<Nav lang={lang} />
+<!-- Before the first section, so the page never jumps from flat to tracks. -->
+<script is:inline>
+  if (!navigator.connection?.saveData && !(navigator.deviceMemory < 3)) {
+    document.documentElement.dataset.world = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'pending';
+    // If scripts/world.ts never runs, nothing else would take the page out of pending.
+    window.worldBoot = setTimeout(() => delete document.documentElement.dataset.world, 8000);
+  }
+</script>
+<Nav lang={lang}>
+  <button type="button" class="world-pause" data-world-pause data-pause={t('scene_pause', lang)} data-play={t('scene_play', lang)}>{t('scene_pause', lang)}</button>
+</Nav>
 <main id="main-content" tabindex="-1">
   <Hero lang={lang} />
   <About lang={lang} />
@@ -30,3 +41,7 @@ const { lang } = Astro.props;
   <Contact lang={lang} />
 </main>
 <Footer lang={lang} />
+
+<script>
+  import '../../scripts/world';
+</script>
