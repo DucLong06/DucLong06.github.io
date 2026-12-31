@@ -36,7 +36,7 @@ outgoingLight.gb = mix(outgoingLight.gb, min(outgoingLight.gb, outgoingLight.rr 
 }
 
 /** One ramp from shadow to light, so the hue only ever moves one way. */
-export const SKIN_RIM = 'mix(vec2(0.54, 0.36), vec2(0.72, 0.54), sun)';
+export const SKIN_RIM = 'mix(vec2(0.54, 0.35), vec2(0.77, 0.57), sun)';
 /** Skin keeps some of the blue: capped outright, a face lit by a blue screen turns grey-green. */
 export const SKIN_SHARE = '0.85';
 /** Seen edge-on, where only the rim light reaches, the whole cap applies or the temple turns mauve. */

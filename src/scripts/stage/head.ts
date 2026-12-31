@@ -1,12 +1,12 @@
 /**
  * head.ts — the operator's head: hair, and a face that can look, blink and smile.
- * The group's origin is the top of the neck. Two meshes: skin with all the
- * features painted on it, and hair. Expressions are morph targets.
+ * The group's origin is the top of the neck. One mesh and one material: skin
+ * with all the features painted on it, and the hair. Expressions are morph targets.
  */
-import { Color, Float32BufferAttribute, Group, MathUtils, MeshStandardMaterial, Vector3, type BufferGeometry } from 'three';
+import { Color, Float32BufferAttribute, Group, MathUtils, type MeshStandardMaterial, Vector3, type BufferGeometry } from 'three';
 import { addMesh } from './add-mesh';
-import { addFeatures, type Palette } from './head-features';
-import { addHair, fade } from './head-hair';
+import { addBrows, addEars, addEyes, type Palette } from './head-features';
+import { addHair, fade, hairline } from './head-hair';
 import { addMouth } from './head-mouth';
 import { around, bell, CHIN_Y, CROWN_Y, STILL, type Face, type Point } from './head-shape';
 import { createBuilder, type Paint } from './mesh-builder';
@@ -29,7 +29,7 @@ const CENTER_Y = -0.023 - CHIN_Y * SCALE;
 const TARGETS: Partial<Face>[] = [{ smile: 1 }, { grin: 1 }, { blink: 1 }, { up: 1 }, { down: 1 }, { gazeX: 1 }, { gazeY: 1 }, { gazeX: -1 }, { gazeY: -1 }];
 
 /**
- * What faces down on the front of the face, under the nose and the lower lip, is
+ * What faces down on the front of the face, under the lower lip, is
  * away from the key light and reads as a moustache or a bruise, as does the lower
  * edge of each brow. Those normals are bent part of the way to face forward.
  */
@@ -45,78 +45,105 @@ function liftUndersides(geometry: BufferGeometry): void {
     if (position.getZ(i) < 0.05 || !down) continue;
     const y = position.getY(i);
     const side = Math.abs(position.getX(i));
-    const share = down * (0.25 * (1 - smoothstep(side, 0.03, 0.046)) * band(y, -0.056, -0.039) + 0.5 * (1 - smoothstep(side, 0.038, 0.055)) * band(y, -0.101, -0.082))
+    const share = down * (0.75 * (1 - smoothstep(side, 0.038, 0.055)) * band(y, -0.101, -0.085))
       // The brows too, or their lower edge goes black and they look like bent tubes.
-      + down * 0.85 * (1 - smoothstep(side, 0.088, 0.096)) * band(y, 0.04, 0.062);
+      + down * 0.85 * (1 - smoothstep(side, 0.088, 0.096)) * band(y, 0.036, 0.062);
     if (!share) continue;
     bent.fromBufferAttribute(normal, i).lerp(lit, share).normalize();
     normal.setXYZ(i, bent.x, bent.y, bent.z);
   }
 }
 
-/** The features come last, so a face that leaves the skull alone can be built without it. */
-function skinGeometry(skin: Color, hair: Color, face: Face, skull = true): BufferGeometry {
+/** Spreads 0 to 1 over bands of [from, weight]: the more weight, the closer the grid lines stand. */
+function spread(bands: number[][]): (v: number) => number {
+  const sizes = bands.slice(1).map(([to], i) => (to - bands[i][0]) * bands[i][1]);
+  const whole = sizes.reduce((sum, size) => sum + size, 0);
+  return (v) => {
+    let left = v * whole;
+    let i = 0;
+    while (i < sizes.length - 1 && left > sizes[i]) left -= sizes[i++];
+    return bands[i][0] + left / bands[i][1];
+  };
+}
+// Rows are closest at the nose, the chin and the crown; columns at the nose and the temple.
+const height = spread([[CHIN_Y, 5], [-0.14, 2.5], [-0.128, 1], [-0.106, 1.6], [-0.056, 4], [-0.02, 1.3], [0.035, 1.2], [0.155, 0.5], [CROWN_Y, 0]]);
+const turn = spread([[0, 4.5], [0.35, 1.4], [0.9, 3], [1.35, 1.3], [Math.PI, 0]]);
+const angle = (u: number) => Math.sign(u - 0.5) * turn(Math.abs(u * 2 - 1));
+
+/** The parts in the order they are built. A morph target starts at the first part its face moves. */
+const SKULL = 2;
+const BROWS = 4;
+const EYES = 5;
+
+function skinGeometry(skin: Color, hair: Color, face: Face, first = 0): BufferGeometry {
   // Vertex colours multiply the skin colour, so plain skin is exactly the neck and hands.
   const paint = (hex: string, boost = 1): Paint => {
     const c = new Color(hex);
     return [(c.r / skin.r) * boost, (c.g / skin.g) * boost, (c.b / skin.b) * boost];
   };
   const black: Paint = [hair.r / skin.r, hair.g / skin.g, hair.b / skin.b];
-  const tinted = (shade = 1, warm = 0): Paint => [shade * (1 + warm * 0.02), shade * (1 - warm * 0.07), shade * (1 - warm * 0.08)];
+  // Red stays near 1 where only the hue should change, or the shader takes it for fade.
+  // Paler and more golden than the neck: warm lamps and the tone curve take the green and blue down again.
+  const tinted = (shade = 1, warm = 0): Paint => [shade * (1.04 + warm * 0.02), shade * (1.19 - warm * 0.075), shade * (1.29 - warm * 0.09)];
+  // The soft shade the lamps do not make: darker and redder, never grey.
+  const deepen = ([r, g, b]: Paint, by: number): Paint => [r * (1 - 0.36 * by), g * (1 - 0.6 * by), b * (1 - 0.66 * by)];
   // The bare face at a point, so lips and brows can end in exactly the colour round them.
   const at = (x: number, y: number, z = 0.1): Paint => {
     const side = Math.abs(x);
-    const ahead = z > 0.05 ? 1 : 0;
-    const warm = ahead * (1.35 * bell(side - 0.062, 0.026, y + 0.026, 0.022) + 1.1 * bell(x, 0.017, y + 0.025, 0.014));
-    // Two small shades tucked under, between the tip and the wings.
-    const nostril = ahead * bell(side - 0.0115, 0.0042, y + 0.0432, 0.0024);
-    const underLip = ahead * bell(x, 0.022, y + 0.101, 0.0042);
-    return tinted(1 - 0.28 * nostril - 0.08 * underLip, warm + 3 * nostril + 0.6 * underLip);
+    const ahead = smoothstep(z, 0.02, 0.085);
+    const blush = 2 * bell(side - 0.072, 0.034, y + 0.026, 0.028) + 1.8 * bell(x, 0.024, y + 0.037, 0.014)
+      // The closed lids are warm.
+      + bell(side - 0.05, 0.022, y - 0.027, 0.008)
+      + 1.3 * smoothstep(-y, 0.04, 0.12);
+    const nostril = bell(side - 0.0155, 0.0055, y + 0.0445, 0.0026);
+    const shade =
+      // Between brow, bridge and eye, running on down the side of the nose.
+      0.62 * bell(side - 0.026, 0.016, y - 0.027, 0.017) + 0.24 * bell(side - 0.019, 0.008, y - 0.004, 0.024)
+      + 0.25 * bell(side - 0.053, 0.028, y - 0.037, 0.007)                             // under the brows
+      + 0.3 * bell(Math.hypot(side - 0.022, y + 0.035) - 0.013, 0.004) * smoothstep(side, 0.022, 0.033) // round the wings
+      + 0.34 * bell(x, 0.019, y + 0.054, 0.006)                                        // under the nose
+      + 0.5 * bell(x, 0.028, y + 0.094, 0.006)                                         // under the lower lip
+      + 0.45 * smoothstep(5 * x * x - 0.115 - y, 0, 0.034) * smoothstep(side, 0.005, 0.07);                              // the edge of the jaw
+    return deepen(tinted(1 - 0.3 * ahead * nostril, ahead * (blush + 2.5 * nostril)), ahead * shade);
   };
   const palette: Palette = {
     skin: tinted, at,
-    lash: paint('#1B1210'), brow: paint('#453934'), white: paint('#D4CFCD'), iris: paint('#43200F'), irisLow: paint('#63331A'), pupil: paint('#0A0605'),
-    glint: paint('#FFFFFF', 2), lip: paint('#BC7E6E'), lipLow: paint('#DFA08C'), lipLine: paint('#AA6A62'), inside: paint('#3A1A18'), tooth: paint('#F4F0E6', 1.15),
+    lash: paint('#3A1E14'), brow: paint('#524744'), white: paint('#EDEAE6', 1.15), iris: paint('#46200C'), irisLow: paint('#6B3514'), pupil: paint('#0A0605'),
+    glint: paint('#F4F6FA', 1.5), lip: paint('#CC8476'), lipLow: paint('#EDAA98'), lipLine: paint('#B8736A'), inside: paint('#4A1C17'), tooth: paint('#F1ECE4'),
+    ear: [1.02, 1.05, 1.08], earBowl: [1, 0.78, 0.7],
   };
 
   const builder = createBuilder(face === STILL);
-  const stubble = paint('#6E5C55');
+  const stubble = paint('#807472');
   const mix = (a: Paint, b: Paint, t: number): Paint => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-  // Columns are packed towards the face, most of all at the nose.
-  const angle = (u: number) => {
-    const t = u * 2 - 1;
-    return Math.PI * (0.35 * t + 0.65 * t ** 3);
-  };
-  // Rows are shared out by weight: from each height up, how close they stand. Most go to the nose.
-  const BANDS = [[CHIN_Y, 1], [-0.106, 1.6], [-0.055, 4], [-0.02, 1.3], [0.035, 0.75], [CROWN_Y, 0]];
-  const sizes = BANDS.slice(1).map(([top], i) => (top - BANDS[i][0]) * BANDS[i][1]);
-  const whole = sizes.reduce((sum, size) => sum + size, 0);
-  const height = (v: number) => {
-    let left = v * whole;
-    let i = 0;
-    while (i < sizes.length - 1 && left > sizes[i]) left -= sizes[i++];
-    return BANDS[i][0] + left / BANDS[i][1];
+  /** The skull's paint: the face, going over into the fade. */
+  const scalp = (turn: number, [x, y, z]: Point): Paint => {
+    // A narrow shadow along the hairline, under the fringe.
+    const base = deepen(at(x, y, z), 0.45 * (1 - smoothstep(Math.abs(turn), 0.9, 1.2)) * smoothstep(y - hairline(turn), -0.012, 0));
+    let dark = fade(turn, y);
+    // A faint grain of stubble in the middle of the fade.
+    const grain = Math.sin(x * 12989.8 + y * 78233 + z * 37719) * 43758.5453;
+    dark = clamp(dark + (grain - Math.floor(grain) - 0.5) * 0.08 * dark * (1 - dark), 0, 1);
+    return dark < 0.55 ? mix(base, stubble, dark / 0.55) : mix(stubble, black, (dark - 0.55) / 0.45);
   };
   // The grid asks for a point and then its colour, so the colour reuses the point.
   let last: Point = [0, 0, 0];
   const point = (u: number, v: number): Point => (last = around(angle(u), height(v), face));
-  if (skull) builder.grid(128, 100, point, (u) => {
-    const [x, y, z] = last;
-    const base = at(x, y, z);
-    let dark = fade(angle(u), y);
-    // A grain of stubble in the middle of the fade.
-    const grain = Math.sin(x * 12989.8 + y * 78233 + z * 37719) * 43758.5453;
-    dark = clamp(dark + (grain - Math.floor(grain) - 0.5) * 0.3 * dark * (1 - dark), 0, 1);
-    return dark < 0.55 ? mix(base, stubble, dark / 0.55) : mix(stubble, black, (dark - 0.55) / 0.45);
-  }, true);
-  addFeatures(builder, face, palette);
-  addMouth(builder, face, palette);
+  const addSkull = () => builder.grid(112, 84, point, (u) => scalp(angle(u), last), true);
+  [
+    () => addHair(builder, (turn, y, shade, over) => mix(scalp(turn, around(turn, y)), [black[0] * shade, black[1] * shade, black[2] * shade], over)),
+    () => addEars(builder, palette),
+    addSkull,
+    () => addMouth(builder, face, palette),
+    () => addBrows(builder, face, palette),
+    () => addEyes(builder, face, palette),
+  ].slice(first).forEach((add) => add());
   const geometry = builder.geometry();
   liftUndersides(geometry);
   return geometry;
 }
 
-export function createHead(skin: MeshStandardMaterial, hairColor = '#212022'): Head {
+export function createHead(skin: MeshStandardMaterial, hairColor = '#3F3F41'): Head {
   const group = new Group();
   const inner = new Group();
   inner.position.y = CENTER_Y;
@@ -129,22 +156,23 @@ export function createHead(skin: MeshStandardMaterial, hairColor = '#212022'): H
   // Black on the fade, and the skin's own glow takes the paint too, or the fade turns brown.
   // Whites of the eyes and teeth are capped fully, at neutral, or they would glow under a blue lamp.
   const black = '(1.0 - smoothstep(0.06, 0.2, vColor.r))';
-  const faded = '(1.0 - smoothstep(0.75, 0.98, vColor.r))';
-  const white = 'smoothstep(1.2, 1.6, vColor.b)';
+  const faded = '(1.0 - smoothstep(0.5, 0.75, vColor.r))';
+  const white = 'smoothstep(1.36, 1.7, vColor.b)';
   // The fade is skin turning into hair: capped like skin in shadow it would go brown.
-  // Plain skin and lips have no more blue than red in their paint; any black mixed in tips that.
-  const stubbly = 'smoothstep(0.99, 1.1, vColor.b / max(vColor.r, 0.001))';
-  const cap = `mix(mix(mix(${SKIN_RIM}, vec2(0.82, 0.76), ${stubbly}), vec2(1.0, 1.04), ${white}), ${BLACK_RIM}, ${black})`;
+  // Skin and lips have hardly more blue than red in their paint; black mixed in tips that.
+  const stubbly = 'smoothstep(1.3, 1.46, vColor.b / max(vColor.r, 0.001))';
+  // The cap follows the paint, or blush and lips would all hit it and vanish under blue lamps.
+  const cap = `mix(mix(mix(${SKIN_RIM} * min(vColor.gb / max(vColor.r, 0.001) / vec2(1.14, 1.24), vec2(1.0)), vec2(0.82, 0.76), ${stubbly}), vec2(1.0, 1.04), ${white}), ${BLACK_RIM}, ${black})`;
   const amount = `mix(${SKIN_SHARE}, 1.0, max(max(${white}, ${faded}), ${EDGE}))`;
   // The glow goes right out on the black, or the skin under the hair is lighter than the hair.
   const glow = 'totalEmissiveRadiance *= vColor.rgb * smoothstep(0.03, 0.1, vColor.r);';
   // Only skin and lips are lifted out of shadow; dark features, whites and the fade stay.
-  limitRim(painted, cap, amount, glow, `smoothstep(0.7, 0.95, vColor.r) * (1.0 - ${stubbly})`);
+  limitRim(painted, cap, amount, `${glow}\n  roughnessFactor = mix(roughnessFactor, 0.6, ${black});`, `smoothstep(0.75, 1.02, vColor.r) * (1.0 - ${stubbly})`);
 
   const geometry = skinGeometry(skin.color, hair, STILL);
   geometry.morphTargetsRelative = true;
-  // Only smiling moves the skull; blink, brow and gaze targets leave its part at zero.
-  const variants = TARGETS.map((change) => skinGeometry(skin.color, hair, { ...STILL, ...change }, 'smile' in change || 'grin' in change));
+  const variants = TARGETS.map((change) => skinGeometry(skin.color, hair, { ...STILL, ...change },
+    'smile' in change || 'grin' in change ? SKULL : 'up' in change || 'down' in change ? BROWS : EYES));
   for (const name of ['position', 'normal']) {
     const still = geometry.getAttribute(name).array;
     geometry.morphAttributes[name] = variants.map((variant) => {
@@ -158,16 +186,8 @@ export function createHead(skin: MeshStandardMaterial, hairColor = '#212022'): H
   // Shadow maps are too coarse for a nose and lids: they leave a dark bar under the nose.
   face.receiveShadow = false;
 
-  const builder = createBuilder();
-  addHair(builder, (shade) => [hair.r * shade, hair.g * shade, hair.b * shade]);
-  const gloss = new MeshStandardMaterial({ vertexColors: true, roughness: 0.66 });   // as the skin, so the fade and the shell shade alike
-  limitRim(gloss, BLACK_RIM);
-  const top = addMesh(inner, builder.geometry(), gloss);
-  // The face takes no shadow map, so neither may the hair, or a line shows where they meet.
-  top.receiveShadow = false;
-
-  // Painted and morphed meshes lose both if baking merges them.
-  face.userData.live = top.userData.live = true;
+  // A painted and morphed mesh loses both if baking merges it.
+  face.userData.live = true;
 
   return {
     group,

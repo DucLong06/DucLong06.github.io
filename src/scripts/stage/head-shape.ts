@@ -10,141 +10,122 @@ const { clamp, lerp, smoothstep } = MathUtils;
 export interface Face { smile: number; grin: number; blink: number; up: number; down: number; gazeX: number; gazeY: number }
 export const STILL: Face = { smile: 0, grin: 0, blink: 0, up: 0, down: 0, gazeX: 0, gazeY: 0 };
 
-/** height, half width, front, back */
+/** height, half width, front, back, squareness of the front half. Skin only: no hair, no nose. */
 const SECTIONS = [
-  [-0.148, 0.000, 0.072, 0.064],
-  [-0.143, 0.040, 0.094, 0.040],
-  [-0.134, 0.063, 0.106, 0.015],
-  [-0.120, 0.084, 0.112, -0.018],
-  [-0.106, 0.099, 0.1145, -0.044],
-  [-0.092, 0.107, 0.115, -0.062],
-  [-0.078, 0.112, 0.115, -0.080],
-  [-0.065, 0.116, 0.1155, -0.096],
-  [-0.045, 0.120, 0.116, -0.117],
-  [-0.012, 0.122, 0.114, -0.131],
-  [0.030, 0.120, 0.114, -0.140],
-  [0.065, 0.117, 0.119, -0.141],
-  [0.100, 0.112, 0.112, -0.132],
-  [0.130, 0.101, 0.095, -0.114],
-  [0.150, 0.084, 0.071, -0.092],
-  [0.165, 0.061, 0.042, -0.064],
-  [0.174, 0.037, 0.015, -0.038],
-  [0.178, 0.019, -0.002, -0.024],
-  [0.180, 0.000, -0.012, -0.012],
+  [-0.148, 0.000, 0.052, 0.030, 2.1],
+  [-0.145, 0.032, 0.086, -0.030, 2.1],
+  [-0.134, 0.060, 0.106, -0.046, 2.13],
+  [-0.118, 0.080, 0.116, -0.070, 2.17],
+  [-0.097, 0.100, 0.118, -0.095, 2.22],
+  [-0.073, 0.1136, 0.117, -0.121, 2.27],
+  [-0.029, 0.1215, 0.114, -0.137, 2.35],
+  [0.019, 0.122, 0.112, -0.143, 2.35],
+  [0.054, 0.125, 0.115, -0.143, 2.35],
+  [0.101, 0.1185, 0.105, -0.133, 2.6],
+  [0.127, 0.104, 0.086, -0.114, 2.5],
+  [0.150, 0.082, 0.056, -0.085, 2.35],
+  [0.165, 0.051, 0.020, -0.050, 2.25],
+  [0.173, 0.027, -0.003, -0.028, 2.2],
+  [0.176, 0.000, -0.016, -0.016, 2.2],
 ];
 export const CHIN_Y = SECTIONS[0][0];
 export const CROWN_Y = SECTIONS[SECTIONS.length - 1][0];
 
-/** Catmull-Rom through the table, for uneven heights. */
-function spline(y: number, k: number): number {
-  let i = 1;
-  while (i < SECTIONS.length - 1 && SECTIONS[i][0] < y) i++;
-  const a = SECTIONS[i - 1];
-  const b = SECTIONS[i];
-  const t = clamp((y - a[0]) / (b[0] - a[0]), 0, 1);
-  const before = SECTIONS[Math.max(0, i - 2)];
-  const after = SECTIONS[Math.min(SECTIONS.length - 1, i + 1)];
-  const m0 = ((b[k] - before[k]) / (b[0] - before[0])) * (b[0] - a[0]);
-  const m1 = ((after[k] - a[k]) / (after[0] - a[0])) * (b[0] - a[0]);
-  const t2 = t * t;
-  const t3 = t2 * t;
-  return (2 * t3 - 3 * t2 + 1) * a[k] + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * b[k] + (t3 - t2) * m1;
+/**
+ * A smooth curve through the columns of a table of rows by height. It runs on q,
+ * even at both ends, because the chin and crown close with an endless slope in y.
+ */
+function table(rows: number[][]): (y: number, column: number) => number {
+  const low = rows[0][0];
+  const span = rows[rows.length - 1][0] - low;
+  const q = (y: number) => Math.acos(clamp(1 - (2 * (y - low)) / span, -1, 1)) / Math.PI;
+  const knots = rows.map((row) => q(row[0]));
+  const spline = (at: number, k: number) => {
+    let i = 1;
+    while (i < rows.length - 1 && knots[i] < at) i++;
+    const h = knots[i] - knots[i - 1];
+    const t = clamp((at - knots[i - 1]) / h, 0, 1);
+    const slope = (j: number) => {
+      const a = Math.max(0, j - 1);
+      const b = Math.min(rows.length - 1, j + 1);
+      return ((rows[b][k] - rows[a][k]) / (knots[b] - knots[a])) * h;
+    };
+    const t2 = t * t;
+    const t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * rows[i - 1][k] + (t3 - 2 * t2 + t) * slope(i - 1) + (-2 * t3 + 3 * t2) * rows[i][k] + (t3 - t2) * slope(i);
+  };
+  // The spline's curvature jumps at each row, which shades as stripes, so it is blurred once.
+  const STEPS = 256;
+  const baked = rows[0].map((_, k) => Array.from({ length: STEPS + 1 }, (_, i) => {
+    const at = i / STEPS;
+    const reach = Math.min(0.02, at / 2, (1 - at) / 2);
+    let sum = 0;
+    for (let j = -4; j <= 4; j++) sum += spline(at + (j / 4) * reach, k) * (5 - Math.abs(j));
+    return sum / 25;
+  }));
+  return (y, k) => {
+    const at = q(y) * STEPS;
+    const i = Math.min(STEPS - 1, Math.floor(at));
+    return lerp(baked[k][i], baked[k][i + 1], at - i);
+  };
 }
 
-// The spline's curvature jumps at each row, which shades as stripes down the cheek, so it is blurred once.
-const STEPS = 256;
-const SMOOTH = [1, 2, 3].map((k) => Array.from({ length: STEPS + 1 }, (_, i) => {
-  const y = lerp(CHIN_Y, CROWN_Y, i / STEPS);
-  // The blur narrows towards both ends, so the chin and crown still close.
-  // The back is blurred wider: its turn under the ear should read as a soft jaw corner.
-  const reach = Math.min(k === 3 ? 0.026 : 0.012, (y - CHIN_Y) / 2, (CROWN_Y - y) / 2);
-  let sum = 0;
-  for (let j = -4; j <= 4; j++) sum += spline(y + (j / 4) * reach, k) * (5 - Math.abs(j));
-  return sum / 25;
-}));
+const skull = table(SECTIONS);
 
-function section(y: number, face: Face): { w: number; front: number; back: number; cz: number } {
-  const at = clamp((y - CHIN_Y) / (CROWN_Y - CHIN_Y), 0, 1) * STEPS;
-  const i = Math.min(STEPS - 1, Math.floor(at));
-  const [widths, fronts, backs] = SMOOTH;
-  const t = at - i;
-  const wide = lerp(widths[i], widths[i + 1], t);
-  const front = lerp(fronts[i], fronts[i + 1], t);
-  const rear = lerp(backs[i], backs[i + 1], t);
-  // A grin pushes the cheeks out, not only forward.
-  const w = Math.max(0, wide) * (face.grin ? 1 + 0.042 * face.grin * bell(y + 0.028, 0.03) : 1);
-  const back = Math.min(rear, front);
-  return { w, front, back, cz: clamp(-0.005, back, front) };
+function section(y: number): { w: number; front: number; back: number; cz: number; n: number } {
+  const front = skull(y, 2);
+  const back = Math.min(skull(y, 3), front);
+  return { w: Math.max(0, skull(y, 1)), front, back, cz: clamp(-0.005, back, front), n: skull(y, 4) };
 }
 
 export const bell = (x: number, sx: number, y = 0, sy = 1): number => Math.exp(-((x / sx) ** 2) - (y / sy) ** 2);
-/** A maximum that leaves a round fillet of width k where two forms meet. */
-const join = (a: number, b: number, k: number): number => Math.max(a, b) + Math.max(k - Math.abs(a - b), 0) ** 2 / (4 * k);
-/** The fillet between the tip and a wing: wide, so the crease is shallow. */
-const FILLET = 0.008;
-/**
- * A ball of radius r seen from the front, its centre `sunk` in front of the
- * plain skin, at (dx, dy) from its middle. Past its rim it runs down into the
- * skin: fast underneath, gently at the sides, where the grid is coarser.
- */
-function dome(dx: number, dy: number, r: number, sunk: number): number {
-  const d = Math.hypot(dx, dy);
-  const below = d > 0 ? clamp(-dy / d, 0, 1) : 0;
-  const from = lerp(0.72, 0.9, below);
-  if (d <= from * r) return sunk + Math.sqrt(r * r - d * d);
-  const run = (lerp(2.3, 1.3, below) - from) * r;
-  const t = Math.min(1, (d - from * r) / run);
-  const rim = sunk + r * Math.sqrt(1 - from * from);
-  const slope = (-from / Math.sqrt(1 - from * from)) * run;
-  // Leaves the ball at the ball's own slope, so no ring shows.
-  return (2 * t ** 3 - 3 * t ** 2 + 1) * rim + (t ** 3 - 2 * t ** 2 + t) * slope + (-2 * t ** 3 + 3 * t ** 2) * -FILLET;
+/** The nose in height above the plain skin: a round tip and two smaller wings, on a low bridge between the eyes. */
+const TIP = [0, -0.0335, 0.014, 0.0172, 0.0155, 0.0165];
+const WING = [0.0198, -0.0345, 0.004, 0.0108, 0.0106, 0.0115];
+/** y, height, radius at both ends */
+const BRIDGE = [-0.028, 0.01, 0.0135, 0.022, -0.0045, 0.011];
+
+const union = (a: number, b: number, k: number) => Math.min(a, b) - (Math.max(k - Math.abs(a - b), 0) ** 2) / (4 * k);
+
+function ellipsoid(x: number, y: number, h: number, [cx, cy, ch, rx, ry, rz]: number[]): number {
+  const a = Math.hypot((x - cx) / rx, (y - cy) / ry, (h - ch) / rz);
+  const b = Math.hypot((x - cx) / rx ** 2, (y - cy) / ry ** 2, (h - ch) / rz ** 2);
+  return b ? (a * (a - 1)) / b : -Math.min(rx, ry, rz);
 }
 
-/** A round tip, two smaller wings, and a soft bridge that widens down into the tip. */
+/** How far the nose lifts the skin at (side of the middle, y): sphere traced down onto the smooth union. */
 function nose(side: number, y: number): number {
-  const down = clamp((0.028 - y) / 0.058, 0, 1);
-  const bridge = lerp(0.0025, 0.017, down ** 1.3) * bell(side, lerp(0.009, 0.014, down))
-    * smoothstep(y, -0.042, -0.028) * (1 - smoothstep(y, 0.016, 0.04));
-  const tip = dome(side, y + 0.0305, 0.018, 0.0095);
-  const wing = dome(side - 0.0205, y + 0.035, 0.012, 0.0016);
-  // Both are zero well clear of the nose, so the rest of the face stays where it is.
-  const balls = Math.max(0, join(join(tip, wing, FILLET), 0, 0.006));
-  // A high power mean: a smooth maximum that does not pile the bridge onto the tip.
-  return (balls ** 4 + bridge ** 4) ** 0.25;
-}
-
-/** The fold from a nose wing down past the mouth corner. */
-const FOLD = [[0.036, -0.034], [0.06, -0.052], [0.069, -0.072], [0.07, -0.092]];
-function fromFold(x: number, y: number): number {
-  let nearest = 1;
-  for (let i = 1; i < FOLD.length; i++) {
-    const [ax, ay] = FOLD[i - 1];
-    const [bx, by] = [FOLD[i][0] - ax, FOLD[i][1] - ay];
-    const t = clamp(((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by), 0, 1);
-    nearest = Math.min(nearest, Math.hypot(x - ax - bx * t, y - ay - by * t));
+  if (side > 0.056 || y < -0.064 || y > 0.052) return 0;
+  const [y0, h0, r0, y1, h1, r1] = BRIDGE;
+  // Crisp under the tip and wings, long and soft up the sides of the bridge.
+  const fillet = lerp(0.008, 0.02, smoothstep(y, -0.035, -0.012));
+  let h = 0.045;
+  for (let i = 0; i < 40; i++) {
+    const t = clamp(((y - y0) * (y1 - y0) + (h - h0) * (h1 - h0)) / ((y1 - y0) ** 2 + (h1 - h0) ** 2), 0, 1);
+    const bridge = Math.hypot(side * 0.72, y - lerp(y0, y1, t), h - lerp(h0, h1, t)) - lerp(r0, r1, t);
+    const parts = union(union(ellipsoid(side, y, h, TIP), ellipsoid(side, y, h, WING), 0.012), bridge, 0.016);
+    const d = union(parts, h, fillet);
+    if (d < 1e-5) break;
+    h -= d;
   }
-  return nearest;
+  return h;
 }
 
-/** Everything that stands out of, or into, the plain skull on the face side. */
+/** Everything that stands out of, or into, the plain skull on the face side: few forms, all wide. */
 function relief(x: number, y: number, face: Face): number {
   const side = Math.abs(x);
-  let z = 0;
-  z += 0.0042 * bell(side - 0.05, 0.033, y - 0.052, 0.012);                        // brow ridge
-  z -= 0.0022 * bell(side - 0.054, 0.028, y - 0.02, y > 0.02 ? 0.017 : 0.013);                      // eye sockets
-  z += nose(side, y);
-  z += 0.0045 * bell(x, 0.044, y + 0.077, 0.022);                                  // mouth mound
-  z -= 0.0022 * bell(x, 0.03, y + 0.105 + 0.004 * face.grin, 0.0075);             // dip under the lower lip
-  z += 0.005 * bell(x, 0.032, y + 0.123, 0.017) + 0.003 * bell(x, 0.055, y + 0.12, 0.024);   // chin ball
-  z += 0.0068 * bell(side - 0.066, 0.033, y + 0.035, 0.038);                      // full cheeks
-  // A small soft dimple where the lips meet.
-  const corner = lerp(0.043 + 0.001 * face.smile, 0.0585, face.grin);
-  z -= 0.0007 * bell(side - corner, 0.0055, y - lerp(-0.0775 + 0.0055 * face.smile, -0.0613, face.grin), 0.0048);
+  // A grin pulls the wings apart and up.
+  let z = nose(side / (1 + 0.11 * face.grin), y - 0.002 * face.grin);
+  z += 0.006 * bell(side - 0.06, 0.042, y + 0.035, 0.045);                         // full cheeks
+  z += 0.0035 * bell(side - 0.05, 0.036, y - 0.052, 0.014);                        // brow ridge
+  z -= 0.002 * bell(side - 0.054, 0.03, y - 0.019, 0.016);                         // eye sockets
+  z += 0.0045 * bell(x, 0.046, y + 0.076, 0.024);                                  // mouth mound
+  z += 0.005 * bell(x, 0.046, y + 0.12, 0.022);                                    // chin
   // Cheek balls, up under the eyes in a grin.
   const cheer = face.smile * 0.3 + face.grin;
-  if (cheer) z += 0.012 * cheer * bell(side - 0.059, 0.022, y + 0.019, y > -0.019 ? 0.017 : 0.028);
-  // Only near the fold, the one part of this that is not cheap.
-  if (side < 0.1 && y < -0.01 && y > -0.115) z -= (0.0003 + 0.0019 * face.grin) * bell(fromFold(side, y), 0.01);
+  if (cheer) z += 0.0105 * cheer * bell(side - 0.064, 0.03, y + 0.02, y > -0.02 ? 0.019 : 0.03);
+  // The fold a grin presses from each nose wing to past the mouth.
+  if (face.grin) z -= 0.003 * face.grin * bell(((side - 0.061) - (y + 0.042)) * 0.71, 0.017, ((side - 0.061) + (y + 0.042)) * 0.71, 0.0058);
   return z;
 }
 
@@ -152,10 +133,10 @@ export type Point = [number, number, number];
 
 /** The skin at an angle round the head (0 is the nose) and a height. */
 export function around(angle: number, y: number, face: Face = STILL): Point {
-  const { w, front, back, cz } = section(y, face);
+  const { w, front, back, cz, n } = section(y);
   const s = Math.sin(angle);
   const c = Math.cos(angle);
-  const power = c > 0 ? 2 / 2.35 : 2 / 2.1;
+  const power = 2 / (c > 0 ? n : 2.1);
   const x = w * Math.sign(s) * Math.abs(s) ** power;
   const z = cz + (c > 0 ? front - cz : cz - back) * Math.sign(c) * Math.abs(c) ** power;
   return [x, y, z + (c > 0 ? relief(x, y, face) * smoothstep(c, 0, 0.5) : 0)];
@@ -163,8 +144,7 @@ export function around(angle: number, y: number, face: Face = STILL): Point {
 
 /** How far forward the skin is at a point of the face. */
 export function front(x: number, y: number, face: Face): number {
-  const { w, front: f, cz } = section(y, face);
-  const n = 2.35;
+  const { w, front: f, cz, n } = section(y);
   const s = Math.min(1, Math.abs(x) / Math.max(w, 1e-4));
   const c = Math.sqrt(1 - s ** n);
   return cz + (f - cz) * (1 - s ** n) ** (1 / n) + relief(x, y, face) * smoothstep(c, 0, 0.5);
