@@ -56,8 +56,8 @@ export function createFigure(look: Look = {}): Figure {
   const shoe = cloth('#F3F3F0');
   const cobalt = new MeshStandardMaterial({ color: '#3D5CFF', roughness: 0.55 });
   // A little glow of its own, or skin turns brown against the dark blue.
-  const skin = new MeshStandardMaterial({ color: look.skin ?? '#E8B795', roughness: 0.66, emissive: '#685046', emissiveIntensity: 0.7 });
-  limitRim(skin, SKIN_RIM, SKIN_SHARE);
+  const skin = new MeshStandardMaterial({ color: look.skin ?? '#E5C9AB', roughness: 0.66, emissive: '#765C52', emissiveIntensity: 0.7 });
+  limitRim(skin, SKIN_RIM, SKIN_SHARE, '', '1.0');
 
   const dark = new MeshStandardMaterial({ color: '#24262E', roughness: 0.4, metalness: 0.3 });
   const glass = new MeshStandardMaterial({ color: '#0B0D14', roughness: 0.15, metalness: 0.4 });

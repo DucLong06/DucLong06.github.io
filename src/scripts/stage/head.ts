@@ -9,7 +9,7 @@ import { addFeatures, type Palette } from './head-features';
 import { addHair, fade } from './head-hair';
 import { around, bell, CHIN_Y, CROWN_Y, STILL, type Face, type Point } from './head-shape';
 import { createBuilder, type Paint } from './mesh-builder';
-import { BLACK_RIM, EDGE, EDGE_RIM, limitRim, SKIN_RIM, SKIN_SHARE } from './rim';
+import { BLACK_RIM, EDGE, limitRim, SKIN_RIM, SKIN_SHARE } from './rim';
 
 const { clamp, lerp, smoothstep } = MathUtils;
 
@@ -115,10 +115,18 @@ export function createHead(skin: MeshStandardMaterial, hairColor = '#15110E'): H
   painted.vertexColors = true;
   // Black on the fade, and the skin's own glow takes the paint too, or the fade turns brown.
   // Whites of the eyes and teeth are capped fully, at neutral, or they would glow under a blue lamp.
-  const black = '(1.0 - smoothstep(0.02, 0.12, vColor.r))';
+  const black = '(1.0 - smoothstep(0.06, 0.2, vColor.r))';
   const faded = '(1.0 - smoothstep(0.75, 0.98, vColor.r))';
   const white = 'smoothstep(1.2, 1.6, vColor.b)';
-  limitRim(painted, `mix(mix(mix(${SKIN_RIM}, ${EDGE_RIM}, ${EDGE}), vec2(1.0, 1.04), ${white}), ${BLACK_RIM}, ${black})`, `mix(${SKIN_SHARE}, 1.0, max(max(${white}, ${faded}), ${EDGE}))`, 'totalEmissiveRadiance *= vColor.rgb;');
+  // The fade is skin turning into hair: capped like skin in shadow it would go brown.
+  // Plain skin and lips have no more blue than red in their paint; any black mixed in tips that.
+  const stubbly = 'smoothstep(0.99, 1.1, vColor.b / max(vColor.r, 0.001))';
+  const cap = `mix(mix(mix(${SKIN_RIM}, vec2(0.82, 0.76), ${stubbly}), vec2(1.0, 1.04), ${white}), ${BLACK_RIM}, ${black})`;
+  const amount = `mix(${SKIN_SHARE}, 1.0, max(max(${white}, ${faded}), ${EDGE}))`;
+  // The glow goes right out on the black, or the skin under the hair is lighter than the hair.
+  const glow = 'totalEmissiveRadiance *= vColor.rgb * smoothstep(0.03, 0.1, vColor.r);';
+  // Only skin and lips are lifted out of shadow; dark features, whites and the fade stay.
+  limitRim(painted, cap, amount, glow, `smoothstep(0.7, 0.95, vColor.r) * (1.0 - ${stubbly})`);
 
   const geometry = skinGeometry(skin.color, hair, STILL);
   geometry.morphTargetsRelative = true;
@@ -139,7 +147,7 @@ export function createHead(skin: MeshStandardMaterial, hairColor = '#15110E'): H
 
   const builder = createBuilder();
   addHair(builder, (shade) => [hair.r * shade, hair.g * shade, hair.b * shade]);
-  const gloss = new MeshStandardMaterial({ vertexColors: true, roughness: 0.6 });
+  const gloss = new MeshStandardMaterial({ vertexColors: true, roughness: 0.66 });   // as the skin, so the fade and the shell shade alike
   limitRim(gloss, BLACK_RIM);
   const top = addMesh(inner, builder.geometry(), gloss);
   // The face takes no shadow map, so neither may the hair, or a line shows where they meet.
@@ -155,7 +163,7 @@ export function createHead(skin: MeshStandardMaterial, hairColor = '#15110E'): H
       const grin = smoothstep(smile, 0.7, 1);
       const soft = clamp(smile / 0.6, 0, 1) * (1 - grin);
       // A grin has the lids most of the way already, and keeps the brows where they are.
-      face.morphTargetInfluences!.splice(0, TARGETS.length, soft, grin, blink * (1 - 0.55 * grin), Math.max(brow, 0) * (1 - 0.8 * grin), Math.max(-brow, 0),
+      face.morphTargetInfluences!.splice(0, TARGETS.length, soft, grin, blink * (1 - 0.3 * grin), Math.max(brow, 0) * (1 - 0.8 * grin), Math.max(-brow, 0),
         Math.max(gazeX, 0), Math.max(gazeY, 0) * (1 - grin), Math.max(-gazeX, 0), Math.max(-gazeY, 0) * (1 - grin));
     },
   };
