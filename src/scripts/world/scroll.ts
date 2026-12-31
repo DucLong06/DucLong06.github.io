@@ -1,10 +1,10 @@
 /**
  * scroll.ts — turns the page's scroll position into one number, g: 2i + p inside
- * station i, 2i + 1 + q on the walk after it. Also fades the panels. Scrolling
+ * station i, 2i + 1 + q on the walk after it. Also shows and hides the panels. Scrolling
  * itself is never touched.
  */
 import type { Rect } from './director';
-import { clamp01, phase } from './motion';
+import { clamp01 } from './motion';
 
 export interface Section {
   element: HTMLElement;
@@ -25,7 +25,7 @@ export function createScroll(ids: string[]) {
       panel: element.querySelector<HTMLElement>('[data-panel]'),
     };
   });
-  const shown = sections.map(() => -1);
+  const shown = sections.map((): boolean | null => null);
 
   const measure = () => {
     for (const section of sections) {
@@ -76,18 +76,21 @@ export function createScroll(ids: string[]) {
       const k = g - 2 * i;
       return k <= 1 || !next ? top + k * (height - view) : end + (k - 1) * (next.top - end);
     },
-    /** A panel leaves during the first quarter of the walk and the next one arrives in the last third. */
-    fade(g: number) {
+    /**
+     * A panel is there or not, CSS eases between the two: a visitor who stops
+     * half way never sees half a text over the picture. Both the page (`raw`)
+     * and the camera behind it (`g`) have to be at the station.
+     */
+    show(raw: number, g: number) {
       for (let i = 0; i < sections.length; i++) {
         const { panel } = sections[i];
         if (!panel) continue;
-        const k = g - 2 * i;
-        let show = k >= 0 && k <= 1 ? 1 : k > 1 ? 1 - phase(k, 1, 1.25) : phase(k + 2, 1.7, 2);
-        if (panel.contains(document.activeElement)) show = 1;
-        if (Math.abs(show - shown[i]) < 0.004) continue;
+        const near = (at: number) => at - 2 * i > -0.08 && at - 2 * i < 1.03;
+        const show = (near(raw) && near(g)) || panel.contains(document.activeElement);
+        if (show === shown[i]) continue;
         shown[i] = show;
-        panel.style.setProperty('--show', show.toFixed(3));
-        panel.style.pointerEvents = show < 0.1 ? 'none' : '';
+        panel.style.setProperty('--show', show ? '1' : '0');
+        panel.style.pointerEvents = show ? '' : 'none';
       }
     },
     reset() {

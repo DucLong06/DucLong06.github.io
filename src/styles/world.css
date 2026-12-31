@@ -37,10 +37,13 @@ main, footer { position: relative; z-index: 1; } /* above the canvas, which sits
 
 /* ─── World ─────────────────────────────────────────────────────────────────── */
 
-[data-world] .station { border: 0; scroll-margin-top: 0; }
+[data-world] .station { border: 0; scroll-margin-top: 0; pointer-events: none; }
 [data-world] #experience { border: 0; }
 [data-world='pending'] .station,
 [data-world='3d'] .station { height: var(--track); }
+/* The next station's pin slides over this one, so the walk between them takes 60svh, not a whole screen. */
+[data-world='pending'] .station:not(#contact),
+[data-world='3d'] .station:not(#contact) { margin-bottom: -40svh; }
 [data-world='still'] .station { height: 100svh; }
 [data-world] .station__pin {
   position: sticky;
@@ -65,6 +68,8 @@ main, footer { position: relative; z-index: 1; } /* above the canvas, which sits
   border-radius: var(--r-xl);
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   opacity: var(--show, 1); /* written by the world script while travelling */
+  transition: opacity 180ms linear;
+  pointer-events: auto;
 }
 [data-world] .panel:focus-within { opacity: 1; }
 @media (min-width: 1200px) {

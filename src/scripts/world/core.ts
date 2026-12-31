@@ -138,7 +138,7 @@ export async function startWorld(): Promise<void> {
     const speed = frozen || !dt ? 0 : Math.abs(g - before) / dt;
     if (Math.abs(g - before) > 1e-5) dirty = 2;
     const missing = roster.stream(speed > FLIGHT ? target : g);
-    if (!still) scroll.fade(raw);
+    if (!still) scroll.show(raw, capture ? raw : g);
 
     const i = Math.min(Math.floor(g / 2), PLACES.length - 1);
     const k = g - 2 * i;

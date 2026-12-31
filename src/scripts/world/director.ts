@@ -56,10 +56,11 @@ export function createDirector(curves: () => CatmullRomCurve3[]) {
           key(2 * i + at, worldPoint(place, x, z, middle, y), view, place.heading + (view.yaw ?? 0), rect);
         }
         if (i < legs.length) {
-          // Half way along the walk, looking at the path.
-          legs[i].getPointAt(0.5, middle).y = 1.15;
+          // Half way along the walk, looking ahead: the next station is already in the picture.
+          legs[i].getPointAt(0.72, middle).y = 1.15;
           const yaw = (place.heading + PLACES[i + 1].heading) / 2;
-          key(2 * i + 1.5, middle, { center: [0, 0, 0], width: 4.6, height: 3.2, pitch: 0.16 }, yaw, { x: 0, y: 0, width: w, height: h });
+          const tall = w < h;
+          key(2 * i + 1.5, middle, { center: [0, 0, 0], width: tall ? 4.4 : 7, height: 4, pitch: 0.16 }, yaw - (tall ? 0.7 : 0.25), { x: 0, y: 0, width: w, height: h });
         }
       });
       previous = smooth ? now : null;
