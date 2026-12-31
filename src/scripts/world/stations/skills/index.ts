@@ -6,7 +6,7 @@
 import { BoxGeometry, Color, Group, Mesh, MeshBasicMaterial, Vector3 } from 'three';
 import { clamp01 } from '../../motion';
 import { bake } from '../../shapes';
-import { PLACES, spots } from '../../registry';
+import { placeOf, spots } from '../../registry';
 import type { CreateStation, Frame, Shot } from '../../types';
 import { createBrowser } from './browser';
 import { createCartPole } from './cartpole';
@@ -35,7 +35,7 @@ const WARM = 0.5;
 
 export const create: CreateStation = (kit) => {
   const { colors, compact } = kit;
-  const { enter, exit } = spots(PLACES[7], compact);
+  const { enter, exit } = spots(placeOf('skills'), compact);
   const layout = createLayout(compact, enter);
   const m = materials(colors);
   const root = new Group();

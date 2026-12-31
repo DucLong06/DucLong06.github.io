@@ -30,11 +30,13 @@ export const PLACES: Place[] = [
   { id: 'rag', x: 28, z: -2.5, heading: -0.1, enter: [-1.7, 0.9], exit: [-0.1, 1.45], way: [[4.2, 2]], horizon: '#3A3A92', zenith: '#121030', load: () => import('./stations/rag') },
   { id: 'blacklist', x: 40.5, z: -0.5, heading: 0.15, enter: [-3.3, 1.2], exit: [-2.6, 2.7], compact: { enter: [-2, 1.2], exit: [-1.6, 2.3] }, way: [[4.2, 2.9]], horizon: '#1F4A7A', zenith: '#0A1526', load: () => import('./stations/blacklist') },
   { id: 'ocr', x: 49.8, z: -2.5, heading: -0.2, enter: [-1.75, 0.6], exit: [-1.75, 0.6], way: [[-1, 1.35], [2.2, 1.5]], horizon: '#4A4A6E', zenith: '#16162A', load: () => import('./stations/ocr') },
-  { id: 'research', x: 59.5, z: -0.5, heading: 0.15, enter: [-1.7, 1.5], exit: [-1.7, 1.5], way: [[2.8, 1.7]], horizon: '#233C9A', zenith: '#0B1030', load: () => import('./stations/research') },
-  { id: 'skills', x: 69.5, z: -2, heading: -0.15, enter: [-2.35, 1.45], exit: [2.3, 1.45], compact: { enter: [-1.55, 1.45], exit: [1.5, 1.45] }, way: [], horizon: '#35508F', zenith: '#0E1428', load: () => import('./stations/skills') },
+  { id: 'skills', x: 59, z: -1, heading: -0.15, enter: [-2.35, 1.45], exit: [2.3, 1.45], compact: { enter: [-1.55, 1.45], exit: [1.5, 1.45] }, way: [], horizon: '#35508F', zenith: '#0E1428', load: () => import('./stations/skills') },
+  { id: 'research', x: 70.5, z: -0.5, heading: 0.15, enter: [-1.7, 1.5], exit: [-1.7, 1.5], way: [[2.8, 1.7]], horizon: '#233C9A', zenith: '#0B1030', load: () => import('./stations/research') },
   { id: 'projects', x: 82.5, z: -0.5, heading: 0, enter: [-4.4, 1.25], exit: [2.8, 1.25], way: [[4.8, 1.4]], horizon: '#3B4C94', zenith: '#10142C', load: () => import('./stations/projects') },
   { id: 'contact', x: 93.5, z: -2, heading: -0.3, enter: [-0.9, 0.45], exit: [-0.9, 0.45], way: [], horizon: '#4C67D6', zenith: '#16205A', load: () => import('./stations/contact') },
 ];
+
+export const placeOf = (id: StationId): Place => PLACES.find((place) => place.id === id)!;
 
 export const spots = (place: Place, compact: boolean): { enter: Spot; exit: Spot } => (compact && place.compact) || place;
 
@@ -78,7 +80,7 @@ const FORMS: Record<'box' | 'cone' | 'gem' | 'ring', () => BufferGeometry> = {
  * shots. Each stations/<id>/index.ts starts as this and is then replaced.
  */
 export function placeholder(kit: StationKit, id: StationId, form: keyof typeof FORMS, seconds: number, still: number): Station {
-  const place = PLACES.find((entry) => entry.id === id)!;
+  const place = placeOf(id);
   const { enter, exit } = spots(place, kit.compact);
   const root = new Group();
   addMesh(root, new BoxGeometry(1.1, 0.6, 0.9), solid(kit.colors.metal, 0.5, 0.3), [0, 0.3, -0.45]);

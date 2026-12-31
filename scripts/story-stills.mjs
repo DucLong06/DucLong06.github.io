@@ -13,7 +13,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const STATIONS = ['hero', 'about', 'review', 'rag', 'blacklist', 'ocr', 'research', 'skills', 'projects', 'contact'];
+const STATIONS = ['hero', 'about', 'review', 'rag', 'blacklist', 'ocr', 'skills', 'research', 'projects', 'contact'];
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(`--${name}`);
 const folder = argv.includes('--out') ? argv[argv.indexOf('--out') + 1] : (process.env.OUT ?? tmpdir());

@@ -6,7 +6,7 @@
 import { BoxGeometry, Color, Group, Mesh, MeshBasicMaterial, Plane, Vector3 } from 'three';
 import { phase } from '../../motion';
 import { bake, block, solid } from '../../shapes';
-import { spots, PLACES } from '../../registry';
+import { spots, placeOf } from '../../registry';
 import type { CreateStation, Frame, Shot } from '../../types';
 import { createTiles, newTile } from './cells';
 import { createCurve } from './curve';
@@ -39,7 +39,7 @@ export const create: CreateStation = (kit) => {
   const curve = createCurve(colors);
   const net = createNet(colors);
   const desk = createDesk(kit);
-  const operate = createOperator(spots(PLACES[6], kit.compact).enter);
+  const operate = createOperator(spots(placeOf('research'), kit.compact).enter);
   root.add(desk.rig, curve.group, net.edges, ...cells.meshes, ...chips.meshes);
 
   // Brackets, the "x" and "=" between the matrices, and the signs of the sum in the strip.
