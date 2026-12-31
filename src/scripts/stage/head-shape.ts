@@ -13,16 +13,16 @@ export const STILL: Face = { smile: 0, grin: 0, blink: 0, up: 0, down: 0, gazeX:
 /** height, half width, front, back, squareness of the front half. Skin only: no hair, no nose. */
 const SECTIONS = [
   [-0.148, 0.000, 0.052, 0.030, 2.1],
-  [-0.145, 0.032, 0.086, -0.030, 2.1],
-  [-0.134, 0.060, 0.106, -0.046, 2.13],
-  [-0.118, 0.080, 0.116, -0.070, 2.17],
-  [-0.097, 0.100, 0.118, -0.095, 2.22],
-  [-0.073, 0.1136, 0.117, -0.121, 2.27],
-  [-0.029, 0.1215, 0.114, -0.137, 2.35],
-  [0.019, 0.122, 0.112, -0.143, 2.35],
-  [0.054, 0.125, 0.115, -0.143, 2.35],
-  [0.101, 0.1185, 0.105, -0.133, 2.6],
-  [0.127, 0.104, 0.086, -0.114, 2.5],
+  [-0.145, 0.032, 0.086, -0.020, 2.1],
+  [-0.134, 0.060, 0.106, -0.034, 2.13],
+  [-0.118, 0.080, 0.116, -0.052, 2.17],
+  [-0.097, 0.100, 0.118, -0.076, 2.22],
+  [-0.073, 0.1136, 0.117, -0.100, 2.27],
+  [-0.029, 0.1215, 0.114, -0.133, 2.35],
+  [0.019, 0.122, 0.112, -0.150, 2.35],
+  [0.054, 0.125, 0.114, -0.153, 2.35],
+  [0.101, 0.1185, 0.099, -0.141, 2.6],
+  [0.127, 0.104, 0.079, -0.118, 2.5],
   [0.150, 0.082, 0.056, -0.085, 2.35],
   [0.165, 0.051, 0.020, -0.050, 2.25],
   [0.173, 0.027, -0.003, -0.028, 2.2],
@@ -66,16 +66,24 @@ function table(rows: number[][]): (y: number) => number[] {
   return (y) => {
     const at = q(y) * STEPS;
     const i = Math.min(STEPS - 1, Math.floor(at));
-    return baked.map((column) => lerp(column[i], column[i + 1], at - i));
+    const row: number[] = [];
+    for (const column of baked) row.push(lerp(column[i], column[i + 1], at - i));
+    return row;
   };
 }
 
 const skull = table(SECTIONS);
 
-function section(y: number): { w: number; front: number; back: number; cz: number; n: number } {
+type Section = { w: number; front: number; back: number; cz: number; n: number };
+let known = NaN;
+let ring: Section;
+export function section(y: number): Section {
+  // Grids ask for a whole row at one height.
+  if (y === known) return ring;
+  known = y;
   const [, w, front, rear, n] = skull(y);
   const back = Math.min(rear, front);
-  return { w: Math.max(0, w), front, back, cz: clamp(-0.005, back, front), n };
+  return ring = { w: Math.max(0, w), front, back, cz: clamp(-0.005, back, front), n };
 }
 
 export const bell = (x: number, sx: number, y = 0, sy = 1): number => Math.exp(-((x / sx) ** 2) - (y / sy) ** 2);
@@ -99,12 +107,16 @@ function nose(side: number, y: number): number {
   const [y0, h0, r0, y1, h1, r1] = BRIDGE;
   // Crisp under the tip and wings, long and soft up the sides of the bridge.
   const fillet = lerp(0.011, 0.02, smoothstep(y, -0.035, -0.012));
-  let h = 0.036;
-  for (let i = 0; i < 40; i++) {
+  const parts = (h: number) => {
     const t = clamp(((y - y0) * (y1 - y0) + (h - h0) * (h1 - h0)) / ((y1 - y0) ** 2 + (h1 - h0) ** 2), 0, 1);
     const bridge = Math.hypot(side * 0.72, y - lerp(y0, y1, t), h - lerp(h0, h1, t)) - lerp(r0, r1, t);
-    const parts = union(union(ellipsoid(side, y, h, TIP), ellipsoid(side, y, h, WING), 0.008), bridge, 0.016);
-    const d = union(parts, h, fillet);
+    return union(union(ellipsoid(side, y, h, TIP), ellipsoid(side, y, h, WING), 0.008), bridge, 0.016);
+  };
+  // Too far from the nose to be lifted at all: most of the face.
+  if (parts(0) >= fillet) return 0;
+  let h = 0.036;
+  for (let i = 0; i < 40; i++) {
+    const d = union(parts(h), h, fillet);
     if (d < 5e-5) break;
     h -= d;
   }
@@ -140,6 +152,12 @@ export function around(angle: number, y: number, face: Face = STILL): Point {
   const x = w * Math.sign(s) * Math.abs(s) ** power;
   const z = cz + (c > 0 ? front - cz : cz - back) * Math.sign(c) * Math.abs(c) ** power;
   return [x, y, z + (c > 0 ? relief(x, y, face) * smoothstep(c, 0, 0.5) : 0)];
+}
+
+/** The angle round the head at which the skin of the front half is x from the middle. */
+export function turnAt(x: number, y: number): number {
+  const { w, n } = section(y);
+  return Math.sign(x) * Math.asin(Math.min(1, Math.abs(x) / Math.max(w, 1e-4)) ** (n / 2));
 }
 
 /** How far forward the skin is at a point of the face. */
