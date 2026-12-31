@@ -103,7 +103,7 @@ function skinGeometry(skin: Color, hair: Color, face: Face, skull = true): Buffe
   return geometry;
 }
 
-export function createHead(skin: MeshStandardMaterial, hairColor = '#15110E'): Head {
+export function createHead(skin: MeshStandardMaterial, hairColor = '#212022'): Head {
   const group = new Group();
   const inner = new Group();
   inner.position.y = CENTER_Y;
