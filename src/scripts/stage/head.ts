@@ -5,10 +5,13 @@
  */
 import { Color, Float32BufferAttribute, Group, MathUtils, type MeshStandardMaterial, Vector3, type BufferGeometry } from 'three';
 import { addMesh } from './add-mesh';
-import { addBrows, addEars, addEyes, type Palette } from './head-features';
+import { addBrows, addEars, addEyes, addIrises, type Palette } from './head-features';
 import { addHair, fade, hairline } from './head-hair';
 import { addMouth } from './head-mouth';
-import { around, bell, CHIN_Y, CROWN_Y, STILL, type Face, type Point } from './head-shape';
+import { carry } from './head-carry';
+import { GRIN, NOWHERE, place, placeOnFace, SHUT } from './head-chart';
+import { addPicture } from './head-picture';
+import { around, bell, CHIN_Y, CROWN_Y, STILL, front, type Face, type Point } from './head-shape';
 import { createBuilder, type Paint } from './mesh-builder';
 import { BLACK_RIM, EDGE, limitRim, SKIN_RIM, SKIN_SHARE } from './rim';
 
@@ -40,9 +43,10 @@ function liftUndersides(geometry: BufferGeometry): void {
   const bent = new Vector3();
   const band = (y: number, low: number, high: number) => smoothstep(y, low - 0.005, low + 0.005) * (1 - smoothstep(y, high - 0.004, high + 0.004));
   for (let i = 0; i < position.count; i++) {
+    if (position.getZ(i) < 0.05) continue;
     // Eased in by how far down it faces, or the change shows as a jagged line.
     const down = smoothstep(-normal.getY(i), 0, 0.4);
-    if (position.getZ(i) < 0.05 || !down) continue;
+    if (!down) continue;
     const y = position.getY(i);
     const side = Math.abs(position.getX(i));
     const share = down * (0.75 * (1 - smoothstep(side, 0.038, 0.055)) * band(y, -0.101, -0.085))
@@ -72,8 +76,11 @@ const angle = (u: number) => Math.sign(u - 0.5) * turn(Math.abs(u * 2 - 1));
 
 /** The parts in the order they are built. A morph target starts at the first part its face moves. */
 const SKULL = 2;
-const BROWS = 4;
 const EYES = 5;
+const IRISES = 6;
+
+/** The still skull's points, in the order the grid asks for them. */
+let skullPoints: Point[] = [];
 
 function skinGeometry(skin: Color, hair: Color, face: Face, first = 0): BufferGeometry {
   // Vertex colours multiply the skin colour, so plain skin is exactly the neck and hands.
@@ -113,7 +120,8 @@ function skinGeometry(skin: Color, hair: Color, face: Face, first = 0): BufferGe
     ear: [1.02, 1.05, 1.08], earBowl: [1, 0.78, 0.7],
   };
 
-  const builder = createBuilder(face === STILL);
+  // Only these three faces have a picture.
+  const builder = createBuilder(face === STILL, face === STILL || face.grin || face.blink ? placeOnFace : undefined);
   const stubble = paint('#807472');
   const mix = (a: Paint, b: Paint, t: number): Paint => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
   /** The skull's paint: the face, going over into the fade. */
@@ -128,8 +136,20 @@ function skinGeometry(skin: Color, hair: Color, face: Face, first = 0): BufferGe
   };
   // The grid asks for a point and then its colour, so the colour reuses the point.
   let last: Point = [0, 0, 0];
-  const point = (u: number, v: number): Point => (last = around(angle(u), height(v), face));
-  const addSkull = () => builder.grid(112, 84, point, (u) => scalp(angle(u), last), true);
+  let moved = false;
+  let next = 0;
+  const point = (u: number, v: number): Point => {
+    // Brows and lids leave the shape of the skull alone: its points only slide.
+    const slides = !face.smile && !face.grin && face !== STILL;
+    last = slides ? skullPoints[next++] : around(angle(u), height(v), face);
+    if (face === STILL) skullPoints.push(last);
+    moved = false;
+    if (face === STILL || last[2] < 0) return last;
+    const [x, y] = carry(last[0], last[1], face);
+    moved = Math.abs(x - last[0]) + Math.abs(y - last[1]) > 1e-5;
+    return moved ? (last = [x, y, front(x, y, face)]) : last;
+  };
+  const addSkull = () => builder.grid(104, 76, point, (u) => scalp(angle(u), last), true, (u, v) => (moved ? placeOnFace(last[0], last[1]) : place(angle(u), height(v))));
   [
     () => addHair(builder, (turn, y, shade, over) => mix(scalp(turn, around(turn, y)), [black[0] * shade, black[1] * shade, black[2] * shade], over)),
     () => addEars(builder, palette),
@@ -137,6 +157,7 @@ function skinGeometry(skin: Color, hair: Color, face: Face, first = 0): BufferGe
     () => addMouth(builder, face, palette),
     () => addBrows(builder, face, palette),
     () => addEyes(builder, face, palette),
+    () => addIrises(builder, face, palette),
   ].slice(first).forEach((add) => add());
   const geometry = builder.geometry();
   liftUndersides(geometry);
@@ -169,10 +190,11 @@ export function createHead(skin: MeshStandardMaterial, hairColor = '#424243'): H
   // Only skin and lips are lifted out of shadow; dark features, whites and the fade stay.
   limitRim(painted, cap, amount, `${glow}\n  roughnessFactor = mix(roughnessFactor, 0.54, ${black});`, `smoothstep(0.75, 1.02, vColor.r) * (1.0 - ${stubbly})`);
 
+  skullPoints = [];
   const geometry = skinGeometry(skin.color, hair, STILL);
   geometry.morphTargetsRelative = true;
   const variants = TARGETS.map((change) => skinGeometry(skin.color, hair, { ...STILL, ...change },
-    'smile' in change || 'grin' in change ? SKULL : 'up' in change || 'down' in change ? BROWS : EYES));
+    'gazeX' in change || 'gazeY' in change ? IRISES : 'blink' in change ? EYES : SKULL));
   for (const name of ['position', 'normal']) {
     const still = geometry.getAttribute(name).array;
     geometry.morphAttributes[name] = variants.map((variant) => {
@@ -182,7 +204,22 @@ export function createHead(skin: MeshStandardMaterial, hairColor = '#424243'): H
       return new Float32BufferAttribute(delta, 3);
     });
   }
+  // Where the vertices of the grin and of the closed lids lie in their own pictures.
+  for (const [name, target, copy] of [['uvGrin', 1, GRIN], ['uvShut', 2, SHUT]] as const) {
+    const still = geometry.getAttribute('uv').array;
+    const own = variants[target].getAttribute('uv').array;
+    const spots = new Float32Array(still);
+    spots.set(own, still.length - own.length);
+    for (let i = 0; i < spots.length; i += 2) {
+      // Ears and eyes, to the right of the unrolled head, look the same in every face.
+      const other = spots[i] > 1290;
+      spots[i] = other ? NOWHERE[0] : spots[i] + copy.dx;
+      spots[i + 1] = other ? NOWHERE[1] : spots[i + 1] + copy.dy;
+    }
+    geometry.setAttribute(name, new Float32BufferAttribute(spots, 2));
+  }
   const face = addMesh(inner, geometry, painted);
+  const setPicture = addPicture(face, painted);
   // Shadow maps are too coarse for a nose and lids: they leave a dark bar under the nose.
   face.receiveShadow = false;
 
@@ -198,6 +235,7 @@ export function createHead(skin: MeshStandardMaterial, hairColor = '#424243'): H
       // A grin has the lids most of the way already, and keeps the brows where they are.
       face.morphTargetInfluences!.splice(0, TARGETS.length, soft, grin, blink * (1 - 0.3 * grin), Math.max(brow, 0) * (1 - 0.8 * grin), Math.max(-brow, 0),
         Math.max(gazeX, 0), Math.max(gazeY, 0) * (1 - grin), Math.max(-gazeX, 0), Math.max(-gazeY, 0) * (1 - grin));
+      setPicture(grin, blink);
     },
   };
 }
