@@ -8,6 +8,7 @@ import {
   type Scene,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { reach } from './motion';
 import { PLACES } from './registry';
 import type { Colors, Lamp } from './types';
 
@@ -68,7 +69,7 @@ function createFloor(sky: ReturnType<typeof createSky>['uniforms']) {
   return { floor, shadow, uniforms };
 }
 
-/** A tube 0.55 m behind the walking line, with light on the floor; it lights up as Long sets off. */
+/** A tube 0.55 m behind the walking line, with light on the floor; it lights up as Long sets off. Both ends go into the floor. */
 function createCable(curves: CatmullRomCurve3[], accent: string) {
   const uniforms = { uG: { value: 0 }, uTime: { value: 0 }, uColor: { value: new Color(accent) } };
   const tubes: BufferGeometry[] = [];
@@ -81,7 +82,8 @@ function createCable(curves: CatmullRomCurve3[], accent: string) {
     const uv = tube.getAttribute('uv');
     const along = new Float32Array(at.count * 2);
     for (let v = 0; v < at.count; v++) {
-      at.setXYZ(v, at.getX(v), at.getY(v) + 0.03, at.getZ(v) - 0.55);
+      const sunk = 1 - reach(Math.min(uv.getX(v), 1 - uv.getX(v)) * length / 0.5);
+      at.setXYZ(v, at.getX(v), at.getY(v) + 0.03 - 0.07 * sunk, at.getZ(v) - 0.55);
       along.set([i * 2 + 0.72 + uv.getX(v) * 0.6, travelled + uv.getX(v) * length], v * 2);
     }
     tube.setAttribute('aAlong', new BufferAttribute(along, 2));
@@ -113,7 +115,7 @@ function createCable(curves: CatmullRomCurve3[], accent: string) {
     travelled += length;
   });
   const lit = 'uniform float uG, uTime; uniform vec3 uColor; varying vec2 vAlong; varying float vSide;\n';
-  const pulse = 'float on = smoothstep(vAlong.x + 0.03, vAlong.x, uG); float beat = pow(0.5 + 0.5 * sin((vAlong.y - uTime * 3.0) * 4.0), 6.0);';
+  const pulse = 'float on = smoothstep(vAlong.x, vAlong.x + 0.03, uG); float beat = pow(0.5 + 0.5 * sin((vAlong.y - uTime * 3.0) * 4.0), 6.0);';
   const vertex = (side: string) => `attribute vec2 aAlong; ${side} varying vec2 vAlong; varying float vSide;
     void main() { vAlong = aAlong; vSide = ${side ? 'aSide' : '0.0'}; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
   const tube = new Mesh(mergeGeometries(tubes)!, new ShaderMaterial({
@@ -122,7 +124,7 @@ function createCable(curves: CatmullRomCurve3[], accent: string) {
   }));
   const ribbon = new Mesh(mergeGeometries(ribbons)!, new ShaderMaterial({
     uniforms, vertexShader: vertex('attribute float aSide;'), transparent: true, depthWrite: false, blending: AdditiveBlending, side: 2,
-    fragmentShader: `${lit}void main() { ${pulse} float soft = pow(1.0 - abs(vSide), 2.0); gl_FragColor = vec4(uColor, on * soft * (0.16 + beat * 0.2)); ${OUTPUT} }`,
+    fragmentShader: `${lit}void main() { ${pulse} float u = mod(vAlong.x - 0.72, 2.0) / 0.6; float soft = pow(1.0 - abs(vSide), 2.0) * smoothstep(0.0, 0.12, min(u, 1.0 - u)); gl_FragColor = vec4(uColor, on * soft * (0.16 + beat * 0.2)); ${OUTPUT} }`,
   }));
   const group = new Group();
   group.add(tube, ribbon);
