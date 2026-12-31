@@ -125,9 +125,9 @@ function addBrow(builder: Builder, side: number, face: Face, paint: Palette): vo
     // 0 at the nose; packed at both ends, which are round.
     const u = lerp(side > 0 ? t : 1 - t, 0.5 - 0.5 * Math.cos(Math.PI * (side > 0 ? t : 1 - t)), 0.8);
     // An even slab: squared with rounded corners at the nose, blunt and round at the tail.
-    const inner = Math.sqrt(1 - (1 - clamp(u / 0.06, 0, 1)) ** 2);
+    const inner = Math.sqrt(1 - (1 - clamp(u / 0.08, 0, 1)) ** 2);
     const outer = Math.sqrt(1 - (1 - clamp((1 - u) / 0.22, 0, 1)) ** 2);
-    const full = (0.7 + 0.3 * inner) * Math.max(0.12, outer);
+    const full = (0.55 + 0.45 * inner) * Math.max(0.12, outer);
     const thick = 0.0168 * (1 - 0.28 * u) * full;
     // A gentle arch with its top past the middle, then a tail that drops.
     const line = 0.0497 + 0.0334 * u - 0.0425 * u * u
@@ -141,7 +141,7 @@ function addBrow(builder: Builder, side: number, face: Face, paint: Palette): vo
     return [x, y, front(x, y, face) - 0.0005 + 0.0028 * Math.sin(Math.PI * v) ** 0.35 * full];
   }, (t, v) => {
     const { x, y } = spot(t, v);
-    return blend(paint.brow, paint.at(x, y), 0.25 * smoothstep(Math.abs(v * 2 - 1), 0.8, 1));
+    return blend(paint.brow, paint.at(x, y), 0.12 * smoothstep(Math.abs(v * 2 - 1), 0.8, 1));
   });
 }
 
@@ -154,7 +154,7 @@ function addEar(builder: Builder, side: number, paint: Palette): void {
     // The back edge stands further off the head, so the ear shows from the front.
     // Rounded behind, or from the back the ear is a diamond.
     const flare = deep < 0 ? 0.028 * r * Math.abs(Math.cos(a)) ** 0.8 * (1 - 0.4 * Math.max(0, -Math.sin(a))) : -deep;
-    return [side * (0.119 + out + flare * 0.55), up - 0.0215, -0.048 + deep - up * 0.12];
+    return [side * (0.119 + out + flare * 0.55 - 0.011 * Math.max(0, -Math.sin(a)) ** 2 * r), up - 0.0215, -0.048 + deep - up * 0.12];
   };
   // Bowl, a small inner fold, the groove, then a thick rim.
   const relief = (r: number) => 0.004 + 0.0125 * smoothstep(r, 0.52, 0.82) - 0.0065 * smoothstep(r, 0.84, 1) + 0.0055 * bell(r - 0.45, 0.13);

@@ -26,14 +26,14 @@ export function addMouth(builder: Builder, face: Face, paint: Palette): void {
   const gapTop = bend;
   const gapBottom = (x: number) => bend(x) - 0.0215 * open * cap(x / inner, 2, 1);
   // A shallow bow on top, one full cushion below.
-  const rimTop = (s: number) => bend(s * outer) + lerp(0.013, 0.009, open) * cap(s, lerp(1.7, 2.2, open), lerp(0.8, 0.5, open))
+  const rimTop = (s: number) => bend(s * outer) + lerp(0.0145, 0.011, open) * cap(s, lerp(1.7, 2.2, open), lerp(0.8, 0.5, open))
     + (0.0012 * bell(Math.abs(s) - 0.25, 0.16) - 0.0007 * bell(s, 0.11)) * (1 - 0.5 * open);
-  const rimBottom = (s: number) => gapBottom(s * inner) - lerp(0.0158, 0.0145, open) * cap(s, 2.1, 0.66);
+  const rimBottom = (s: number) => gapBottom(s * inner) - lerp(0.0158, 0.0145, open) * cap(s, 1.9, 0.72);
   // Columns are packed into the corners.
   const across = (t: number) => lerp(t * 2 - 1, Math.sin(Math.PI * (t - 0.5)), 0.7);
 
   /** Out from the skin across the lip: tucked in at the mouth, fullest near a third, flat again at the rim. */
-  const swell = (r: number) => (r < 0.36 ? 0.78 + 0.22 * Math.sin((r / 0.36) * Math.PI / 2) : 1 - smoothstep(r, 0.36, 1));
+  const swell = (r: number) => (r < 0.36 ? 0.9 + 0.1 * Math.sin((r / 0.36) * Math.PI / 2) : 1 - smoothstep(r, 0.36, 0.86));
   const lip = (top: boolean, color: Paint) => {
     const spot = (t: number, v: number) => {
       const s = across(t);
@@ -50,7 +50,7 @@ export function addMouth(builder: Builder, face: Face, paint: Palette): void {
     }, (t, v) => {
       const { s, r, x, y } = spot(t, v);
       const line = 1 - smoothstep(r, 0, lerp(0.12, 0.14, open));
-      const skin = Math.max(smoothstep(r, 0.58, 1), lerp(0.6, 0.15, open) * smoothstep(Math.abs(s), 0.86, 1) * (1 - line));
+      const skin = Math.max(smoothstep(r, 0.64, 1), lerp(0.8, 0.15, open) * smoothstep(Math.abs(s), 0.8, 1) * (1 - line));
       return blend(blend(color, paint.lipLine, line * lerp(0.6, 0.3, open)), paint.at(x, y), skin);
     });
   };

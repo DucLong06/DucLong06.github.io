@@ -66,7 +66,7 @@ function spread(bands: number[][]): (v: number) => number {
   };
 }
 // Rows are closest at the nose, the chin and the crown; columns at the nose and the temple.
-const height = spread([[CHIN_Y, 5], [-0.14, 2.5], [-0.128, 1], [-0.106, 1.6], [-0.056, 4], [-0.02, 1.3], [0.035, 1.2], [0.155, 0.5], [CROWN_Y, 0]]);
+const height = spread([[CHIN_Y, 5], [-0.14, 2.5], [-0.128, 1], [-0.106, 1.6], [-0.056, 5], [-0.02, 1.3], [0.035, 1.2], [0.155, 0.5], [CROWN_Y, 0]]);
 const turn = spread([[0, 4.5], [0.35, 1.4], [0.9, 3], [1.35, 1.3], [Math.PI, 0]]);
 const angle = (u: number) => Math.sign(u - 0.5) * turn(Math.abs(u * 2 - 1));
 
@@ -91,7 +91,7 @@ function skinGeometry(skin: Color, hair: Color, face: Face, first = 0): BufferGe
   const at = (x: number, y: number, z = 0.1): Paint => {
     const side = Math.abs(x);
     const ahead = smoothstep(z, 0.02, 0.085);
-    const blush = 2 * bell(side - 0.072, 0.034, y + 0.026, 0.028) + 1.8 * bell(x, 0.024, y + 0.037, 0.014)
+    const blush = 2.3 * bell(side - 0.072, 0.034, y + 0.026, 0.028) + 1.8 * bell(x, 0.024, y + 0.037, 0.014)
       // The closed lids are warm.
       + bell(side - 0.05, 0.022, y - 0.027, 0.008)
       + 1.3 * smoothstep(-y, 0.04, 0.12);
@@ -100,7 +100,7 @@ function skinGeometry(skin: Color, hair: Color, face: Face, first = 0): BufferGe
       // Between brow, bridge and eye, running on down the side of the nose.
       0.62 * bell(side - 0.026, 0.016, y - 0.027, 0.017) + 0.24 * bell(side - 0.019, 0.008, y - 0.004, 0.024)
       + 0.25 * bell(side - 0.053, 0.028, y - 0.037, 0.007)                             // under the brows
-      + 0.3 * bell(Math.hypot(side - 0.022, y + 0.035) - 0.013, 0.004) * smoothstep(side, 0.022, 0.033) // round the wings
+      + 0.42 * bell(Math.hypot(side - 0.0205, y + 0.034) - 0.013, 0.004) * smoothstep(side, 0.022, 0.033) // round the wings
       + 0.34 * bell(x, 0.019, y + 0.054, 0.006)                                        // under the nose
       + 0.5 * bell(x, 0.028, y + 0.094, 0.006)                                         // under the lower lip
       + 0.45 * smoothstep(5 * x * x - 0.115 - y, 0, 0.034) * smoothstep(side, 0.005, 0.07);                              // the edge of the jaw
@@ -109,7 +109,7 @@ function skinGeometry(skin: Color, hair: Color, face: Face, first = 0): BufferGe
   const palette: Palette = {
     skin: tinted, at,
     lash: paint('#3A1E14'), brow: paint('#524744'), white: paint('#EDEAE6', 1.15), iris: paint('#46200C'), irisLow: paint('#6B3514'), pupil: paint('#0A0605'),
-    glint: paint('#F4F6FA', 1.5), lip: paint('#CC8476'), lipLow: paint('#EDAA98'), lipLine: paint('#B8736A'), inside: paint('#4A1C17'), tooth: paint('#F1ECE4'),
+    glint: paint('#F4F6FA', 1.5), lip: paint('#D28A7C'), lipLow: paint('#EDAA98'), lipLine: paint('#B8736A'), inside: paint('#4A1C17'), tooth: paint('#F1ECE4'),
     ear: [1.02, 1.05, 1.08], earBowl: [1, 0.78, 0.7],
   };
 
@@ -143,7 +143,7 @@ function skinGeometry(skin: Color, hair: Color, face: Face, first = 0): BufferGe
   return geometry;
 }
 
-export function createHead(skin: MeshStandardMaterial, hairColor = '#3F3F41'): Head {
+export function createHead(skin: MeshStandardMaterial, hairColor = '#434441'): Head {
   const group = new Group();
   const inner = new Group();
   inner.position.y = CENTER_Y;
