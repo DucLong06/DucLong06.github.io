@@ -8,7 +8,7 @@ import { phase, ring } from '../../motion';
 import { bake, createLever, glow } from '../../shapes';
 import type { StationKit } from '../../types';
 import { box, live, rod, type Materials } from './kit';
-import { CRANK, PRESS, PULL, STARTS, type Layout } from './layout';
+import { CRANK, type Layout } from './layout';
 
 export function createFloor({ colors, blob }: StationKit, m: Materials, layout: Layout) {
   const group = new Group();
@@ -57,8 +57,13 @@ export function createFloor({ colors, blob }: StationKit, m: Materials, layout: 
 
   const lever = createLever(colors);
   lever.object.position.set(foot.x, 0, foot.z);
-  group.add(lever.object);
-  for (const [x, z] of [[button.x, button.z], [foot.x, foot.z], [crank.x, crank.z - 0.1]]) {
+  // Waist high, so walking past it never puts the knob across his chest.
+  const SHORT = 0.78;
+  lever.object.scale.setScalar(SHORT);
+  const grip = (angle: number, out: Vector3) => lever.grip(angle, out).sub(lever.object.position).multiplyScalar(SHORT).add(lever.object.position);
+  const levered = layout.pull !== null;
+  if (levered) group.add(lever.object);
+  for (const [x, z] of [[button.x, button.z], [crank.x, crank.z - 0.1], ...(levered ? [[foot.x, foot.z]] : [])]) {
     const shadow = blob(0.2);
     shadow.position.set(x, 0.008, z);
     group.add(shadow);
@@ -68,7 +73,7 @@ export function createFloor({ colors, blob }: StationKit, m: Materials, layout: 
   const run = new MeshBasicMaterial({ color: on });
   const sources: [number, number][] = [[crank.x, crank.z], [button.x, button.z], [foot.x, foot.z]];
   const runs = layout.machines.map(({ x, z }, i) => {
-    const [fromX, fromZ] = sources[Math.min(i, 2)];
+    const [fromX, fromZ] = sources[i % layout.columns];
     const legs = [[fromX, fromZ, x, z > 0 ? z + 0.33 : fromZ - 0.1], ...(z > 0 ? [] : [[x, fromZ - 0.1, x, z + 0.2]])];
     return legs.map(([ax, az, bx, bz]) => {
       const strip = live(group);
@@ -80,19 +85,23 @@ export function createFloor({ colors, blob }: StationKit, m: Materials, layout: 
   });
   bake(group, false);
 
+  const { starts, press } = layout;
+  // A front machine's run leaves when its device is worked, a back one's when he points at it.
+  const leaves = layout.machines.map(({ z }, i) => (z < 0.5 ? starts[i] - 0.03 : [CRANK.from, press, layout.pull ?? 0][i % layout.columns]));
+
   return {
     group,
     lever,
+    grip,
     cap,
     /** `lit(i)` 0..1 says how awake machine i is; `cranked` the crank's angle. */
     update(p: number, cranked: number, pulled: number, lit: Float32Array): void {
       wheel.rotation.z = -cranked;
-      const pressed = p < PRESS ? 0 : 0.022 * (1 - phase(p, PRESS + 0.012, PRESS + 0.04)) + ring((p - PRESS - 0.04) * 14, 0.006, 4, 6);
+      const pressed = p < press ? 0 : 0.022 * (1 - phase(p, press + 0.012, press + 0.04)) + ring((p - press - 0.04) * 14, 0.006, 4, 6);
       cap.position.set(button.x, button.y - pressed, button.z);
       lever.set(pulled);
       runs.forEach((legs, i) => {
-        const source = i === 0 ? CRANK.from : i === 1 ? PRESS : PULL;
-        let left = phase(p, source, STARTS[i]) * legs.reduce((sum, leg) => sum + leg.length, 0);
+        let left = phase(p, leaves[i], starts[i]) * legs.reduce((sum, leg) => sum + leg.length, 0);
         for (const { strip, length } of legs) {
           strip.scale.z = Math.max(0.001, Math.min(length, left));
           strip.visible = left > 0.01;

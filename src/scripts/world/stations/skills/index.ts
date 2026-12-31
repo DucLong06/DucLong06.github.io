@@ -14,21 +14,23 @@ import { createCrane } from './crane';
 import { createFloor } from './floor';
 import { createGears } from './gears';
 import { materials, type Clock } from './kit';
-import { createLayout, SECONDS, STARTS } from './layout';
+import { createLayout, SECONDS } from './layout';
 import { createMarbles } from './marbles';
 import { createOperator, cranked, leverAt } from './operator';
 import { createVault } from './vault';
 
 const view = (at: number, x: number, y: number, z: number, width: number, height: number, yaw = 0, pitch = 0.12): Shot => ({ at, view: { center: [x, y, z], width, height, yaw, pitch } });
+// The whole rig stays in the free area all the way, so nothing is ever half behind the panel.
+// The picture is wider at both ends, where Long stands beside the machines.
 const WIDE: Shot[] = [
-  view(0, -0.34, 1.3, 0, 5.1, 3), view(0.1, -1.6, 1.05, 0.7, 2.6, 2.2, 0.12), view(0.19, -1.6, 1.05, 0.7, 2.6, 2.2, 0.12),
-  view(0.31, -0.6, 1.15, 0.5, 2.9, 2.3, -0.18), view(0.47, 0.5, 1.35, 0.2, 3.6, 2.7, 0.2), view(0.68, 0, 1.6, -0.4, 4.6, 3, 0.06),
-  view(0.88, 0.48, 1.3, 0, 5.6, 3), view(1, 0.48, 1.3, 0, 5.6, 3),
+  view(0, -0.02, 1.33, 0.2, 5.65, 2.85), view(0.26, -0.02, 1.33, 0.2, 5.65, 2.85, -0.07),
+  view(0.4, 0, 1.33, 0.2, 4.6, 2.85, -0.05), view(0.76, 0, 1.33, 0.2, 4.6, 2.85, 0.06),
+  view(0.9, 0.12, 1.33, 0.2, 5.8, 2.85, 0.06), view(1, 0.12, 1.33, 0.2, 5.8, 2.85, 0.06),
 ];
 const PHONE: Shot[] = [
-  view(0, -0.2, 1.65, 0, 3.85, 3.5), view(0.1, -0.85, 0.9, 0.6, 1.9, 2), view(0.19, -0.85, 0.9, 0.6, 1.9, 2),
-  view(0.31, -0.1, 0.95, 0.6, 2.2, 1.9), view(0.47, 0.1, 1.2, 0.4, 2.6, 2.4), view(0.64, 0, 1.85, -0.2, 3.1, 2.9),
-  view(0.76, 0, 1.65, 0, 3.6, 3.5), view(0.88, 0.32, 1.65, 0, 4.1, 3.5), view(1, 0.32, 1.65, 0, 4.1, 3.5),
+  view(0, 0, 1.7, 0, 3.98, 3.5), view(0.36, 0, 1.7, 0, 3.98, 3.5, -0.05),
+  view(0.5, 0, 1.7, 0, 3.55, 3.5, -0.03), view(0.76, 0, 1.7, 0, 3.55, 3.5, 0.05),
+  view(0.9, 0, 1.7, 0, 3.98, 3.5, 0.05), view(1, 0, 1.7, 0, 3.98, 3.5, 0.05),
 ];
 /** the story seconds a machine takes to come up to speed */
 const WARM = 0.5;
@@ -43,6 +45,9 @@ export const create: CreateStation = (kit) => {
   const gears = createGears(m);
   const others = [createCartPole(m, colors.accent), createMarbles(m), createBrowser(m, colors), createCrane(m), createVault(m)];
   const machines = [gears, ...others];
+  const { starts } = layout;
+  // machine indices in the order they start
+  const order = starts.map((_, i) => i).sort((a, b) => starts[a] - starts[b]);
   const floor = createFloor(kit, m, layout);
   root.add(floor.group);
 
@@ -72,7 +77,7 @@ export const create: CreateStation = (kit) => {
     part.castShadow = part.geometry.boundingSphere!.radius > 0.14;
   });
 
-  const operate = createOperator(layout, enter, exit, floor.lever.grip);
+  const operate = createOperator(layout, enter, exit, floor.grip);
   const asked = machines.map(() => -10);
   const lit = new Float32Array(machines.length);
   const clock: Clock = { run: 0, since: 0, time: 0, age: -1 };
@@ -98,9 +103,8 @@ export const create: CreateStation = (kit) => {
         const i = hotspots.findIndex((spot) => spot.id === hover);
         if (i >= 0 && time - asked[i] > 2.5) asked[i] = time;
       }
-      let latest = 0;
       machines.forEach((_, i) => {
-        const since = t - STARTS[i] * SECONDS;
+        const since = t - starts[i] * SECONDS;
         const age = time - asked[i];
         clock.since = since;
         clock.time = time;
@@ -109,21 +113,19 @@ export const create: CreateStation = (kit) => {
         lit[i] = clock.run;
         if (i === 0) gears.update(clock, cranked(p));
         else others[i - 1].update(clock);
-        if (since >= 0) latest = i;
       });
-      floor.update(p, cranked(p), leverAt(p), lit);
+      floor.update(p, cranked(p), leverAt(p, layout.pull), lit);
 
       // The one light stands before the machine that has just started.
+      const latest = order.findLast((i) => p >= starts[i]) ?? 0;
       const at = layout.machines[latest];
       lamp.at.set(at.x, at.y + 0.8, at.z + 0.9);
       lamp.intensity = 1.1 * lit[latest];
     },
 
     focus(p) {
-      if (p < STARTS[0] || p > 0.84) return null;
-      let i = 0;
-      while (i < STARTS.length - 1 && p >= STARTS[i + 1]) i++;
-      return `skills-${i}`;
+      const i = order.findLast((j) => p >= starts[j]);
+      return i === undefined || p > 0.84 ? null : `skills-${i}`;
     },
 
     press(id, { time }) {
