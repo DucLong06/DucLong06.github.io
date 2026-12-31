@@ -26,9 +26,9 @@ const WIDE: Shot[] = [
   { at: 1, view: { center: [1.2, 1.15, 0.3], width: 3.8, height: 2.9, yaw: -0.24, pitch: 0.12 } },
 ];
 const PHONE: Shot[] = [
-  { at: 0, view: { center: [0.1, 1.25, 0], width: 3.5, height: 2.75, yaw: -0.5, pitch: 0.12 } },
-  { at: 0.6, view: { center: [0.9, 1.05, 0], width: 2.6, height: 2.4, yaw: -0.3, pitch: 0.12 } },
-  { at: 1, view: { center: [0.3, 1.25, 0], width: 3.1, height: 2.75, yaw: -0.4, pitch: 0.12 } },
+  { at: 0, view: { center: [0.15, 1.25, 0], width: 3.7, height: 2.9, yaw: -0.5, pitch: 0.12 } },
+  { at: 0.6, view: { center: [0.8, 1.25, 0], width: 3, height: 3.1, yaw: -0.3, pitch: 0.12 } },
+  { at: 1, view: { center: [0.4, 1.25, 0], width: 3.4, height: 2.9, yaw: -0.4, pitch: 0.12 } },
 ];
 
 export const create: CreateStation = (kit) => {

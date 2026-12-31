@@ -99,15 +99,15 @@ export const create: CreateStation = (kit) => {
   const wider: [number, number, number] = [centre.x - 0.07, 1.16, centre.z];
   const held: [number, number, number] = [-0.45, 1.36, 0.7];
   const shots: Shot[] = kit.compact ? [
-    { at: 0, view: view(close, 1.4, 1.35, 0.3, 0.6) },
-    { at: 0.13, view: view(sheet, 0.85, 0.85, 0.15, 0.85) },
-    { at: 0.32, view: view(sheet, 0.85, 0.85, 0.1, 0.85) },
-    { at: 0.42, view: view([held[0] - 0.15, held[1], held[2]], 1.15, 1.1, 0.1, 0.32) },
-    { at: 0.49, view: view([held[0] - 0.15, held[1], held[2]], 1.15, 1.1, 0.1, 0.32) },
-    { at: 0.56, view: view([-0.7, 1.4, 0.4], 1.7, 1.8, 0.05, 0.08) },
-    { at: 0.72, view: view([0.2, 1.8, -1.0], 2.8, 2.6, -0.3, 0.05) },
-    { at: 0.85, view: view([-0.1, 1.65, -0.4], 2.2, 2.3, -0.3, 0.05) },
-    { at: 1, view: view([-0.1, 1.65, -0.4], 2.2, 2.3, -0.3, 0.05) },
+    { at: 0, view: view([close[0], 1.05, close[2]], 1.5, 1.9, 0.3, 0.6) },
+    { at: 0.13, view: view(sheet, 0.85, 1.15, 0.15, 0.85) },
+    { at: 0.32, view: view(sheet, 0.85, 1.15, 0.1, 0.85) },
+    { at: 0.42, view: view([held[0] - 0.15, 0.98, held[2]], 1.6, 2.1, 0.1, 0.32) },
+    { at: 0.49, view: view([held[0] - 0.15, 0.98, held[2]], 1.6, 2.1, 0.1, 0.32) },
+    { at: 0.56, view: view([-0.7, 1.05, 0.4], 1.8, 2.4, 0.05, 0.08) },
+    { at: 0.72, view: view([0.2, 1.55, -1.0], 2.9, 4, -0.3, 0.05) },
+    { at: 0.85, view: view([0.25, 1.6, -0.4], 3.2, 4, -0.3, 0.05) },
+    { at: 1, view: view([0.25, 1.6, -0.4], 3.2, 4, -0.3, 0.05) },
   ] : [
     { at: 0, view: view(close, 1.8, 1.6, 0.3, 0.55) },
     { at: 0.13, view: view(wider, 1.2, 1.09, 0.15, 0.85) },

@@ -32,14 +32,14 @@ export const create: CreateStation = (kit) => {
   // Two equal shots per diorama, so the camera rests.
   // `aside` moves the camera left, so that Long stands clear of the panel; `near` comes closer.
   const view = (i: number, aside = 0, near = 1) => ({
-    center: [AT[i] - (kit.compact ? 0.3 : 0.15) - aside, 1.1, 0.1] as [number, number, number],
-    width: (kit.compact ? 2.05 : 2.5) * near, height: (kit.compact ? 1.9 : 2.05) * near,
+    center: [AT[i] - (kit.compact ? 0.3 : 0.15) - aside, kit.compact ? 1 : 1.1, 0.1] as [number, number, number],
+    width: 2.5 * near, height: (kit.compact ? 2.6 : 2.05) * near,
     yaw: [0.3, 0.26, 0.34, 0.24][i], pitch: i === 1 ? 0.36 : 0.22,
   });
   const first = view(0, kit.compact ? 0.12 : 0.28, 1.04);
-  const heads = view(2, 0, kit.compact ? 0.86 : 0.92);
+  const heads = view(2, kit.compact ? -0.12 : 0, 0.92);
   // The last one is framed tighter on its right, so the rack of the one before stays out.
-  const last = { ...view(3), center: [AT[3] - 0.26, 1.13, 0.1] as [number, number, number], width: 2.18, height: 1.95 };
+  const last = { ...view(3), center: [AT[3] - 0.26, kit.compact ? 1 : 1.13, 0.1] as [number, number, number], width: kit.compact ? 2.55 : 2.18, height: kit.compact ? 2.75 : 1.95 };
   const shots: Shot[] = [
     { at: 0, view: first }, { at: 0.215, view: first },
     { at: 0.285, view: view(1) }, { at: 0.465, view: view(1) },
