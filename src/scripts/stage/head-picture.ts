@@ -28,14 +28,15 @@ if (typeof document !== 'undefined') {
 
 const box = ({ left, top, right, bottom }: typeof GRIN) => `vec4(${[left, top, right, bottom].map((n) => n.toFixed(1)).join(', ')})`;
 
+// Centroid, or along the outline the place is guessed from outside the triangle and lands on skin.
 const HEADER = `
 uniform sampler2D uPicture;
 uniform float uShown;
 uniform float uGrin;
 uniform float uShut;
-varying vec2 vCalmAt;
-varying vec2 vGrinAt;
-varying vec2 vShutAt;
+centroid varying vec2 vCalmAt;
+centroid varying vec2 vGrinAt;
+centroid varying vec2 vShutAt;
 // At the crown and along the outline a pixel spans a lot of the picture; left alone it would
 // take the smallest copy, which is the average of all of it, and put dots of skin on the hair.
 vec3 pictureAt(vec2 at) {
@@ -73,7 +74,7 @@ export function addPicture(mesh: Mesh, material: MeshStandardMaterial): (grin: n
     onBeforeCompile.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec2 uvGrin;\nattribute vec2 uvShut;\nvarying vec2 vCalmAt;\nvarying vec2 vGrinAt;\nvarying vec2 vShutAt;')
+      .replace('#include <common>', '#include <common>\nattribute vec2 uvGrin;\nattribute vec2 uvShut;\ncentroid varying vec2 vCalmAt;\ncentroid varying vec2 vGrinAt;\ncentroid varying vec2 vShutAt;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCalmAt = uv;\nvGrinAt = uvGrin;\nvShutAt = uvShut;');
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${HEADER}`)
