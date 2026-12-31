@@ -19,6 +19,7 @@ stack:
 order: 2
 highlights:
   - title: { en: "AX-OCR", vi: "AX-OCR" }
+    scene: ocr
     body:
       en: "Vietnamese OCR engine, winner of the Sao Khuê Award 2022 (VINASA). I led text segmentation and post-processing: 98% on digits, 96% on handwritten characters. Inference runs offline in C++ on CPU, for scanners and printers. PDF to DOCX keeps about 80% of the formatting."
       vi: "Engine OCR tiếng Việt, đạt Giải thưởng Sao Khuê 2022 (VINASA). Tôi phụ trách phân đoạn văn bản và hậu xử lý: 98% với chữ số, 96% với chữ viết tay. Suy luận chạy offline bằng C++ trên CPU, dùng cho máy quét và máy in. Chuyển PDF sang DOCX giữ khoảng 80% định dạng."

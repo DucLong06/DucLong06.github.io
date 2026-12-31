@@ -1,10 +1,10 @@
 /**
  * figure.ts — the operator, built from primitives in metres (1.8 tall, feet at
- * y = 0, facing +z). Only the parts that move are exposed; act.ts moves them.
+ * y = 0, facing +z). Only the parts that move are exposed; actor.ts moves them.
  * The staff badge shows public/avatar.webp.
  */
 import {
-  CapsuleGeometry, CircleGeometry, CylinderGeometry, Group, LatheGeometry, MeshStandardMaterial,
+  CapsuleGeometry, CircleGeometry, Color, CylinderGeometry, Group, LatheGeometry, MeshStandardMaterial,
   SphereGeometry, SRGBColorSpace, TextureLoader, TorusGeometry, Vector2,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -26,6 +26,8 @@ export interface Figure {
   legs: [Limb, Limb];
 }
 
+export interface Look { hoodie?: string; trousers?: string; skin?: string; hair?: string; badge?: boolean }
+
 /** A tapered bone hanging from the origin, with round ends. */
 function bone(top: number, bottom: number, length: number): LatheGeometry {
   const points: Vector2[] = [];
@@ -42,13 +44,14 @@ function bone(top: number, bottom: number, length: number): LatheGeometry {
 
 const cloth = (color: string) => new MeshStandardMaterial({ color, roughness: 0.86 });
 
-export function createFigure(): Figure {
-  const hoodie = cloth('#E4E5E8');
-  const ribbing = cloth('#C3C6CD');
-  const trousers = cloth('#3A3F4A');
+export function createFigure(look: Look = {}): Figure {
+  const hoodie = cloth(look.hoodie ?? '#E4E5E8');
+  // Ribbing is a shade darker than whatever the hoodie is.
+  const ribbing = cloth(look.hoodie ? `#${new Color(look.hoodie).multiplyScalar(0.7).getHexString()}` : '#C3C6CD');
+  const trousers = cloth(look.trousers ?? '#3A3F4A');
   const shoe = cloth('#F3F3F0');
   const cobalt = new MeshStandardMaterial({ color: '#3D5CFF', roughness: 0.55 });
-  const skin = new MeshStandardMaterial({ color: '#E8B08D', roughness: 0.66 });
+  const skin = new MeshStandardMaterial({ color: look.skin ?? '#E8B08D', roughness: 0.66 });
 
   const root = new Group();
   const hips = new Group();
@@ -67,22 +70,24 @@ export function createFigure(): Figure {
   addMesh(chest, new SphereGeometry(0.105, 24, 16), hoodie, [0, 0.44, -0.105], [1.05, 0.95, 0.55]);
   addMesh(chest, new CylinderGeometry(0.05, 0.056, 0.12, 20), skin, [0, 0.53, 0]);
 
-  const head = createHead(skin);
+  const head = createHead(skin, look.hair);
   head.group.position.y = 0.565;
   chest.add(head.group);
 
   // Lanyard: two straps that meet at the badge, which swings from there.
-  for (const x of [-1, 1]) {
-    addMesh(chest, new CapsuleGeometry(0.0065, 0.215, 4, 8), cobalt, [x * 0.036, 0.345, 0.139], [1, 1, 0.5], [-0.12, 0, x * -0.31]);
-  }
   const badge = new Group();
   badge.position.set(0, 0.24, 0.152);
   chest.add(badge);
-  addMesh(badge, new RoundedBoxGeometry(0.086, 0.112, 0.008, 3, 0.004), new MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.4 }), [0, -0.07, 0]);
-  addMesh(badge, new RoundedBoxGeometry(0.05, 0.007, 0.004, 2, 0.002), cobalt, [0, -0.112, 0.004]);
-  const photo = new TextureLoader().load('/avatar.webp');
-  photo.colorSpace = SRGBColorSpace;
-  addMesh(badge, new CircleGeometry(0.029, 32), new MeshStandardMaterial({ map: photo, roughness: 0.5 }), [0, -0.062, 0.0046]);
+  if (look.badge ?? true) {
+    for (const x of [-1, 1]) {
+      addMesh(chest, new CapsuleGeometry(0.0065, 0.215, 4, 8), cobalt, [x * 0.036, 0.345, 0.139], [1, 1, 0.5], [-0.12, 0, x * -0.31]);
+    }
+    addMesh(badge, new RoundedBoxGeometry(0.086, 0.112, 0.008, 3, 0.004), new MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.4 }), [0, -0.07, 0]);
+    addMesh(badge, new RoundedBoxGeometry(0.05, 0.007, 0.004, 2, 0.002), cobalt, [0, -0.112, 0.004]);
+    const photo = new TextureLoader().load('/avatar.webp');
+    photo.colorSpace = SRGBColorSpace;
+    addMesh(badge, new CircleGeometry(0.029, 32), new MeshStandardMaterial({ map: photo, roughness: 0.5 }), [0, -0.062, 0.0046]);
+  }
 
   const arm = (side: number): Limb => {
     const limb = createLimb(0.265, 0.24);

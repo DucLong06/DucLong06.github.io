@@ -116,6 +116,24 @@ export const STRINGS = {
     contact_copy:        'Copy address',
     contact_copied:      'Copied',
 
+    // Story scenes: one caption line each, and what the button does
+    scene_csoc:           'Every prompt is scanned. Attacks stop here.',
+    scene_csoc_do:        'Send an attack wave',
+    scene_review:         'A bot reviews every merge request for bugs.',
+    scene_review_do:      'Next merge request',
+    scene_rag:            'Questions find their documents, then an answer.',
+    scene_rag_do:         'Ask another',
+    scene_blacklist:      'Crawlers clear bad domains from the network.',
+    scene_blacklist_do:   'Infect a node',
+    scene_ocr:            '2020 to 2023: handwriting in, digital text out.',
+    scene_ocr_do:         'Scan another page',
+    scene_research:       'Row times column, until the network comes alive.',
+    scene_research_do:    'Train again',
+    scene_contact:        'This envelope goes straight to my inbox.',
+    scene_contact_do:     'Email me',
+    scene_pause:          'Pause',
+    scene_play:           'Play',
+
     // Quantum HUD panels (3D scene)
     panel_about_eyebrow:        'Identity',
     panel_exp_eyebrow:          'Experience',
@@ -278,6 +296,24 @@ export const STRINGS = {
     projects_stars:      'sao',
     contact_copy:        'Sao chép địa chỉ',
     contact_copied:      'Đã sao chép',
+
+    // Story scenes: one caption line each, and what the button does
+    scene_csoc:           'Mọi prompt đều được quét, tấn công dừng ở đây.',
+    scene_csoc_do:        'Thả một đợt tấn công',
+    scene_review:         'Bot review từng merge request để bắt lỗi.',
+    scene_review_do:      'Merge request tiếp theo',
+    scene_rag:            'Câu hỏi tìm đúng tài liệu, rồi thành câu trả lời.',
+    scene_rag_do:         'Hỏi câu khác',
+    scene_blacklist:      'Crawler gỡ tên miền độc hại khỏi mạng.',
+    scene_blacklist_do:   'Lây nhiễm một nút',
+    scene_ocr:            '2020 đến 2023: chữ viết tay vào, văn bản số ra.',
+    scene_ocr_do:         'Quét trang khác',
+    scene_research:       'Hàng nhân cột, đến khi mạng nơ-ron sống dậy.',
+    scene_research_do:    'Huấn luyện lại',
+    scene_contact:        'Phong bì này gửi thẳng đến hộp thư của tôi.',
+    scene_contact_do:     'Gửi email',
+    scene_pause:          'Tạm dừng',
+    scene_play:           'Chạy tiếp',
 
     // Quantum HUD panels (3D scene)
     panel_about_eyebrow:        'Hồ sơ',
