@@ -1,6 +1,6 @@
 /**
  * cart.ts — the launch cart Long pushes: a tipping bed on four wheels and a push
- * bar, on two rails that end in a buffer.
+ * bar, on a short track from a stop block to a buffer.
  */
 import { CylinderGeometry, Group, Mesh } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -39,6 +39,9 @@ export function createCart({ colors, blob }: StationKit, bar: number) {
   const rails = new Group();
   for (const z of [0.82, 1.58]) block(rails, frame, [1.55, 0.03, 0.05], [bar + 0.62, 0.015, z], 0.01);
   block(rails, metal, [0.08, 0.2, 0.92], [bar + 1.36, 0.1, 1.2], 0.02);
+  // Sleepers and a stop block on each rail give the track a beginning; nothing crosses where Long steps.
+  for (const x of [-0.04, 0.34, 0.72, 1.1]) block(rails, frame, [0.09, 0.014, 0.92], [bar + x, 0.007, 1.2], 0.006);
+  for (const z of [0.82, 1.58]) block(rails, metal, [0.13, 0.085, 0.11], [bar - 0.165, 0.042, z], 0.035);
   group.add(bake(rails));
 
   const cart = new Group();

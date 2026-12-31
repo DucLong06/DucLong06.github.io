@@ -62,11 +62,13 @@ export function createNet({ colors }: StationKit, graph: Graph, plan: Plan, area
       void main() {
         float d = 9.0;
         for (int i = 0; i < ${SPOTS}; i++) if (uSpot[i].z > 0.0) d = min(d, distance(vAt, uSpot[i].xy) - uSpot[i].z);
+        // Held inside a rounded rectangle, so the rim runs along the border and no disc is sliced off.
+        vec2 q = abs(vAt - (uEnd.xz + uEnd.yw) * 0.5) - (uEnd.yw - uEnd.xz) * 0.5 + 0.3;
+        d = max(d, length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.3);
         float inside = smoothstep(0.02, -0.02, d);
         float rim = smoothstep(0.04, 0.0, abs(d));
         float soft = exp(-max(d, 0.0) * 12.0);
         float a = max(inside * 0.4, rim * 0.95) + (1.0 - inside) * soft * 0.18;
-        a *= step(uEnd.x, vAt.x) * step(vAt.x, uEnd.y) * step(uEnd.z, vAt.y) * step(vAt.y, uEnd.w);
         gl_FragColor = vec4(mix(uColor, uRim, rim), a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
