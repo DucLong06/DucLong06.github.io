@@ -44,8 +44,9 @@ export function createScroll(ids: string[]) {
     free(rects: Rect[], width: number, height: number, compact: boolean, bare: boolean) {
       const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
       sections.forEach(({ panel, pin }, i) => {
-        if (panel?.querySelector('details[open]')) return;
         const rect = rects[i];
+        // An open panel keeps the picture where it was, once there has been one.
+        if (rect.width > 1 && panel?.querySelector('details[open]')) return;
         if (bare) { Object.assign(rect, { x: 12, y: 12, width: width - 24, height: height - 24 }); return; }
         const full = { x: 24, y: nav + 24, width: width - 48, height: innerHeight - nav - 48 };
         Object.assign(rect, full);

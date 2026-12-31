@@ -42,9 +42,11 @@ interface Options {
   alive: () => boolean;
   /** a station has arrived */
   arrived: () => void;
+  /** a station's code cannot be fetched at all */
+  lost: () => void;
 }
 
-export function createRoster({ renderer, scene, camera, walker, colors, blob, compact, alive, arrived }: Options) {
+export function createRoster({ renderer, scene, camera, walker, colors, blob, compact, alive, arrived, lost }: Options) {
   const lowMemory = ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
   /** world to station space */
   const toStation = PLACES.map((place) => new Matrix4().makeRotationY(place.heading).setPosition(place.x, 0, place.z).invert());
@@ -74,12 +76,25 @@ export function createRoster({ renderer, scene, camera, walker, colors, blob, co
       palmTurn: (side, out) => walker.actor.palmTurn(side, out).premultiply(unturn[i]),
     },
   });
+  // A chunk can miss once; some browsers keep the failure for the whole page, so only a few tries.
+  const fetchStation = async (i: number) => {
+    for (let attempt = 1; ; attempt++) {
+      try { return await PLACES[i].load(); } catch (error) {
+        if (attempt === 3 || !alive()) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+      }
+    }
+  };
   const load = async (i: number) => {
     loading = true;
     const wide = compact();
     try {
       // Stations draw letters into textures, so the site's fonts have to be there first.
-      const [{ create }] = await Promise.all([PLACES[i].load(), ...['Mona Sans', 'JetBrains Mono'].map((name) => document.fonts.load(`600 64px "${name} Variable"`))]);
+      // A blocked or missing font only changes the letters, so it must not cost the station.
+      const [{ create }] = await Promise.all([
+        fetchStation(i).catch((error) => { lost(); throw error; }),
+        ...['Mona Sans', 'JetBrains Mono'].map((name) => document.fonts.load(`600 64px "${name} Variable"`).catch(() => {})),
+      ]);
       const station = create(kitFor(i));
       station.root.position.set(PLACES[i].x, 0, PLACES[i].z);
       station.root.rotation.y = PLACES[i].heading;

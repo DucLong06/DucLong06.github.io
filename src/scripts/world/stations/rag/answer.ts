@@ -76,7 +76,8 @@ export function createAnswer({ colors, blob, random }: StationKit, neighbours: V
   const answerMap = drawn(520, 340, (c) => {
     c.fillStyle = colors.paper;
     c.beginPath();
-    c.roundRect(0, 0, 520, 340, 24);
+    if (c.roundRect) c.roundRect(0, 0, 520, 340, 24);
+    else c.rect(0, 0, 520, 340); // Safari below 16
     c.fill();
     c.fillStyle = colors.cobalt;
     c.beginPath();

@@ -24,6 +24,8 @@ const { lang } = Astro.props;
 <script is:inline>
   if (!navigator.connection?.saveData && !(navigator.deviceMemory < 3)) {
     document.documentElement.dataset.world = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'pending';
+    // If scripts/world.ts never runs, nothing else would take the page out of pending.
+    window.worldBoot = setTimeout(() => delete document.documentElement.dataset.world, 8000);
   }
 </script>
 <Nav lang={lang} />

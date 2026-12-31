@@ -109,6 +109,7 @@ export async function startWorld(): Promise<void> {
     compact: () => compact,
     alive: () => alive,
     arrived: () => frameShots(started),
+    lost: () => giveUp(),
   });
   const { stations, failed, toStation, fail } = roster;
 
@@ -262,6 +263,7 @@ export async function startWorld(): Promise<void> {
     paused = !paused;
     const label = paused ? button.dataset.play : button.dataset.pause;
     if (label) button.textContent = label;
+    button.toggleAttribute('data-paused', paused);
     dirty = 2;
   }, { signal: stop.signal });
   const observer = new ResizeObserver(() => { if (started) layout(); });
@@ -285,6 +287,9 @@ export async function startWorld(): Promise<void> {
 
   /** Back to the flat page, at the same place. */
   function giveUp(): void {
+    if (!alive) return;
+    // Before the world has started nothing has measured the page since it was built.
+    scroll.measure();
     const section = scroll.sections[Math.min(Math.floor(scroll.at(scrollY) / 2 + 0.25), PLACES.length - 1)].element;
     alive = false;
     cancelAnimationFrame(raf);
@@ -300,9 +305,10 @@ export async function startWorld(): Promise<void> {
     delete root.dataset.world;
     section.scrollIntoView({ behavior: 'instant' });
   }
-  canvas.addEventListener('webglcontextlost', () => { if (alive) giveUp(); });
+  canvas.addEventListener('webglcontextlost', giveUp);
 
   await quality.apply();
+  if (!alive) return; // the context was lost meanwhile: no loop on the flat page
   width = canvas.clientWidth;
   height = canvas.clientHeight;
   resize();
@@ -323,5 +329,6 @@ export async function startWorld(): Promise<void> {
     });
   }
   last = performance.now();
+  cancelAnimationFrame(raf); // coming back to the tab during the await has already started a loop
   if (!document.hidden) raf = requestAnimationFrame(tick);
 }
