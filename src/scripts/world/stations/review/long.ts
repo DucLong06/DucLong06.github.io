@@ -9,7 +9,7 @@ import { phase, reach, ring, route, spring, turnTo } from '../../motion';
 import type { Direction } from '../../types';
 import { AT, cardX, onCard, readAt, BAD, lineH } from './timeline';
 
-export const PIVOT = new Vector3(-2.2, 0, 0.95);
+export const PIVOT = new Vector3(-2.72, 0, 0.92);
 export const BIN = new Vector3(-1.36, 0, 1.3);
 export const TURN_CATCH = 0.5;
 export const TURN_BIN = -0.5;
@@ -24,7 +24,9 @@ export const FIVE_N = new Vector3(0.82, 0, -0.57).normalize();
 export const leverAngle = (t: number): number => -0.34 + 0.68 * (reach(phase(t, AT.pull, 1.2)) - spring(t - 1.55, 2.2, 0.35)) + ring(t - 1.2, 0.07, 4, 9);
 
 const walk = route([
-  { t: 0, x: -2.45, z: 0.75, heading: 0.7 }, { t: 5.4, x: -2.45, z: 0.75, heading: 0.7 },
+  { t: 0, x: -2.45, z: 0.75, heading: 0.7 }, { t: 1.4, x: -2.45, z: 0.75, heading: 0.7 },
+  // Once it is pulled he steps back, clear of the card he is about to read.
+  { t: 2.05, x: -2.6, z: 0.72, heading: 0.8 }, { t: 5.4, x: -2.6, z: 0.72, heading: 0.8 },
   { t: 6.1, x: -1.85, z: 0.52 }, { t: 7.0, x: -1.0, z: 0.85, heading: 0.5 },
   { t: 10.3, x: -1.0, z: 0.85, heading: 0.5 }, { t: 11.7, x: 0.95, z: 0.85, heading: 1.15 },
   { t: 16, x: 0.95, z: 0.85, heading: 1.15 },
@@ -33,7 +35,7 @@ const walk = route([
 const up = new Vector3(0, 1, 0);
 const goals: HandGoal[] = [0, 1].map(() => ({ at: new Vector3(), turn: handRotation(1, new Vector3(0, -1, 0), new Vector3(0, 0, 1)), speed: Infinity }));
 const turns = {
-  lever: handRotation(1, new Vector3(0, -1, 0), new Vector3(0.45, 0, 0.9)),
+  lever: handRotation(-1, new Vector3(0, -1, 0), new Vector3(-0.45, 0, 0.9)),
   cup: [TURN_CATCH, TURN_BIN].map((h) => [-1, 1].map((side) => handRotation(side, up, new Vector3(Math.sin(h), 0, Math.cos(h))))),
   five: handRotation(1, FIVE_N, up),
 };
@@ -76,7 +78,7 @@ export function directLong(t: number, out: Direction, grip: (angle: number, to: 
   if (t < 2.1) {
     const w = on(t, 0.05, 0.55, 1.45, 1.95);
     grip(leverAngle(t), palm).y += 0.07 + 0.08 * (1 - w);
-    toPalm(out, 1, palm, turns.lever, w, on(t, 0.4, 0.6, 1.35, 1.5));
+    toPalm(out, 0, palm, turns.lever, w, on(t, 0.4, 0.6, 1.35, 1.5));
     out.lean = 0.16 * w - 0.1 * on(t, 0.7, 1.2, 1.4, 1.8);
   }
   // 2. He reads along with the beam, chin in hand, then recoils at the fault.

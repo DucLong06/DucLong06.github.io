@@ -1,5 +1,5 @@
-/** stamp.ts — the heavy press: a hood that falls over the card and lifts to show what it left. */
-import { CylinderGeometry, Group, Mesh, RingGeometry } from 'three';
+/** stamp.ts — the heavy press: a rubber stamp that falls on the card and lifts to show what it left. */
+import { CylinderGeometry, Group, LatheGeometry, Mesh, RingGeometry, SphereGeometry, Vector2 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { addMesh } from '../../../stage/add-mesh';
 import { phase, reach, ring } from '../../motion';
@@ -35,19 +35,28 @@ export function createStamp({ colors, blob }: StationKit) {
   group.add(shadow);
   bake(group);
 
+  // Crosshead on the arm that the plunger and guide rods run through.
+  const yoke = new Group();
+  block(yoke, heavy, [0.76, 0.14, 0.38], [X, 3.86, -0.09], 0.045);
+  group.add(yoke);
+
+  // A giant rubber stamp in front of the card: ball grip, waisted neck, block and pad.
   const head = new Group();
   head.userData.live = true;
   head.position.x = X;
-  block(head, heavy, [1.06, 0.24, 0.52], [0, 0.12, -0.2], 0.06);
-  block(head, cobalt, [1.08, 0.06, 0.54], [0, 0.11, -0.2], 0.02);
-  block(head, metal, [0.94, 0.74, 0.06], [0, -0.33, 0.045], 0.028);       // front die
-  block(head, heavy, [0.94, 0.6, 0.05], [0, -0.26, -0.43], 0.022);        // back die
-  block(head, cobalt, [0.74, 0.5, 0.016], [0, -0.34, 0.082], 0.012);
-  block(head, glow(colors.accent, 1.5), [0.86, 0.022, 0.012], [0, -0.68, 0.08], 0);
-  const bolt = new CylinderGeometry(0.028, 0.028, 0.025, 16).rotateX(Math.PI / 2);
-  for (const x of [-0.42, 0.42]) for (const y of [-0.03, -0.62]) addMesh(head, bolt, heavy, [x, y, 0.085]);
+  const neck = new LatheGeometry([[0.16, 0], [0.085, 0.07], [0.068, 0.16], [0.1, 0.26]].map(([r, y]) => new Vector2(r, y)), 40);
+  addMesh(head, new SphereGeometry(0.135, 32, 24), cobalt, [0, -0.17, 0.08]);
+  addMesh(head, neck, metal, [0, -0.51, 0.08]);
+  block(head, metal, [0.72, 0.15, 0.22], [0, -0.575, 0.08], 0.05);
+  block(head, heavy, [0.76, 0.05, 0.25], [0, -0.67, 0.08], 0.018);
+  block(head, cobalt, [0.72, 0.045, 0.22], [0, -0.715, 0.08], 0.012);   // the inked rubber
   bake(head);
-  const rod = addMesh(group, new CylinderGeometry(0.07, 0.07, 1, 24), metal);
+  // They stretch from the stamp up into the crosshead: [x, radius, where they end on the head].
+  const rods = ([[0, 0.055, -0.06], [-0.3, 0.026, -0.51], [0.3, 0.026, -0.51]] as const).map(([x, r, foot]) => {
+    const rod = addMesh(group, new CylinderGeometry(r, r, 1, 20), metal);
+    rod.position.set(X + x, 0, 0.06);
+    return { rod, foot };
+  });
   group.add(head);
 
   const dust = new Mesh(new RingGeometry(0.8, 1, 48).rotateX(-Math.PI / 2), glow(colors.shell, 1, 0.5));
@@ -61,9 +70,11 @@ export function createStamp({ colors, blob }: StationKit) {
     group,
     update(t: number) {
       head.position.y = DOWN + height(t) - press(t);
-      const top = head.position.y + 0.22;
-      rod.scale.y = Math.max(0.05, 3.9 - top);
-      rod.position.set(X, top + rod.scale.y / 2, -0.19);
+      for (const { rod, foot } of rods) {
+        const top = head.position.y + foot;
+        rod.scale.y = Math.max(0.05, 3.86 - top);
+        rod.position.y = top + rod.scale.y / 2;
+      }
       const s = t - AT.stamp;
       const live = s > 0 && s < 0.6;
       dust.visible = live;
