@@ -11,7 +11,7 @@ import { coast, G, phase, reach } from '../../motion';
 import { glow, Instances } from '../../shapes';
 import type { StationKit } from '../../types';
 import {
-  ATTACKS, attackAt, ATTACK_SPEED, CLEAN_SPEED, CROSSINGS, DISGUISE_X, HIT_X, IMPACT, LANES, LOOP, START, type Attack,
+  above, ATTACKS, attackAt, CLEAN_SPEED, CROSSINGS, DISGUISE_X, ENTRY, FLIGHT, HIT_X, IMPACT, LANES, LOOP, SCANNED, type Attack,
 } from './timeline';
 
 const SHARDS = 42;
@@ -61,7 +61,6 @@ export function createTraffic({ colors, random }: StationKit, targets: Vector3[]
   const core = new Instances(new SphereGeometry(0.125, 16, 12), glow(colors.stop, 2.4), 3);
   const beads = new Instances(new SphereGeometry(0.1, 12, 8), glow(colors.stop, 1.7, 0.45), 3 * GHOSTS);
   const disguise = new Mesh(capsule, lit(colors.accent, 0.55));
-  disguise.scale.setScalar(1.35);
   const scan = new Mesh(new TorusGeometry(0.34, 0.016, 8, 40), glow(colors.accent, 2));
   scan.rotation.y = Math.PI / 2;
   const shards = new Instances(new TetrahedronGeometry(0.085), lit(colors.stop, 0.5), SHARDS);
@@ -72,13 +71,14 @@ export function createTraffic({ colors, random }: StationKit, targets: Vector3[]
 
   // Each shard keeps its own speed and spin, thrown back the way the attack came.
   const bits = Array.from({ length: SHARDS }, () => ({
-    speed: new Vector3(-(0.5 + random() * 3), -0.6 + random() * 3.4, (random() - 0.5) * 1.8),
+    speed: new Vector3(-(0.3 + random() * 1.7), -0.6 + random() * 3.4, (random() - 0.5) * 1.8),
     nudge: new Vector3(0, (random() - 0.5) * 0.3, (random() - 0.5) * 0.3),
     axis: new Vector3(random() - 0.5, random() - 0.5, random() - 0.5).normalize(),
     size: 0.55 + random() * 0.85,
   }));
 
   const at = new Vector3();
+  const tail = new Vector3();
   const size = new Vector3();
   const turn = new Quaternion();
   const axis = new Vector3(0.4, 0.3, 1).normalize();
@@ -109,23 +109,30 @@ export function createTraffic({ colors, random }: StationKit, targets: Vector3[]
       const one = list[a];
       const flying = !!one && attackAt(one, s, at);
       const hidden = disguised && flying && at.x < DISGUISE_X;
-      const grow = flying && !hidden ? one.size * (1 + Math.sin(time * 14) * 0.05) : 0;
-      if (hidden) { disguise.visible = true; disguise.position.copy(at); }
+      // it swells out of nothing over its first quarter second, so the eye catches where it comes from
+      const born = flying ? reach((s - 0.9 - one.delay) / 0.25) : 0;
+      const grow = flying && !hidden ? one.size * born * (1 + Math.sin(time * 14) * 0.05) : 0;
+      if (hidden) {
+        disguise.visible = true;
+        disguise.position.copy(at);
+        disguise.scale.setScalar(1.35 * born);
+        const u = (s - 0.9) / FLIGHT;
+        disguise.rotation.z = Math.atan((-2 * ENTRY.rise * (1 - u)) / (HIT_X - ENTRY.x));
+      }
       turn.setFromAxisAngle(axis, time * 5 + a);
       threat.put(a, at, turn, grow);
       core.put(a, at, null, grow);
       for (let g = 0; g < GHOSTS; g++) {
-        const x = at.x;
-        at.x -= (g + 1) * 0.13;
-        beads.put(a * GHOSTS + g, at, null, grow * (1 - (g + 1) / (GHOSTS + 1)));
-        at.x = x;
+        // where it was a moment ago, so the trail follows the curve
+        const was = grow > 0 && attackAt(one, s - (g + 1) * 0.06, tail);
+        beads.put(a * GHOSTS + g, was ? tail : at, null, was ? grow * (1 - (g + 1) / (GHOSTS + 1)) : 0);
       }
     }
     if (disguised && s > 0.9 && s < 2) {
       // The scan ring that unmasks it, flashing as it passes.
       scan.visible = true;
-      scan.position.set(DISGUISE_X, list[0].y, list[0].z);
-      const passed = s - 0.9 - (DISGUISE_X - START.x) / ATTACK_SPEED;
+      scan.position.set(DISGUISE_X, list[0].y + above(SCANNED), list[0].z);
+      const passed = s - 0.9 - SCANNED * FLIGHT;
       scan.scale.setScalar(1 + (passed > 0 ? Math.exp(-passed * 8) * 0.5 : 0));
     }
   };

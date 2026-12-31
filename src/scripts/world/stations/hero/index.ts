@@ -21,12 +21,12 @@ const FINGERS = new Vector3(-0.45, -0.25, 0.86).normalize();
 const STOP_PALM = handRotation(-1, new Vector3(-0.85, 0, 0.5), new Vector3(0, 1, 0));
 
 const WIDE: Shot[] = [
-  { at: 0, view: { center: [0.5, 1.28, 0], width: 3.9, height: 2.85, yaw: -0.44, pitch: 0.1 } },
-  { at: 0.6, view: { center: [1.15, 1.05, 0], width: 3.2, height: 2.6, yaw: -0.36, pitch: 0.12 } },
+  { at: 0, view: { center: [0.15, 1.28, 0], width: 4.4, height: 2.85, yaw: -0.44, pitch: 0.1 } },
+  { at: 0.6, view: { center: [0.65, 1.05, 0], width: 3.7, height: 2.6, yaw: -0.36, pitch: 0.12 } },
   { at: 1, view: { center: [1.2, 1.15, 0.3], width: 3.8, height: 2.9, yaw: -0.24, pitch: 0.12 } },
 ];
 const PHONE: Shot[] = [
-  { at: 0, view: { center: [0.3, 1.25, 0], width: 3.1, height: 2.75, yaw: -0.5, pitch: 0.12 } },
+  { at: 0, view: { center: [0.1, 1.25, 0], width: 3.5, height: 2.75, yaw: -0.5, pitch: 0.12 } },
   { at: 0.6, view: { center: [0.9, 1.05, 0], width: 2.6, height: 2.4, yaw: -0.3, pitch: 0.12 } },
   { at: 1, view: { center: [0.3, 1.25, 0], width: 3.1, height: 2.75, yaw: -0.4, pitch: 0.12 } },
 ];
