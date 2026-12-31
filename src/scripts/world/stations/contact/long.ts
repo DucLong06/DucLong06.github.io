@@ -133,7 +133,7 @@ export function createLong({ letter, flight, flat, centre, forward, across, aim,
   return {
     foldAt,
     planeTurn,
-    direct({ p }: Frame, out: Direction) {
+    direct({ p, eye }: Frame, out: Direction) {
       out.at.copy(FEET);
       out.heading = heading(p);
       work(Math.min(p, PICK));
@@ -164,7 +164,7 @@ export function createLong({ letter, flight, flat, centre, forward, across, aim,
       else if (p < 0.49) out.look.copy(shown);
       else if (p < RELEASE) out.look.copy(FEET).addScaledVector(aim, 4).setY(1.9);
       else if (p < 0.83) flight.at(p, out.look);
-      else out.look.set(-0.2, 1.5, 5);
+      else out.look.copy(eye);
       out.mood = p > 0.52 && p < 0.6 ? 'alert' : p > 0.84 ? 'glad' : 'calm';
       out.wave = p > 0.89;
       out.nod = p > 0.455 && p < 0.485;
