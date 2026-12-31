@@ -166,7 +166,8 @@ export function createActor(figure: Figure, random: () => number = Math.random):
       if (nextBlink < 0) { blink = 1; nextBlink = 1.8 + random() * 3.6; }
       blink = Math.max(0, blink - dt * 6.5);
       smile = damp(smile, waving || glad || nod > 0.1 ? 1 : alert ? 0 : 0.6, 7, ease);
-      brow = damp(brow, alert ? -1 : waving || glad ? 1 : 0, 9, ease);
+      // Seen from above, level brows make a scowl, so looking down raises them.
+      brow = damp(brow, alert ? -1 : waving || glad ? 1 : clamp(pitch * 2.5, 0, 1), 9, ease);
       head.express({ gazeX: clamp(yaw * 0.55 + (wantedYaw - yaw) * 2, -1, 1), gazeY: clamp(-pitch - (wantedPitch - pitch) * 2, -1, 1), blink: Math.sin(blink * Math.PI), smile, brow });
 
       // Arms: a wave wins, walking swings, then the goal, else they hang.

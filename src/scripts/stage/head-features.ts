@@ -114,7 +114,7 @@ function addBrow(builder: Builder, side: number, face: Face, paint: Palette): vo
     const thick = 0.0163 * (0.2 + 0.8 * cap) * (1 - 0.6 * smoothstep(u, 0.58, 1));
     // Up gently to a low arch two thirds along, then down into the tail.
     const line = 0.0462 + 0.0036 * Math.sin(Math.min(1, u / 0.66) * Math.PI / 2) - 0.005 * smoothstep(u, 0.66, 1)
-      + face.up * 0.0065 - face.down * (0.005 * (1 - u) - 0.0005);
+      + face.up * (0.0125 - 0.0095 * u) - face.down * (0.005 * (1 - u) - 0.0005);
     const x = side * (0.019 + 0.068 * u);
     const y = line + (v - 0.5) * thick;
     return [x, y, front(x, y, face) + 0.0004 + 0.0024 * Math.sin(Math.PI * v) ** 0.6];
@@ -130,7 +130,7 @@ function addMouth(builder: Builder, face: Face, paint: Palette): void {
   const open = face.grin;
   const half = lerp(0.041 + face.smile * 0.002, 0.057, open);
   // Nearly straight when calm; in a grin the corners are only a little higher.
-  const bend = (s: number) => -0.0732 + lerp(face.smile * 0.0042, 0.0064, open) * s * s;
+  const bend = (s: number) => -0.0732 + lerp(face.smile * 0.0068, 0.0064, open) * s * s;
   const full = (s: number, power: number) => Math.max(0, 1 - Math.abs(s) ** 2) ** power;
   // Wide, flat and round: deepest over the whole middle.
   const wide = (s: number) => Math.max(0, 1 - Math.abs(s) ** 2.8) ** 0.85;
