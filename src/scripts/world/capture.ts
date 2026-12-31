@@ -22,7 +22,7 @@ export function readCapture(): Capture | null {
   const bare = query.has('bare');
   if (bare) {
     const style = document.createElement('style');
-    style.textContent = 'body > :not(canvas) { visibility: hidden !important; }';
+    style.textContent = 'html { scrollbar-gutter: auto !important; } body > :not(canvas) { visibility: hidden !important; }';
     document.head.append(style);
   }
   return { station, p: number('p'), time: number('t') ?? STILL_TIME, bare };
