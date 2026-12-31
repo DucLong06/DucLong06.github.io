@@ -38,13 +38,15 @@ export const create: CreateStation = (kit) => {
   });
   const first = view(0, kit.compact ? 0.12 : 0.28, 1.04);
   const heads = view(2, 0, kit.compact ? 0.86 : 0.92);
-  const last = view(3, kit.compact ? 0.2 : 0.36, 1.05);
+  // The last one is framed tighter on its right, so the rack of the one before stays out.
+  const last = { ...view(3), center: [AT[3] - 0.26, 1.13, 0.1] as [number, number, number], width: 2.18, height: 1.95 };
   const shots: Shot[] = [
     { at: 0, view: first }, { at: 0.215, view: first },
     { at: 0.285, view: view(1) }, { at: 0.465, view: view(1) },
     { at: 0.535, view: heads }, { at: 0.715, view: heads },
-    { at: 0.785, view: view(3) }, { at: 0.9, view: view(3) },
-    { at: 0.94, view: last }, { at: 1, view: last },
+    { at: 0.785, view: last }, { at: 0.965, view: last },
+    // a step aside as he comes forward to leave
+    { at: 1, view: kit.compact ? last : { ...last, center: [AT[3] - 0.42, 1.13, 0.1], width: 2.35 } },
   ];
 
   const walk = route([
@@ -58,10 +60,11 @@ export const create: CreateStation = (kit) => {
     { t: 0.522, x: 0.34, z: 0.48, heading: 1.9 },
     { t: 0.716, x: 0.34, z: 0.48, heading: 1.9 },
     { t: 0.735, x: 0.4, z: 1.3 },
-    { t: 0.762, x: 2.79, z: 1.05, heading: 1.35 },
-    { t: 0.898, x: 2.79, z: 1.05, heading: 1.35 },
-    { t: 0.916, x: 3.3, z: 1.02, heading: 2.3 },
-    { t: 0.958, x: 3.3, z: 1.02, heading: 2.3 },
+    // Up to the left side of the last one, where the first book and the cup are.
+    { t: 0.752, x: 2.4, z: 1.2 },
+    { t: 0.767, x: 2.58, z: 0.55, heading: 0.6 },
+    { t: 0.962, x: 2.58, z: 0.55, heading: 0.6 },
+    { t: 0.98, x: 2.62, z: 1.2 },
     { t: 1, x: 2.8, z: 1.25, heading: 0 },
   ].map((point) => ({ ...point, t: point.t * 20 })));   // route() reads its pace in seconds
 
