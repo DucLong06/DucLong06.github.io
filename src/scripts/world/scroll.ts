@@ -48,13 +48,15 @@ export function createScroll(ids: string[]) {
         // An open panel keeps the picture where it was, once there has been one.
         if (rect.width > 1 && panel?.querySelector('details[open]')) return;
         if (bare) { Object.assign(rect, { x: 12, y: 12, width: width - 24, height: height - 24 }); return; }
-        const full = { x: 24, y: nav + 24, width: width - 48, height: innerHeight - nav - 48 };
+        const gap = compact ? 12 : 24;
+        const full = { x: gap, y: nav + gap, width: width - 2 * gap, height: innerHeight - nav - 2 * gap };
         Object.assign(rect, full);
         const box = panel?.getBoundingClientRect();
         if (!box?.width || !box.height) return;
         const top = box.top - pin.getBoundingClientRect().top;
-        if (compact) Object.assign(rect, { x: 12, y: nav + 8, width: width - 24, height: top - nav - 16 });
-        else Object.assign(rect, { x: box.right + 24, width: width - box.right - 48 });
+        // A panel as wide as the screen lies under the picture, any other stands beside it.
+        if (box.width > width * 0.6) Object.assign(rect, { y: nav + 8, height: top - nav - 16 });
+        else Object.assign(rect, { x: box.right + gap, width: width - box.right - 2 * gap });
         if (rect.width < 160 || rect.height < 160) Object.assign(rect, full);
       });
     },

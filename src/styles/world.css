@@ -77,9 +77,14 @@ main, footer { position: relative; z-index: 1; } /* above the canvas, which sits
 }
 
 @media (max-width: 900px) {
-  [data-world] .station__pin { align-items: flex-end; padding: 0 12px calc(12px + env(safe-area-inset-bottom)); }
-  [data-world] .panel { width: 100%; max-height: 48svh; padding: 1.125rem 1.25rem; }
+  [data-world] :is(.station, #hero) .station__pin { align-items: flex-end; padding: 0 12px calc(12px + env(safe-area-inset-bottom)); }
+  [data-world] .panel { width: 100%; max-height: 52svh; padding: 1.125rem 1.25rem; background: var(--bg); }
   [data-world] .panel:has(details[open]) { max-height: 78svh; }
+}
+/* A phone on its side has no height to share, so the panel stands beside the picture. */
+@media (max-height: 500px) and (orientation: landscape) {
+  [data-world] :is(.station, #hero) .station__pin { align-items: center; padding: var(--nav-h) max(12px, env(safe-area-inset-left)) 0; }
+  [data-world] .panel, [data-world] .panel:has(details[open]) { width: 44%; margin-inline: 0; max-height: calc(100svh - var(--nav-h) - 16px); }
 }
 
 /* ─── Type ──────────────────────────────────────────────────────────────────── */
@@ -123,8 +128,8 @@ main, footer { position: relative; z-index: 1; } /* above the canvas, which sits
   [data-world] #hero .actions { margin-top: 0.75rem; }
 }
 
-/* A phone's sheet has 48svh: the same hierarchy, one step smaller. */
-@media (max-width: 640px) {
+/* A phone's sheet has 52svh at most: the same hierarchy, one step smaller. */
+@media (max-width: 640px), (max-height: 500px) and (orientation: landscape) {
   [data-world] .panel h2, [data-world] .panel #rag-title, [data-world] .panel #blacklist-title, [data-world] .panel #ocr-title { font-size: 1.625rem; }
   [data-world] .panel .job h3 { font-size: 1.25rem; }
   [data-world] .panel h2 + .job { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; margin-top: 0.6rem; padding-top: 0.6rem; }
@@ -133,18 +138,26 @@ main, footer { position: relative; z-index: 1; } /* above the canvas, which sits
   [data-world] .panel article { margin-top: 0.5rem; }
   [data-world] .panel .venue-long { display: none; }
   [data-world] .panel > p:not(.figure), [data-world] .panel .job + p { margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.5; }
-  [data-world] .panel .figure { margin-top: 0.75rem; padding-top: 0.75rem; }
+  [data-world] .panel .figure { flex-wrap: nowrap; align-items: center; margin-top: 0.75rem; padding-top: 0.75rem; }
+  [data-world] .panel .figure strong { flex: none; }
   [data-world] .panel .figure strong { font-size: 2.25rem; }
   [data-world] .panel .actions { margin-top: 0.75rem; }
   [data-world] .panel .acts { margin-top: 0.25rem; }
   [data-world] .panel details { margin-top: 0.5rem; }
   [data-world] #hero .panel { padding-block: 0.875rem; }
   [data-world] .hero__name { line-height: 1.4; }
-  [data-world] .hero__statement { margin-top: 0.5rem; font-size: 7.6vw; }
+  [data-world] .hero__statement { margin-top: 0.5rem; font-size: min(7.4vw, 2rem); }
   [data-world] #hero .panel > p { margin-top: 0.4rem; line-height: 1.45; }
   [data-world] #hero .actions { margin-top: 0.6rem; }
   [data-world] #hero :is(.acts, details) { margin-top: 0; }
   [data-world] #hero details { margin-top: 0.25rem; }
+  [data-world='still'] #hero details { margin-top: 0.75rem; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  [data-world] .panel { padding-block: 0.75rem; }
+  [data-world] .panel h2, [data-world] .panel #rag-title, [data-world] .panel #blacklist-title, [data-world] .panel #ocr-title { font-size: 1.375rem; }
+  [data-world] .hero__statement { font-size: 1.5rem; }
 }
 
 /* ─── Controls ──────────────────────────────────────────────────────────────── */
@@ -155,6 +168,10 @@ main, footer { position: relative; z-index: 1; } /* above the canvas, which sits
 .acts { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.75rem; }
 .act { min-height: 44px; font-weight: 550; font-size: 0.9375rem; color: var(--accent); text-decoration: underline 1px var(--line-strong); text-underline-offset: 0.3em; }
 .act:hover, .act.is-hot { color: var(--text); text-decoration-color: currentColor; }
+@media (max-width: 380px) {
+  .panel .btn { padding-inline: 0.8rem; font-size: 0.9375rem; }
+  .actions .act { margin-left: 0; }
+}
 /* They only do something in 3D. Pending keeps their room so the panel does not jump. */
 html:not([data-world='3d']) .only3d { display: none; }
 html[data-world='pending'] .only3d { display: flex; visibility: hidden; }
@@ -182,6 +199,10 @@ html[data-world='pending'] .only3d { display: flex; visibility: hidden; }
 .notes p { margin-top: 0.4rem; }
 .notes a { text-decoration: underline; }
 
+@media (max-width: 900px) {
+  .panel details a, footer a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+}
+
 /* ─── Pause ─────────────────────────────────────────────────────────────────── */
 
 .world-pause {
@@ -203,7 +224,10 @@ html[data-world='pending'] .only3d { display: flex; visibility: hidden; }
 @media (min-width: 901px) {
   [data-world='3d'] footer .wrap { padding-right: calc(var(--gutter) + 7rem); } /* room for the button */
 }
-/* The sheet owns the bottom of a phone, so the button moves under the bar. */
+/* On a phone the picture has no room to spare: the button is an icon in the bar. */
 @media (max-width: 900px) {
-  .world-pause { top: calc(var(--nav-h) + 8px); right: 12px; bottom: auto; }
+  [data-world] .world-pause { position: static; display: flex; align-items: center; justify-content: center; flex: none; width: 44px; padding: 0; border: 0; background: none; font-size: 0; }
+  [data-world]:not([data-world='3d']) .world-pause { visibility: hidden; } /* keeps its room */
+  .world-pause::before { content: ''; width: 12px; height: 14px; border-inline: 4px solid; }
+  .world-pause[data-paused]::before { width: 13px; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 }

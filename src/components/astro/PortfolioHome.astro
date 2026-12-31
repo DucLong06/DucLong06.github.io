@@ -28,8 +28,9 @@ const { lang } = Astro.props;
     window.worldBoot = setTimeout(() => delete document.documentElement.dataset.world, 8000);
   }
 </script>
-<Nav lang={lang} />
-<button type="button" class="world-pause" data-world-pause data-pause={t('scene_pause', lang)} data-play={t('scene_play', lang)}>{t('scene_pause', lang)}</button>
+<Nav lang={lang}>
+  <button type="button" class="world-pause" data-world-pause data-pause={t('scene_pause', lang)} data-play={t('scene_play', lang)}>{t('scene_pause', lang)}</button>
+</Nav>
 <main id="main-content" tabindex="-1">
   <Hero lang={lang} />
   <About lang={lang} />

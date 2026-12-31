@@ -72,7 +72,7 @@ const newTab = { target: '_blank', rel: 'noopener noreferrer' };
   .featured a:global(.is-active) { border-top-color: var(--accent); }
   @media (max-width: 900px) {
     .featured { margin-top: 0.5rem; }
-    .featured a { padding-block: 0.55rem; }
+    .featured a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding-block: 0.4rem; }
     .featured h3 { font-size: 0.9375rem; }
     .featured p { display: none; }
   }

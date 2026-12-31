@@ -141,7 +141,7 @@ export const STRINGS = {
     about_more:          'Nơi ở, học vấn, trạng thái',
     review_text:         'Bot đọc từng merge request, tìm ra lỗi và gợi ý cách sửa. Độ chính xác trên 90% với lỗi bảo mật, trên hơn 5.000 repo.',
     review_more:         'Thêm về công việc ở FPT Telecom',
-    rag_title:           'Chatbot chăm sóc khách hàng',
+    rag_title:           'Chatbot chăm\u00a0sóc khách\u00a0hàng',
     rag_text:            'Câu hỏi tìm đến những tài liệu gần nhất, và chúng trở thành câu trả lời. Chatbot tư vấn các gói cước viễn thông.',
     rag_more:            'Công nghệ và địa chỉ',
     blacklist_text:      'Crawler đọc nguồn cảnh báo của cơ quan nhà nước gần như theo thời gian thực. Tên miền độc hại bị chặn trên toàn mạng cho người dùng FPT Telecom.',

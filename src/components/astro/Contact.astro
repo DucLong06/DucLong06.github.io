@@ -58,4 +58,7 @@ const hasCv = existsSync(`${process.cwd()}/public${cvFile}`);
   }
   .email:hover, .email:global(.is-hot) { border-bottom-color: currentColor; }
   .btn[hidden] { display: none; }
+  @media (max-width: 900px) {
+    .email { margin-top: 0.5rem; padding-top: 1rem; }
+  }
 </style>
