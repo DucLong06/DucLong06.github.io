@@ -1,4 +1,4 @@
-# Core identity — shown in BOTH the 2D site and the 3D island hero/contact popup.
+# Core identity — shown on the home page (hero, about, contact).
 # See docs/content-editing-guide.md. Bilingual fields need en + vi.
 
 name:                       # displayed name (hero + chrome)

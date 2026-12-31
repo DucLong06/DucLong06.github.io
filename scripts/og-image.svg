@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<!-- Source of public/og-image.png. Lettering is outlined Mona Sans; lanes come from src/lib/gateway-flow.ts. -->
+<!-- Source of public/og-image.png. Lettering is outlined Mona Sans. -->
 <path fill="#0F1012" d="M0 0H1200V630H0z"/>
 <defs><clipPath id="c2"><path d="M60 0H520V260H60z"/></clipPath><clipPath id="c7"><path d="M300 0H660V260H300z"/></clipPath><clipPath id="c12"><path d="M640 0H960V260H640z"/></clipPath><clipPath id="c18"><path d="M150 0H610V260H150z"/></clipPath><clipPath id="c23"><path d="M690 0H1130V260H690z"/></clipPath><clipPath id="c27"><path d="M430 0H820V260H430z"/></clipPath></defs>
 <g transform="translate(0 340)" fill="none" stroke-width="1.5">
