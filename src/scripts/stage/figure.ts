@@ -59,6 +59,10 @@ export function createFigure(look: Look = {}): Figure {
   const skin = new MeshStandardMaterial({ color: look.skin ?? '#E8B795', roughness: 0.66, emissive: '#685046', emissiveIntensity: 0.7 });
   limitRim(skin, SKIN_RIM, SKIN_SHARE);
 
+  const dark = new MeshStandardMaterial({ color: '#24262E', roughness: 0.4, metalness: 0.3 });
+  const glass = new MeshStandardMaterial({ color: '#0B0D14', roughness: 0.15, metalness: 0.4 });
+  const steel = new MeshStandardMaterial({ color: '#8B909C', roughness: 0.35, metalness: 0.6 });
+
   const root = new Group();
   const hips = new Group();
   hips.position.y = HIP_HEIGHT;
@@ -69,8 +73,8 @@ export function createFigure(look: Look = {}): Figure {
   chest.position.y = 0.06;
   hips.add(chest);
   const torso = [[0, -0.05], [0.158, -0.05], [0.17, -0.035], [0.17, 0], [0.176, 0.03], [0.17, 0.13], [0.182, 0.26], [0.192, 0.35], [0.184, 0.415], [0.15, 0.462], [0.1, 0.495], [0.062, 0.51], [0, 0.515]];
-  addMesh(chest, new LatheGeometry(torso.map(([r, y]) => new Vector2(r, y)), 40), hoodie, [0, 0, 0], [1, 1, 0.7]);
-  addMesh(chest, new CylinderGeometry(0.173, 0.166, 0.05, 40), ribbing, [0, -0.028, 0], [1, 1, 0.71]);
+  addMesh(chest, new LatheGeometry(torso.map(([r, y]) => new Vector2(r, y)), 40), hoodie, [0, 0, 0], [1.07, 1, 0.71]);
+  addMesh(chest, new CylinderGeometry(0.173, 0.166, 0.05, 40), ribbing, [0, -0.028, 0], [1.07, 1, 0.72]);
   addMesh(chest, new RoundedBoxGeometry(0.2, 0.11, 0.05, 4, 0.024), hoodie, [0, 0.075, 0.104]);          // pocket
   addMesh(chest, new TorusGeometry(0.084, 0.03, 14, 40), hoodie, [0, 0.492, -0.012], [1.1, 1.1, 1.15], [-1.12, 0, 0]);  // hood, worn down
   addMesh(chest, new SphereGeometry(0.105, 24, 16), hoodie, [0, 0.44, -0.105], [1.05, 0.95, 0.55]);
@@ -92,17 +96,24 @@ export function createFigure(look: Look = {}): Figure {
       addMesh(chest, new CapsuleGeometry(0.0065, 0.215, 4, 8), cobalt, [x * 0.036, 0.345, 0.139], [1, 1, 0.5], [-0.12, 0, x * -0.31]);
     }
     addMesh(badge, new RoundedBoxGeometry(0.086, 0.112, 0.008, 3, 0.004), new MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.4 }), [0, -0.07, 0]);
-    addMesh(badge, new RoundedBoxGeometry(0.05, 0.007, 0.004, 2, 0.002), cobalt, [0, -0.112, 0.004]);
-    addMesh(badge, new CircleGeometry(0.029, 32), cobalt, [0, -0.062, 0.0046]);
   }
 
   const fingers: Group[] = [];
   const arm = (side: number): Limb => {
     const limb = createLimb(0.265, 0.24);
     limb.root.position.set(side * 0.17, 0.398, 0);
-    addMesh(limb.root, bone(0.059, 0.05, 0.265), hoodie);
-    addMesh(limb.lower, bone(0.05, 0.042, 0.215), hoodie);
-    addMesh(limb.lower, new CylinderGeometry(0.0455, 0.043, 0.05, 24), ribbing, [0, -0.215, 0]);
+    addMesh(limb.root, bone(0.063, 0.054, 0.265), hoodie);
+    // The left sleeve is pushed up a little, to show the watch.
+    const pushed = side > 0 ? 0.03 : 0;
+    addMesh(limb.lower, bone(0.054, 0.044, 0.212 - pushed), hoodie);
+    addMesh(limb.lower, new CylinderGeometry(0.048, 0.046, 0.05, 24), ribbing, [0, -0.214 + pushed, 0]);
+    if (side > 0) {
+      addMesh(limb.lower, new CylinderGeometry(0.027, 0.024, 0.075, 20), skin, [0, -0.213, 0], [0.82, 1, 1.18]);
+      addMesh(limb.lower, new CylinderGeometry(0.029, 0.029, 0.022, 28), dark, [0, -0.225, 0], [0.86, 1, 1.2]);
+      addMesh(limb.lower, new CylinderGeometry(0.023, 0.023, 0.012, 28), dark, [0.027, -0.225, 0], [1, 1, 1], [0, 0, Math.PI / 2]);
+      addMesh(limb.lower, new TorusGeometry(0.021, 0.0028, 8, 32), steel, [0.0332, -0.225, 0], [1, 1, 1], [0, Math.PI / 2, 0]);
+      addMesh(limb.lower, new CircleGeometry(0.019, 28), glass, [0.0332, -0.225, 0], [1, 1, 1], [0, Math.PI / 2, 0]);
+    }
     // Hanging, the palm faces the thigh and the thumb points forward.
     addMesh(limb.end, new RoundedBoxGeometry(0.03, 0.085, 0.072, 4, 0.014), skin, [0, -0.048, 0]);
     const curl = new Group();
@@ -120,9 +131,9 @@ export function createFigure(look: Look = {}): Figure {
   const leg = (side: number): Limb => {
     const limb = createLimb(0.4, 0.395);
     limb.root.position.x = side * 0.078;
-    addMesh(limb.root, bone(0.08, 0.067, 0.4), trousers);
-    addMesh(limb.lower, bone(0.068, 0.054, 0.36), trousers);
-    addMesh(limb.lower, new CylinderGeometry(0.06, 0.059, 0.06, 24), trousers, [0, -0.352, 0]);
+    addMesh(limb.root, bone(0.084, 0.07, 0.4), trousers);
+    addMesh(limb.lower, bone(0.071, 0.057, 0.36), trousers);
+    addMesh(limb.lower, new CylinderGeometry(0.063, 0.062, 0.06, 24), trousers, [0, -0.352, 0]);
     addMesh(limb.end, new CapsuleGeometry(0.047, 0.125, 8, 20), shoe, [0, -0.026, 0.05], [0.98, 1, 0.9], [Math.PI / 2, 0, 0]);
     addMesh(limb.end, new CapsuleGeometry(0.049, 0.13, 8, 24), cobalt, [0, -0.064, 0.05], [1, 1, 0.22], [Math.PI / 2, 0, 0]);
     hips.add(limb.root);
