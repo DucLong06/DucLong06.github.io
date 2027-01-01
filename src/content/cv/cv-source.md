@@ -1,6 +1,6 @@
 
 
-| Ha Noi, Viet Nam 0384856300 | Hoang Duc Long |  |  | hoangduclongg@gmail.com /in/hoangduclong |
+| Ha Noi, Viet Nam | Hoang Duc Long |  |  | hoangduclongg@gmail.com /in/hoangduclong |
 | :---- | ----- | :---: | :---- | ----: |
 |  **Experience** |  |  |  |  |
 | **Software Engineer** | **FPT Telecom** |  |  | **2023-Present** |

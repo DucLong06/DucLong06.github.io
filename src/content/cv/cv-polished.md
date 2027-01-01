@@ -1,6 +1,6 @@
 **Hoang Duc Long**
 
-Ha Noi, VN  ·  0384856300  ·  [hoangduclongg@gmail.com](mailto:hoangduclongg@gmail.com)  ·  [linkedin.com/in/hoangduclong](https://linkedin.com/in/hoangduclong)  ·  [github.com/DucLong06](https://github.com/DucLong06)
+Ha Noi, VN ·  [hoangduclongg@gmail.com](mailto:hoangduclongg@gmail.com)  ·  [linkedin.com/in/hoangduclong](https://linkedin.com/in/hoangduclong)  ·  [github.com/DucLong06](https://github.com/DucLong06)
 
 **EXPERIENCE**
 
