@@ -165,14 +165,12 @@ html {
 
 @view-transition { navigation: auto; }
 
-/* Scroll reveal. Browsers without scroll timelines simply show the content. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
+/* Scroll reveal. Browsers without scroll timelines simply show the content; a11y.css stops it for reduced motion. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
   }
 }
 @keyframes reveal {

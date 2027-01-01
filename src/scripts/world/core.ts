@@ -29,7 +29,8 @@ function readColors(): Colors {
   };
 }
 
-export async function startWorld(): Promise<void> {
+/** Resolves to what takes the world down again. */
+export async function startWorld(): Promise<() => void> {
   const still = root.dataset.world === 'still';
   const capture = import.meta.env.DEV ? readCapture() : null;
   const frozen = still || capture !== null;
@@ -304,12 +305,13 @@ export async function startWorld(): Promise<void> {
     canvas.remove();
     scroll.reset();
     delete root.dataset.world;
+    if (still) delete root.dataset.motion; // what cannot draw a still cannot move either
     section.scrollIntoView({ behavior: 'instant' });
   }
   canvas.addEventListener('webglcontextlost', giveUp);
 
   await quality.apply();
-  if (!alive) return; // the context was lost meanwhile: no loop on the flat page
+  if (!alive) return giveUp; // the context was lost meanwhile: no loop on the flat page
   width = canvas.clientWidth;
   height = canvas.clientHeight;
   resize();
@@ -332,4 +334,5 @@ export async function startWorld(): Promise<void> {
   last = performance.now();
   cancelAnimationFrame(raf); // coming back to the tab during the await has already started a loop
   if (!document.hidden) raf = requestAnimationFrame(tick);
+  return giveUp;
 }

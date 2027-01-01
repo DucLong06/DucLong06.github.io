@@ -43,12 +43,18 @@
 }
 
 /* ─── REDUCED MOTION ─────────────────────────────────────────────────────────── */
+/* data-motion="on": the visitor turned motion on for this site (scripts/world.ts). */
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-  html {
+  html:not([data-motion='on']) {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  html:not([data-motion='on']),
+  html:not([data-motion='on']) *,
+  html:not([data-motion='on']) *::before,
+  html:not([data-motion='on']) *::after,
+  html:not([data-motion='on'])::view-transition-group(*),
+  html:not([data-motion='on'])::view-transition-old(*),
+  html:not([data-motion='on'])::view-transition-new(*) {
     animation: none !important;
     transition: none !important;
   }

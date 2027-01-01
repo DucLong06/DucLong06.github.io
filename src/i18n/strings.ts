@@ -77,6 +77,7 @@ export const STRINGS = {
     scene_research_do:    'Train again',
     scene_pause:          'Pause',
     scene_play:           'Play',
+    scene_motion_on:      'Turn on motion',
 
     // Footer
     footer_built_with:  'Built with',
@@ -161,6 +162,7 @@ export const STRINGS = {
     scene_research_do:    'Huấn luyện lại',
     scene_pause:          'Tạm dừng',
     scene_play:           'Chạy tiếp',
+    scene_motion_on:      'Bật chuyển động',
 
     // Footer
     footer_built_with:  'Xây dựng với',

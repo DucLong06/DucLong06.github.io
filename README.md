@@ -9,7 +9,7 @@ Personal portfolio for Hoàng Đức Long (full-stack AI engineer). Built with *
 | Framework | Astro 5 (static output) |
 | Home page | Ten stations in one three.js world: `src/scripts/world/` (core, camera, walk, lights, quality) and `src/scripts/world/stations/<id>/`. The character is in `src/scripts/stage/`. All text is static HTML in `src/components/astro/`; without JavaScript or WebGL the same page shows the stills in `public/story/` |
 | Styling | Tailwind CSS v3 over CSS tokens (`src/styles/tokens.css`), home page in `src/styles/world.css` |
-| Animation | three.js, loaded after the page; a still per station for reduced motion |
+| Animation | three.js, loaded after the page; a still per station for reduced motion, the flat page for data saving or under 3 GB of memory; there the bar offers "Turn on motion" |
 | Fonts | Mona Sans, JetBrains Mono (code) via @fontsource (self-hosted) |
 | Checks | `npm run typecheck`, `npm run build` |
 | OG image | `scripts/og-image.svg` rendered by resvg at build time |
