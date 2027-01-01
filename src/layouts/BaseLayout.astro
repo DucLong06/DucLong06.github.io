@@ -57,6 +57,10 @@ const jsonLd = {
     <meta name="theme-color" content="#0F1012" />
     <meta name="color-scheme" content="dark" />
     <meta name="generator" content={Astro.generator} />
+    <!-- The visitor's own choice of motion (scripts/world.ts), before anything is drawn. -->
+    <script is:inline>
+      try { if (localStorage.getItem('motion') === 'on') document.documentElement.dataset.motion = 'on'; } catch {}
+    </script>
 
     <!-- Primary meta -->
     <title>{fullTitle}</title>

@@ -231,3 +231,25 @@ html[data-world='pending'] .only3d { display: flex; visibility: hidden; }
   .world-pause::before { content: ''; width: 12px; height: 14px; border-inline: 4px solid; }
   .world-pause[data-paused]::before { width: 13px; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 }
+
+/* ─── Turn on motion ────────────────────────────────────────────────────────── */
+
+/* Offered by scripts/world.ts where the device asks for less; a still world keeps its room meanwhile. */
+.motion-on { display: none; align-items: center; flex: none; gap: 0.5rem; min-width: 44px; min-height: 44px; color: var(--text); font-weight: 600; line-height: 1.2; text-align: left; }
+.motion-on::before { content: ''; flex: none; width: 11px; height: 13px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+[data-world='still'] .motion-on { display: flex; visibility: hidden; }
+[data-motion='offer'] .motion-on { display: flex; visibility: visible; }
+html:is([data-world='still'], [data-motion='offer']) .world-pause { display: none; }
+@media (max-width: 1100px) {
+  .motion-on { width: 5.75rem; font-size: 0.8125rem; } /* two lines */
+}
+@media (max-width: 900px) {
+  .motion-on { margin-right: 0.5rem; }
+}
+@media (max-width: 350px), (min-width: 901px) and (max-width: 1000px) {
+  .motion-on { width: min-content; margin-right: 0; } /* three */
+}
+/* No room for both languages beside it: the other one is the one to press. */
+@media (max-width: 420px), (min-width: 901px) and (max-width: 1000px) {
+  html:is([data-world='still'], [data-motion='offer']) .nav__lang a[aria-current] { display: none; }
+}
