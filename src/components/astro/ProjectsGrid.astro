@@ -14,7 +14,7 @@ const { lang } = Astro.props;
 const [all, repoMeta, github] = await Promise.all([getCollection('projects'), getAllRepoMeta(PROJECT_REPOS), getGitHubStats()]);
 const root = lang === 'vi' ? '/vi' : '';
 const projects = FEATURED_ORDER.flatMap((slug) => {
-  const entry = all.find((e: CollectionEntry<'projects'>) => e.id.replace(/\.(md|mdx)$/, '') === slug);
+  const entry = all.find((e: CollectionEntry<'projects'>) => e.id === slug);
   return entry
     ? [{ ...entry.data, slug, href: `${root}/projects/${slug}/`, stars: repoMeta[slug]?.stars ?? entry.data.stars ?? 0 }]
     : [];

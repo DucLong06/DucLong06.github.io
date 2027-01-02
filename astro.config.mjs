@@ -1,6 +1,5 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
 
 // https://duclong06.github.io — user site, deploys to `/`, no base config needed
 export default defineConfig({
@@ -20,6 +19,9 @@ export default defineConfig({
   },
   integrations: [
     sitemap(),
-    tailwind(),
   ],
+  // Astro 5 whitespace handling; the v7 default ('jsx') drops spaces between inline elements.
+  compressHTML: true,
+  // For the CSS minifier: keeps prefixes and max-width queries; firefox121 has :has(), so no :is() wrapping.
+  vite: { build: { cssTarget: ['chrome105', 'edge105', 'firefox121', 'safari15.4', 'ios15.4'] } },
 });

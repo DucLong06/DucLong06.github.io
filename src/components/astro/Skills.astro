@@ -24,11 +24,15 @@ const root = lang === 'vi' ? '/vi' : '';
 const jobs = (await getCollection('experience'))
   .sort((a: CollectionEntry<'experience'>, b: CollectionEntry<'experience'>) => a.data.order - b.data.order)
   .map(({ data }: CollectionEntry<'experience'>) => ({ label: data.company, href: undefined, stack: data.stack.map(norm) }));
-const projects = (await getCollection('projects')).map((e: CollectionEntry<'projects'>) => ({
-  label: e.data.title,
-  href: `${root}/projects/${e.id.replace(/\.(md|mdx)$/, '')}/`,
-  stack: e.data.stack.map(norm),
-}));
+// The order the 'used in' links have on the live site; getCollection sorts by id since Astro 6.
+const ORDER = ['booking-duongcam-art', 'alqac-2023', 'legal-prompts', 'ocr-api', 'techleague', 'text2sql-vietnamese', 'face-detection-ml-system'];
+const projects = (await getCollection('projects'))
+  .sort((a: CollectionEntry<'projects'>, b: CollectionEntry<'projects'>) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
+  .map((e: CollectionEntry<'projects'>) => ({
+    label: e.data.title,
+    href: `${root}/projects/${e.id}/`,
+    stack: e.data.stack.map(norm),
+  }));
 const places: { label: string; href?: string; stack: string[] }[] = [...jobs, ...projects];
 const usedIn = (name: string) => {
   const keys = ALIASES[norm(name)] ?? [norm(name)];

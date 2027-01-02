@@ -5,8 +5,7 @@ import ProjectDetail from '../../components/astro/ProjectDetail.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('projects')).map((entry: CollectionEntry<'projects'>) => ({
-    // entry.id keeps the file extension
-    params: { slug: entry.id.replace(/\.(md|mdx)$/, '') },
+    params: { slug: entry.id },
     props: { entry },
   }));
 }

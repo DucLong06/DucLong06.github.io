@@ -6,6 +6,8 @@
  * Includes skip-to-content link for keyboard accessibility.
  */
 import { mirrorUrl } from '../lib/i18n-helpers';
+// First, so the preflight stays under every other style on the page.
+import '../styles/tailwind.css';
 import '../styles/global.css';
 import '../styles/a11y.css';
 

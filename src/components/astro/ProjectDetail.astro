@@ -16,7 +16,7 @@ interface Props { entry: CollectionEntry<'projects'>; lang: Lang }
 const { entry, lang } = Astro.props;
 const { title, summary, stack, repo, demo, publishedAt, screenshot } = entry.data;
 const { Content } = await render(entry);
-const slug = entry.id.replace(/\.(md|mdx)$/, '');
+const slug = entry.id;
 const stars = (await getAllRepoMeta(PROJECT_REPOS))[slug]?.stars ?? entry.data.stars;
 
 // README section pulled at build time; only present when the repo has markers.
